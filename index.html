@@ -20,9 +20,50 @@
         <!-- google fonts end -->
         <style>
             .border-top,.border-bottom,.border-left,.border-right,.borders{display:none!important}
-            .navbar-brand.logo img{height:38px;width:auto;object-fit:contain}
-            .navbar-bg-switch.main-navigation-bg .logo-dark,.footer-credits-logo img{background:#161412;padding:6px 14px;border-radius:6px;height:44px;width:auto;object-fit:contain}
+            .navbar-bg-switch .container{display:flex;align-items:center;justify-content:space-between}
+            .navbar-header{display:flex;align-items:center;float:none}
+            .main-navigation{margin-left:auto}
+            .logo,.main-navigation-bg .logo{padding-top:0!important;display:flex;align-items:center}
+            .navbar-brand.logo{height:auto!important;padding:10px 0!important;display:flex;align-items:center;float:none}
+            .navbar-brand.logo img{height:36px;width:auto;object-fit:contain;display:block}
+            .navbar-bg-switch.main-navigation-bg .logo-dark{background:transparent!important;padding:0!important;border-radius:0!important;height:36px;filter:invert(1) hue-rotate(180deg) saturate(1.5)}
+            .footer-credits-logo img{background:#161412;padding:6px 14px;border-radius:6px;height:44px;width:auto;object-fit:contain}
+            .main-navigation .navbar-nav li a{padding:12px 15px!important}
+            @media(max-width:767px){.navbar-bg-switch .container{display:block}.navbar-header{justify-content:space-between;width:100%}}
+            .section-all{margin-left:0!important;margin-right:0!important}
+            #footer{padding-bottom:0!important}
+            #footer > .divider-l:last-child{display:none!important}
+            /* tighten excessive template whitespace */
+            .divider-xl{height:56px!important}
+            .divider-l{height:28px!important}
+            .divider-m,.divider-m-2{height:14px!important}
+            @media(max-width:768px){.divider-xl{height:36px!important}.divider-l{height:20px!important}}
+            /* Sura Vie brand gold (#e9e34a / #c9ae00) */
+            .hero-heading span,.hero-subheading span,.color-switch,.item-price,.facts-counter-number,.contact-info-description-img,.main-navigation .navbar-nav li a:hover,.main-navigation .navbar-nav li a.active,.main-navigation-bg .main-navigation .navbar-nav li a:hover,.main-navigation-bg .main-navigation .navbar-nav li a.active{color:#c9ae00!important}
+            .bg-dark .hero-heading span,.bg-dark .hero-subheading span,.bg-dark .item-price,#home .hero-heading span,#home .hero-subheading span,#contact .hero-heading span,#contact .hero-subheading span,#contact .contact-info-description-img{color:#e9e34a!important}
+            .item-button.active,.item-button:hover{border-color:#e9e34a!important;color:#e9e34a!important}
+            .more-button-bg-center,.to-top-arrow{background:#e9e34a!important;color:#161412!important}
+            .to-top-arrow span{color:#161412!important}
+            .testimonial .quote-inner{border-left:3px solid #e9e34a;padding-left:20px}
+            .legendary-gallery figure{padding:6px}
+            .legendary-gallery figcaption .img-caption{background:rgba(22,20,18,.86);color:#e9e34a;padding:6px 12px;border-radius:4px;font-weight:600;letter-spacing:.08em}
             .wall-images img,.wall-images-reverse img,.img-cover,.gallery-item img{object-fit:cover;aspect-ratio:4/5}
+            .sv-foot{background:#12100e;color:#d6ccbd;padding:64px 0 32px;text-align:left}
+            .sv-foot h4{color:#fff;font-size:18px;font-weight:600;margin-bottom:18px;letter-spacing:.02em}
+            .sv-foot ul{list-style:none;padding:0;margin:0}
+            .sv-foot ul li{margin-bottom:10px;font-size:13px;line-height:1.6}
+            .sv-foot a{color:#b5aa99;text-decoration:none;transition:color .2s}
+            .sv-foot a:hover{color:#e9e34a}
+            .sv-socials{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+            .sv-socials a{width:34px;height:34px;border-radius:50%;background:#24211e;color:#d6ccbd;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+            .sv-socials a:hover{background:#e9e34a;color:#161412}
+            .sv-foot-btm{border-top:1px solid #2a2622;margin-top:40px;padding-top:22px;font-size:12px;color:#9a8f80}
+            .sv-foot-btm span{color:#e9e34a}
+            .navbar-nav{display:flex;align-items:center}
+            @media(max-width:767px){.navbar-nav{display:block}}
+            .hdr-franchise{background:#e9e34a!important;color:#161412!important;padding:10px 18px!important;border-radius:4px;margin-left:10px;font-weight:700!important;line-height:1!important;white-space:nowrap}
+            .hdr-franchise:hover{background:#d4c82a!important;color:#161412!important}
+            @media(max-width:767px){.hdr-franchise{margin:10px 15px!important;display:inline-block!important}}
         </style>
     </head>
     <body>
@@ -82,19 +123,22 @@
                                 <a href="#about">About</a>
                             </li>
                             <li>
-                                <a href="#services">Services</a>
+                                <a href="#menu">Category</a>
                             </li>
                             <li>
                                 <a href="#works">Menu</a>
                             </li>
                             <li>
-                                <a href="#blank">Inside</a>
+                                <a href="#inside">Reviews</a>
                             </li>
                             <li>
-                                <a href="#blog">News</a>
+                                <a href="#blog">Blog</a>
                             </li>
                             <li>
                                 <a href="#contact">Contact</a>
+                            </li>
+                            <li>
+                                <a class="hdr-franchise" href="#contact">Franchise Enquiry ↗</a>
                             </li>
                         </ul>
                         <!-- menu end -->
@@ -302,7 +346,7 @@
                 </defs>
                 <g class="parallax">
                     <use xlink:href="#gentle-wave-1" x="48" y="0" fill="rgba(255, 255, 255, 0.7" />
-                    <use xlink:href="#gentle-wave-1" x="48" y="3" fill="rgba(255, 255, 255, 0.5)" />
+                    <use xlink:href="#gentle-wave-1" x="48" y="3" fill="rgba(233, 227, 74, 0.55)" />
                     <use xlink:href="#gentle-wave-1" x="48" y="5" fill="rgba(255, 255, 255, 0.3)" />
                     <use xlink:href="#gentle-wave-1" x="48" y="7" fill="#fff" />
                 </g>
@@ -465,474 +509,6 @@
             <!-- intro end -->
         </div>
         <!-- timeline IMG end -->
-        <!-- team start -->
-        <section id="team" class="section-all bg-dark">
-            <!-- divider start -->
-            <div class="divider-xl"></div>
-            <!-- divider end -->
-            <!-- divider start -->
-            <div class="divider-xl visible-mobile-devices"></div>
-            <!-- divider end -->
-            <!-- divider start -->
-            <div class="divider-xl hidden-mobile-devices"></div>
-            <!-- divider end -->
-            <!-- container start -->
-            <div class="container">
-                <!-- row start -->
-                <div class="row">
-                    <!-- col start -->
-                    <div class="col-lg-12">
-                        <!-- section subtitle start -->
-                        <h2 class="hero-subheading hero-subheading-dark">
-                            <span>02.</span>Meet the team
-                        </h2>
-                        <!-- section subtitle end -->
-                        <!-- divider start -->
-                        <div class="divider-m"></div>
-                        <!-- divider end -->
-                        <!-- section title start -->
-                        <h2 class="hero-heading hero-heading-dark">
-                            The <span>Best</span> Chefs
-                        </h2>
-                        <!-- section title end -->
-                    </div>
-                    <!-- col end -->
-                </div>
-                <!-- row end -->
-                <!-- divider start -->
-                <div class="divider-l"></div>
-                <!-- divider end -->
-                <!-- row start -->
-                <div class="row">
-                    <!-- col start -->
-                    <div class="col-lg-12">
-                        <!-- quote start -->
-                        <div class="testimonial">
-                            <div class="inner">
-                                <div class="quote">
-                                    <blockquote class="quote-inner">
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
-                                        standard dummy text ever since the 1500s.
-                                    </blockquote>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- quote end -->
-                    </div>
-                    <!-- col end -->
-                </div>
-                <!-- row end -->
-                <!-- divider start -->
-                <div class="divider-l"></div>
-                <!-- divider end -->
-                <!-- row start -->
-                <div class="row">
-                    <!-- col start -->
-                    <div class="col-sm-12">
-                        <!-- IMG carousel start -->
-                        <div class="owl-carousel owl-carousel-team">
-                            <!-- carousel img item 1 start -->
-                            <div class="carousel-img-item hover-effect-img">
-                                <div class="hover-icons">
-                                    <a class="iw-slide-left ion-social-twitter" href="#"></a> <a class="ion-social-facebook" href="#"></a> <a class="iw-slide-right ion-social-instagram" href="#"></a>
-                                </div>
-                                <div class="carousel-img-item-1 carousel-img-item-all"></div>
-                                <div class="hover-effect the-team"></div>
-                                <div class="team-box">
-                                    C. Eastwood<span>Chief Photographer</span>                                
-                                </div>
-                            </div>
-                            <!-- carousel img item 1 end -->
-                            <!-- carousel img item 2 start -->
-                            <div class="carousel-img-item hover-effect-img">
-                                <div class="hover-icons">
-                                    <a class="iw-slide-left ion-social-twitter" href="#"></a> <a class="ion-social-facebook" href="#"></a> <a class="iw-slide-right ion-social-instagram" href="#"></a>
-                                </div>
-                                <div class="carousel-img-item-2 carousel-img-item-all"></div>
-                                <div class="hover-effect the-team"></div>
-                                <div class="team-box">
-                                    R. Redford<span>Assistant Photographer</span>                                
-                                </div>
-                            </div>
-                            <!-- carousel img item 2 end -->
-                            <!-- carousel img item 3 start -->
-                            <div class="carousel-img-item hover-effect-img">
-                                <div class="hover-icons">
-                                    <a class="iw-slide-left ion-social-twitter" href="#"></a> <a class="ion-social-facebook" href="#"></a> <a class="iw-slide-right ion-social-instagram" href="#"></a>
-                                </div>
-                                <div class="carousel-img-item-3 carousel-img-item-all"></div>
-                                <div class="hover-effect the-team"></div>
-                                <div class="team-box">
-                                    M. Scorsese<span>Advertising Photographer</span>                                
-                                </div>
-                            </div>
-                            <!-- carousel img item 3 end -->
-                            <!-- carousel img item 4 start -->
-                            <div class="carousel-img-item hover-effect-img">
-                                <div class="hover-icons">
-                                    <a class="iw-slide-left ion-social-twitter" href="#"></a> <a class="ion-social-facebook" href="#"></a> <a class="iw-slide-right ion-social-instagram" href="#"></a>
-                                </div>
-                                <div class="carousel-img-item-4 carousel-img-item-all"></div>
-                                <div class="hover-effect the-team"></div>
-                                <div class="team-box">
-                                    W. Kar-wai<span>Editorial Photographer</span>                                
-                                </div>
-                            </div>
-                            <!-- carousel img item 4 end -->
-                            <!-- carousel img item 5 start -->
-                            <div class="carousel-img-item hover-effect-img">
-                                <div class="hover-icons">
-                                    <a class="iw-slide-left ion-social-twitter" href="#"></a> <a class="ion-social-facebook" href="#"></a> <a class="iw-slide-right ion-social-instagram" href="#"></a>
-                                </div>
-                                <div class="carousel-img-item-5 carousel-img-item-all"></div>
-                                <div class="hover-effect the-team"></div>
-                                <div class="team-box">
-                                    M. Gibson<span>Corporate Photographer</span>                                
-                                </div>
-                            </div>
-                            <!-- carousel img item 5 end -->
-                        </div>
-                        <!-- IMG carousel end -->
-                    </div>
-                    <!-- col end -->
-                </div>
-                <!-- row end -->
-                <!-- divider start -->
-                <div class="divider-m"></div>
-                <!-- divider end -->
-                <!-- owl nav start -->
-                <div class="owl-nav owl-nav-custom-team"></div>
-                <!-- owl nav end -->
-            </div>
-            <!-- container end -->
-            <!-- divider start -->
-            <div class="divider-xl"></div>
-            <!-- divider end -->
-        </section>
-        <!-- about end -->
-        <!-- know-how start -->
-        <section id="know-how" class="section-all bg-light">
-            <h6>Placeholder</h6>
-            <!-- container start -->
-            <div class="container-fluid">
-                <!-- row start -->
-                <div class="row">
-                    <!-- col start -->
-                    <div class="col-md-6 nopadding">
-                        <!-- slick right start -->
-                        <div class="slick-right-alternative">
-                            <!-- know-how carousel item 1 img start -->
-                            <div class="img-fullwidth-wrapper">
-                                <div class="img-fullwidth img-fullwidth-all img-fullwidth-know-how-carousel-1"></div>
-                            </div>
-                            <!-- know-how carousel item 1 img end -->
-                            <!-- know-how carousel item 2 img start -->
-                            <div class="img-fullwidth-wrapper">
-                                <div class="img-fullwidth img-fullwidth-all img-fullwidth-know-how-carousel-2"></div>
-                            </div>
-                            <!-- know-how carousel item 2 img end -->
-                        </div>
-                        <!-- slick right end -->
-                        <!-- waves start -->
-                        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
-                            <defs>
-                                <path id="gentle-wave-2" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
-                            </defs>
-                            <g class="parallax">
-                                <use xlink:href="#gentle-wave-2" x="48" y="0" fill="rgba(255, 255, 255, 0.7" />
-                                <use xlink:href="#gentle-wave-2" x="48" y="3" fill="rgba(255, 255, 255, 0.5)" />
-                                <use xlink:href="#gentle-wave-2" x="48" y="5" fill="rgba(255, 255, 255, 0.3)" />
-                                <use xlink:href="#gentle-wave-2" x="48" y="7" fill="#fff" />
-                            </g>
-                        </svg>
-                        <!-- waves end -->
-                    </div>
-                    <!-- col end -->
-                    <!-- col start -->
-                    <div class="col-md-6 nopadding">
-                        <!-- slick left start -->
-                        <div class="slick-left">
-                            <div class="blockquote">
-                                <!-- center container start -->
-                                <div class="center-container">
-                                    <!-- center block start -->
-                                    <div class="center-block">
-                                        <!-- skills bar start -->
-                                        <div class="show-skillbar">
-                                            <!-- skill 1 start -->
-                                            <div class="skillbar" data-percent="100">
-                                                <span class="skillbar-title">Fast service</span>
-                                                <div class="skillbar-bar"></div>
-                                                <span class="skill-bar-percent"></span>
-                                            </div>
-                                            <!-- skill 1 end -->
-                                            <!-- skill 2 start -->
-                                            <div class="skillbar" data-percent="100">
-                                                <span class="skillbar-title">Free reservation</span>
-                                                <div class="skillbar-bar"></div>
-                                                <span class="skill-bar-percent"></span>
-                                            </div>
-                                            <!-- skill 2 end -->
-                                            <!-- skill 3 start -->
-                                            <div class="skillbar" data-percent="100">
-                                                <span class="skillbar-title">Free delivery</span>
-                                                <div class="skillbar-bar"></div>
-                                                <span class="skill-bar-percent"></span>
-                                            </div>
-                                            <!-- skill 3 end -->
-                                            <!-- skill 4 start -->
-                                            <div class="skillbar" data-percent="100">
-                                                <span class="skillbar-title">Free parking</span>
-                                                <div class="skillbar-bar"></div>
-                                                <span class="skill-bar-percent"></span>
-                                            </div>
-                                            <!-- skill 4 end -->
-                                        </div>
-                                        <!-- skills bar end -->
-                                    </div>
-                                    <!-- center block end -->
-                                </div>
-                                <!-- center container end -->
-                            </div>
-                        </div>
-                        <!-- slick left end -->
-                    </div>
-                    <!-- col end -->
-                </div>
-                <!-- row end -->
-            </div>
-            <!-- container end -->
-        </section>
-        <!-- know-how end -->
-        <!-- services start -->
-        <section id="services" class="section-all bg-dark">
-            <!-- divider start -->
-            <div class="divider-xl"></div>
-            <!-- divider end -->
-            <!-- container start -->
-            <div class="container">
-                <!-- row start -->
-                <div class="row">
-                    <!-- col start -->
-                    <div class="col-lg-12">
-                        <!-- section subtitle start -->
-                        <h2 class="hero-subheading hero-subheading-dark">
-                            <span>03.</span>What we do
-                        </h2>
-                        <!-- section subtitle end -->
-                        <!-- divider start -->
-                        <div class="divider-m"></div>
-                        <!-- divider end -->
-                        <!-- section title start -->
-                        <h2 class="hero-heading hero-heading-dark">
-                            The <span>Services</span>
-                        </h2>
-                        <!-- section title end -->
-                    </div>
-                    <!-- col end -->
-                </div>
-                <!-- row end -->
-                <!-- divider start -->
-                <div class="divider-l"></div>
-                <!-- divider end -->
-                <!-- row start -->
-                <div class="row">
-                    <div class="services-steps-wrapper">
-                        <!-- col start -->
-                        <div class="col-md-4 col-all services-block">
-                            <!-- section subtitle start -->
-                            <h4 class="service-heading">
-                                <span class="color-switch">North Indian</span> &amp; Tandoor
-                            </h4>
-                            <!-- section subtitle end -->
-                            <!-- divider start -->
-                            <div class="divider-m"></div>
-                            <!-- divider end -->
-                            <!-- section txt start -->
-                            <!-- section subtitle start -->
-                            <div class="service-number">
-                                1
-                            </div>
-                            <!-- section subtitle end -->
-                            <!-- section txt start -->
-                            <p>
-                                Signature Lalla Mussa Dal, aromatic dum biryani, Rawalpindi Paneer Tikka &amp; Malai Chicken Tikka.                            
-                            </p>
-                            <!-- section txt end -->
-                        </div>
-                        <!-- col end -->
-                        <!-- divider start -->
-                        <div class="divider-l visible-mobile-devices"></div>
-                        <!-- divider end -->
-                        <!-- col start -->
-                        <div class="col-md-4 col-all services-block pull-up">
-                            <!-- section subtitle start -->
-                            <h4 class="service-heading">
-                                <span class="color-switch">Asian</span> &amp; Sizzlers
-                            </h4>
-                            <!-- section subtitle end -->
-                            <!-- divider start -->
-                            <div class="divider-m"></div>
-                            <!-- divider end -->
-                            <!-- section subtitle start -->
-                            <div class="service-number">
-                                2
-                            </div>
-                            <!-- section subtitle end -->
-                            <!-- section txt start -->
-                            <p>
-                                Hand-folded momos and dim sum, fiery wok sizzlers, ramen bowls, and crisp Santa Fe salads.                            
-                            </p>
-                            <!-- section txt end -->
-                        </div>
-                        <!-- col end -->
-                        <!-- divider start -->
-                        <div class="divider-l visible-mobile-devices"></div>
-                        <!-- divider end -->
-                        <!-- col start -->
-                        <div class="col-md-4 col-all services-block pull-up">
-                            <!-- section subtitle start -->
-                            <h4 class="service-heading">
-                                <span class="color-switch">Café</span> &amp; Shakes
-                            </h4>
-                            <!-- section subtitle end -->
-                            <!-- divider start -->
-                            <div class="divider-m"></div>
-                            <!-- divider end -->
-                            <!-- section subtitle start -->
-                            <div class="service-number">
-                                3
-                            </div>
-                            <!-- section subtitle end -->
-                            <!-- section txt start -->
-                            <p>
-                                Stone-baked pizzas, decadent cakes, handcrafted citrus mocktails, and thick signature shakes.                            
-                            </p>
-                            <!-- section txt end -->
-                        </div>
-                        <!-- col end -->
-                    </div>
-                </div>
-                <!-- row end -->
-            </div>
-            <!-- container end -->
-            <!-- divider start -->
-            <div class="divider-xl"></div>
-            <!-- divider end -->
-        </section>
-        <!-- services end -->
-        <!-- services 2 start -->
-        <section id="services-2" class="section-all bg-light">
-            <h6>Placeholder</h6>
-            <!-- container start -->
-            <div class="container-fluid">
-                <!-- row start -->
-                <div class="row">
-                    <!-- col start -->
-                    <div class="col-md-6 col-sm-6 col-sm-push-6 nopadding">
-                        <!-- slick right start -->
-                        <div class="slick-right-alternative">
-                            <!-- services carousel item 1 img start -->
-                            <div class="img-fullwidth-wrapper">
-                                <div class="img-fullwidth img-fullwidth-all img-fullwidth-services-carousel-1"></div>
-                            </div>
-                            <!-- services carousel item 1 img end -->
-                            <!-- services carousel item 2 img start -->
-                            <div class="img-fullwidth-wrapper">
-                                <div class="img-fullwidth img-fullwidth-all img-fullwidth-services-carousel-2"></div>
-                            </div>
-                            <!-- services carousel item 2 img end -->
-                        </div>
-                        <!-- slick right end -->
-                        <!-- waves start -->
-                        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
-                            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
-                            <defs>
-                                <path id="gentle-wave-3" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
-                            </defs>
-                            <g class="parallax">
-                                <use xlink:href="#gentle-wave-3" x="48" y="0" fill="rgba(255, 255, 255, 0.7" />
-                                <use xlink:href="#gentle-wave-3" x="48" y="3" fill="rgba(255, 255, 255, 0.5)" />
-                                <use xlink:href="#gentle-wave-3" x="48" y="5" fill="rgba(255, 255, 255, 0.3)" />
-                                <use xlink:href="#gentle-wave-3" x="48" y="7" fill="#fff" />
-                            </g>
-                        </svg>
-                        <!-- waves end -->
-                    </div>
-                    <!-- col end -->
-                    <!-- col start -->
-                    <div class="col-md-6 col-sm-pull-6 nopadding">
-                        <!-- slick left start -->
-                        <div class="slick-left">
-                            <div class="blockquote bg-color-1">
-                                <!-- center container start -->
-                                <div class="center-container">
-                                    <!-- center block start -->
-                                    <div class="center-block">
-                                        <div class="services-wrapper">
-                                            <div class="services-accordion">
-                                                <ul>
-                                                    <li>
-                                                        <span>Great menu</span>
-                                                        <ul>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li>
-                                                        <span>Free delivery</span>
-                                                        <ul>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                    <li>
-                                                        <span>Pro Catering</span>
-                                                        <ul>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                            <li>
-                                                                <a href="#">Lorem Ipsum</a>
-                                                            </li>
-                                                        </ul>
-                                                    </li>
-                                                </ul>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- center block end -->
-                                </div>
-                                <!-- center container end -->
-                            </div>
-                        </div>
-                        <!-- slick left end -->
-                    </div>
-                    <!-- col end -->
-                </div>
-                <!-- row end -->
-            </div>
-            <!-- container end -->
-        </section>
-        <!-- services 2 end -->
         <!-- works start -->
         <section id="works" class="section-all bg-dark">
             <!-- divider start -->
@@ -946,7 +522,7 @@
                     <div class="col-lg-12">
                         <!-- section subtitle start -->
                         <h2 class="hero-subheading hero-subheading-dark">
-                            <span>04.</span>What's on the table
+                            <span>03.</span>Our best menu, authentic
                         </h2>
                         <!-- section subtitle end -->
                         <!-- divider start -->
@@ -954,7 +530,7 @@
                         <!-- divider end -->
                         <!-- section title start -->
                         <h2 class="hero-heading hero-heading-dark">
-                            The <span>Menu</span>
+                            Try Out <span>Special Offer</span>
                         </h2>
                         <!-- section title end -->
                     </div>
@@ -1195,9 +771,9 @@
                     <div class="legendary-gallery">
                         <!-- gallery item 1 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/1.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/1.jpeg"></a>
+                            <a data-size="1279x1600" href="img/suravie/1.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/1.jpeg"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 1</span>
+                                <span class="img-caption">Pizza</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1207,9 +783,9 @@
                         <!-- gallery item 1 end -->
                         <!-- gallery item 2 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/2.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/2.jpeg"></a>
+                            <a data-size="1279x1600" href="img/suravie/2.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/2.jpeg"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 2</span>
+                                <span class="img-caption">Santa Fe Salad</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1219,9 +795,9 @@
                         <!-- gallery item 2 end -->
                         <!-- gallery item 3 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/3.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/3.jpeg"></a>
+                            <a data-size="1279x1600" href="img/suravie/3.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/3.jpeg"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 3</span>
+                                <span class="img-caption">Cakes</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1231,9 +807,9 @@
                         <!-- gallery item 3 end -->
                         <!-- gallery item 4 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/4.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/4.jpeg"></a>
+                            <a data-size="1279x1600" href="img/suravie/4.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/4.jpeg"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 4</span>
+                                <span class="img-caption">Momos</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1243,9 +819,9 @@
                         <!-- gallery item 4 end -->
                         <!-- gallery item 5 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/5.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/5.jpeg"></a>
+                            <a data-size="1279x1600" href="img/suravie/5.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/5.jpeg"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 5</span>
+                                <span class="img-caption">Dinner</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1255,9 +831,9 @@
                         <!-- gallery item 5 end -->
                         <!-- gallery item 6 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/6.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/6.jpeg"></a>
+                            <a data-size="1279x1600" href="img/suravie/6.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/6.jpeg"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 6</span>
+                                <span class="img-caption">Dim Sum</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1267,9 +843,9 @@
                         <!-- gallery item 6 end -->
                         <!-- gallery item 7 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/7.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/7.jpeg"></a>
+                            <a data-size="1279x1600" href="img/suravie/7.jpeg"><img alt="Image description" class="img-responsive" src="img/suravie/7.jpeg"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 7</span>
+                                <span class="img-caption">Tandoor</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1279,9 +855,9 @@
                         <!-- gallery item 7 end -->
                         <!-- gallery item 8 start -->
                         <figure class="col-sm-6 col-md-3 hover-effect-img move-down">
-                            <a data-size="880x1791" href="img/suravie/stylebanner.png"><img alt="Image description" class="img-responsive" src="img/suravie/stylebanner.png"></a>
+                            <a data-size="1376x768" href="img/suravie/stylebanner.png"><img alt="Image description" class="img-responsive" src="img/suravie/stylebanner.png"></a>
                             <figcaption>
-                                <span class="img-caption">Item description 8</span>
+                                <span class="img-caption">Shakes</span>
                                 <div class="hover-effect"></div>
                                 <div class="hover-icons">
                                     <a class="iw-slide-right ion-ios-plus-empty" href="#"></a> <a class="iw-slide-left ion-share" href="#"></a>
@@ -1334,7 +910,7 @@
                             </defs>
                             <g class="parallax">
                                 <use xlink:href="#gentle-wave-4" x="48" y="0" fill="rgba(255, 255, 255, 0.7" />
-                                <use xlink:href="#gentle-wave-4" x="48" y="3" fill="rgba(255, 255, 255, 0.5)" />
+                                <use xlink:href="#gentle-wave-4" x="48" y="3" fill="rgba(233, 227, 74, 0.55)" />
                                 <use xlink:href="#gentle-wave-4" x="48" y="5" fill="rgba(255, 255, 255, 0.3)" />
                                 <use xlink:href="#gentle-wave-4" x="48" y="7" fill="#fff" />
                             </g>
@@ -1511,8 +1087,7 @@
                             <div class="inner">
                                 <div class="quote">
                                     <blockquote class="quote-inner">
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's
-                                        standard dummy text ever since the 1500s.
+                                        Stories from our kitchen — seasonal launches, chef notes, and celebrations at Sura Vie, Pacific Mall, NSP.
                                     </blockquote>
                                 </div>
                             </div>
@@ -1557,8 +1132,7 @@
                                     <!-- divider end -->
                                     <!-- section txt start -->
                                     <p>
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                                        Ipsum has been the industry's standard dummy text ever since the 1500s.
+                                        Crafted fresh to order with handpicked ingredients, authentic spices, and 20 years of Sura Vie hospitality.
                                     </p>
                                     <!-- section txt end -->
                                     <!-- divider start -->
@@ -1594,8 +1168,7 @@
                                     <!-- divider end -->
                                     <!-- section txt start -->
                                     <p>
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                                        Ipsum has been the industry's standard dummy text ever since the 1500s.
+                                        Crafted fresh to order with handpicked ingredients, authentic spices, and 20 years of Sura Vie hospitality.
                                     </p>
                                     <!-- section txt end -->
                                     <!-- divider start -->
@@ -1631,8 +1204,7 @@
                                     <!-- divider end -->
                                     <!-- section txt start -->
                                     <p>
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                                        Ipsum has been the industry's standard dummy text ever since the 1500s.
+                                        Crafted fresh to order with handpicked ingredients, authentic spices, and 20 years of Sura Vie hospitality.
                                     </p>
                                     <!-- section txt end -->
                                     <!-- divider start -->
@@ -1668,8 +1240,7 @@
                                     <!-- divider end -->
                                     <!-- section txt start -->
                                     <p>
-                                        Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                                        Ipsum has been the industry's standard dummy text ever since the 1500s.
+                                        Crafted fresh to order with handpicked ingredients, authentic spices, and 20 years of Sura Vie hospitality.
                                     </p>
                                     <!-- section txt end -->
                                     <!-- divider start -->
@@ -1727,7 +1298,7 @@
                                 </div>
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                             </div>
@@ -1842,7 +1413,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -1850,7 +1421,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <div class="blog-quote">
-                                    <p>Sed ut <span>perspiciatis unde</span> omnis iste natus error sit voluptatem accusantium doloremque laudantium, <span>totam rem</span> aperiam.</p>
+                                    <p>Authentic flavours, <span>crafted fresh</span> every day with <span>20 years</span> of hospitality.</p>
                                 </div>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -1858,7 +1429,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -1919,7 +1490,7 @@
                                 </div>
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                             </div>
@@ -2034,7 +1605,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2042,7 +1613,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <div class="blog-quote">
-                                    <p>Sed ut <span>perspiciatis unde</span> omnis iste natus error sit voluptatem accusantium doloremque laudantium, <span>totam rem</span> aperiam.</p>
+                                    <p>Authentic flavours, <span>crafted fresh</span> every day with <span>20 years</span> of hospitality.</p>
                                 </div>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2050,7 +1621,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2111,7 +1682,7 @@
                                 </div>
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                             </div>
@@ -2226,7 +1797,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2234,7 +1805,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <div class="blog-quote">
-                                    <p>Sed ut <span>perspiciatis unde</span> omnis iste natus error sit voluptatem accusantium doloremque laudantium, <span>totam rem</span> aperiam.</p>
+                                    <p>Authentic flavours, <span>crafted fresh</span> every day with <span>20 years</span> of hospitality.</p>
                                 </div>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2242,7 +1813,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2303,7 +1874,7 @@
                                 </div>
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                             </div>
@@ -2418,7 +1989,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2426,7 +1997,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <div class="blog-quote">
-                                    <p>Sed ut <span>perspiciatis unde</span> omnis iste natus error sit voluptatem accusantium doloremque laudantium, <span>totam rem</span> aperiam.</p>
+                                    <p>Authentic flavours, <span>crafted fresh</span> every day with <span>20 years</span> of hospitality.</p>
                                 </div>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2434,7 +2005,7 @@
                                 <!-- divider end -->
                                 <!-- section txt start -->
                                 <p class="text">
-                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore <a class="link-effect" href="#">magna aliqua</a>. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id <a class="link-effect" href="#">est laborum</a>.                                
+                                    Welcome to Sura Vie – Where Flavor Meets Elegance! At Sura Vie, we blend tradition with innovation to serve you an unforgettable culinary experience at Pacific Mall, NSP, Pitampura.                                
                                 </p>
                                 <!-- section txt end -->
                                 <!-- divider start -->
@@ -2566,7 +2137,7 @@
                             </defs>
                             <g class="parallax">
                                 <use xlink:href="#gentle-wave-5" x="48" y="0" fill="rgba(255, 255, 255, 0.7" />
-                                <use xlink:href="#gentle-wave-5" x="48" y="3" fill="rgba(255, 255, 255, 0.5)" />
+                                <use xlink:href="#gentle-wave-5" x="48" y="3" fill="rgba(233, 227, 74, 0.55)" />
                                 <use xlink:href="#gentle-wave-5" x="48" y="5" fill="rgba(255, 255, 255, 0.3)" />
                                 <use xlink:href="#gentle-wave-5" x="48" y="7" fill="#fff" />
                             </g>
@@ -2728,47 +2299,56 @@
                 <div class="divider-l"></div>
                 <!-- divider end -->
                 <!-- row start -->
-                <div class="row footer-credits">
-                    <!-- footer logo start -->
-                    <div class="footer-credits-logo">
-                        <a href="#"><img alt="Sura Vie Logo" src="img/suravie/logo.png"></a>
-                    </div>
-                    <!-- footer logo end -->
-                    <!-- divider start -->
-                    <div class="divider-l"></div>
-                    <!-- divider end -->
-                    <!-- col start -->
-                    <div class="col-lg-12">
-                        <!-- social icons start -->
-                        <div class="social-icons">
-                            <ul>
-                                <li>
-                                    <a class="ion-social-twitter" href="#"><span>Twitter</span></a>                                
-                                </li>
-                                <li>
-                                    <a class="ion-social-facebook" href="#"><span>Facebook</span></a>                                
-                                </li>
-                                <li>
-                                    <a class="ion-social-instagram" href="#"><span>Instagram</span></a>                                
-                                </li>
-                            </ul>
+                <div class="row sv-foot">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-4 col-sm-12" style="margin-bottom:30px">
+                                <div class="footer-credits-logo" style="margin:0 0 18px;text-align:left">
+                                    <a href="#home"><img alt="Sura Vie Logo" src="img/suravie/logo.png" style="padding:0;background:transparent;height:46px"></a>
+                                </div>
+                                <p style="font-size:13px;line-height:1.7;color:#b5aa99;max-width:340px">Welcome to Suravie – Where Flavor Meets Elegance! At Suravie, we blend tradition with innovation to serve you an unforgettable culinary experience. From handpicked ingredients to handcrafted recipes, flavor, and finesse. Step into a world of warm hospitality, inviting ambiance, and food that speaks to the soul.</p>
+                                <div class="sv-socials">
+                                    <a href="#home" aria-label="Facebook"><i class="ion-social-facebook"></i></a>
+                                    <a href="#home" aria-label="Twitter"><i class="ion-social-twitter"></i></a>
+                                    <a href="#home" aria-label="Instagram"><i class="ion-social-instagram"></i></a>
+                                    <a href="#home" aria-label="LinkedIn"><i class="ion-social-linkedin"></i></a>
+                                    <a href="#home" aria-label="Threads">@</a>
+                                    <a href="#home" aria-label="YouTube"><i class="ion-social-youtube"></i></a>
+                                </div>
+                            </div>
+                            <div class="col-md-2 col-sm-4" style="margin-bottom:24px">
+                                <h4>About</h4>
+                                <ul>
+                                    <li><a href="#about">About Us</a></li>
+                                    <li><a href="#contact">Join Us</a></li>
+                                    <li><a href="#works">Our Menu</a></li>
+                                    <li><a href="#contact">Franchise</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3 col-sm-4" style="margin-bottom:24px">
+                                <h4>Facilities</h4>
+                                <ul>
+                                    <li><a href="#contact">Private Functions</a></li>
+                                    <li><a href="#menu">Menu Gallery</a></li>
+                                    <li><a href="#works">Special Offers</a></li>
+                                    <li><a href="#works">Special Menu</a></li>
+                                    <li><a href="#works">Weekend Menu</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-md-3 col-sm-4" style="margin-bottom:24px">
+                                <h4>Contact</h4>
+                                <ul>
+                                    <li><i class="ion-ios-location-outline" style="color:#e9e34a;margin-right:8px"></i>NSP, Second Floor, Pacific Mall, Pitampura, New Delhi, Delhi, 110034</li>
+                                    <li><i class="ion-ios-email-outline" style="color:#e9e34a;margin-right:8px"></i><a href="mailto:digital@skrestaurants.com">digital@skrestaurants.com</a></li>
+                                    <li><i class="ion-ios-telephone-outline" style="color:#e9e34a;margin-right:8px"></i><a href="tel:+911234567899">+91(12345) 67 899</a></li>
+                                    <li><i class="ion-ios-clock-outline" style="color:#e9e34a;margin-right:8px"></i>11 am - 02 am</li>
+                                </ul>
+                            </div>
                         </div>
-                        <!-- social icons end -->
-                        <!-- divider start -->
-                        <div class="divider-l"></div>
-                        <!-- divider end -->
-                    </div>
-                    <!-- col end -->
-                    <!-- col start -->
-                    <div class="col-lg-12">
-                        <!-- copyright start -->
-                        <div class="copyright">
-<a href="https://11-76.com/">&copy; All rights reserved.</a>
-                            Menu images <a href="http://www.freepik.com">Designed by macrovector / Freepik</a>
+                        <div class="sv-foot-btm">
+                            &copy; 2025 <span>Suravie</span>, All Rights Reserved
                         </div>
-                        <!-- copyright end -->
                     </div>
-                    <!-- col end -->
                 </div>
                 <!-- row end -->
             </div>

@@ -34,8 +34,8 @@ $(function() {
 	
 	$(window).on("load", function() {
 		// 1. preloader
-		$("#preloader").fadeOut(600);
-		$(".preloader-bg").delay(400).fadeOut(600);
+		$("#preloader").delay(5000).fadeOut(600);
+		$(".preloader-bg").delay(5400).fadeOut(600);
 		
 		// 2. fadeIn.element
 		setTimeout(function() {

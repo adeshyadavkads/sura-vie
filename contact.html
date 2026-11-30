@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Contact &amp; Reservations | Sura Vie – Live It Up!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <link href="css/plugins.css" media="all" rel="stylesheet" type="text/css">
+  <link href="css/style.css" media="all" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css?family=Raleway:100,200,300,400,500,600,700,800,900" rel="stylesheet" type="text/css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body{overflow-x:clip}
+    .preloader-bg,#preloader{background:#12100e!important}
+    .sv-loader-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+    .sv-loader-write{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;user-select:none}
+    .sv-lw-main{font-family:'Raleway',sans-serif;font-weight:900;font-size:clamp(38px,7vw,62px);letter-spacing:.04em;line-height:1;color:#fff;min-height:1em;white-space:nowrap}
+    .sv-lw-main span{display:inline-block;opacity:0;transform:translateY(8px);animation:svCharIn .22s ease forwards}
+    .sv-lw-sub{font-family:'Caveat',cursive;font-weight:700;font-size:clamp(26px,5vw,42px);line-height:1.1;color:#e9e34a;margin-top:2px;min-height:1.15em;white-space:nowrap;border-right:2px solid #e9e34a;padding-right:4px;animation:svCaret .6s step-end infinite}
+    @keyframes svCharIn{to{opacity:1;transform:none}}
+    @keyframes svCaret{50%{border-color:transparent}}
+    .bg-dark{background:#161412!important;color:#f5f2eb}
+    .bg-dark .hero-heading,.bg-dark .hero-subheading{color:#fff!important}
+    .main-navigation-bg .main-navigation .navbar-nav li a{color:#161412!important}
+    .main-navigation-bg .main-navigation .navbar-nav li a.active,.main-navigation-bg .main-navigation .navbar-nav li a:hover{color:#c9ae00!important}
+    .sv-form-box input::placeholder,.sv-form-box textarea::placeholder{color:#9a8f80!important;opacity:1}
+    .border-top,.border-bottom,.border-left,.border-right,.borders{display:none!important}
+    .section-all{margin-left:0!important;margin-right:0!important}
+    .divider-xl{height:56px!important}
+    .divider-l{height:28px!important}
+    .divider-m,.divider-m-2{height:14px!important}
+    @media(max-width:768px){.divider-xl{height:36px!important}.divider-l{height:20px!important}}
+    /* Header & Logo */
+    .sv-topbar{background:#12100e;color:#e9e34a;text-align:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;height:32px;display:flex;align-items:center;justify-content:center;padding:0 16px;position:relative;z-index:1031}
+    .navbar-bg-switch{top:32px;min-height:64px!important;margin-bottom:0!important;padding:0!important;display:flex;align-items:center}
+    .navbar-bg-switch.main-navigation-bg{top:0;min-height:60px!important;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+    .navbar-bg-switch .container{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:64px}
+    .navbar-bg-switch.main-navigation-bg .container{min-height:60px}
+    .navbar-bg-switch .container::before,.navbar-bg-switch .container::after{display:none!important}
+    .navbar-header{display:flex;align-items:center;float:none}
+    .main-navigation{margin-left:auto}
+    .logo,.main-navigation-bg .logo{padding-top:0!important;display:flex;align-items:center}
+    .navbar-brand.logo{height:auto!important;padding:0!important;margin:0!important;display:flex;align-items:center;float:none}
+    .navbar-brand.logo img{height:38px!important;width:auto!important;object-fit:contain;display:block}
+    .logo .logo-dark,.main-navigation-bg .logo .logo-light{height:0!important;width:0!important;overflow:hidden}
+    .main-navigation-bg .logo .logo-dark{height:38px!important;width:auto!important;filter:invert(1) hue-rotate(180deg) saturate(1.5)!important}
+    .main-navigation .navbar-nav{display:flex;align-items:center;margin:0!important;gap:4px}
+    .main-navigation .navbar-nav li{display:flex;align-items:center}
+    .main-navigation .navbar-nav li a{padding:12px 13px!important;line-height:1.2!important}
+    .hdr-franchise{background:#e9e34a!important;color:#161412!important;padding:10px 18px!important;border-radius:4px;margin-left:10px!important;font-weight:700!important;line-height:1!important;white-space:nowrap}
+    .hdr-franchise:hover{background:#d4c82a!important;color:#161412!important}
+    @media(max-width:767px){.navbar-bg-switch{min-height:58px!important}.navbar-bg-switch .container{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;padding:6px 15px!important;position:relative!important}.navbar-header{width:auto!important;margin:0!important}.main-navigation{margin-left:auto!important;display:flex!important;align-items:center!important}.navbar-toggle{margin:0!important;border-color:rgba(255,255,255,.35)!important}.navbar-toggle .icon-bar{background:#fff!important}.main-navigation-bg .navbar-toggle{border-color:rgba(22,20,18,.25)!important}.main-navigation-bg .navbar-toggle .icon-bar{background:#161412!important}.navbar-collapse{position:absolute!important;top:100%!important;left:0!important;right:0!important;z-index:1050!important;width:100%!important;margin-top:0!important;background:rgba(18,16,14,.97)!important;border-top:1px solid #2e2a25!important;margin-top:8px!important;padding:6px 0 12px!important;box-shadow:0 12px 30px rgba(0,0,0,.35)}.main-navigation-bg .navbar-collapse{background:#fff!important;border-top:1px solid #eee!important}.main-navigation .navbar-nav{display:block!important;width:100%!important;margin:0!important}.main-navigation .navbar-nav li{display:block!important;width:100%!important}.main-navigation .navbar-nav li a{padding:11px 16px!important;color:#fff!important}.main-navigation-bg .main-navigation .navbar-nav li a{color:#161412!important}.hdr-franchise{margin:8px 16px 4px!important;display:inline-block!important}.sv-page-hero{min-height:300px!important;padding:125px 0 80px!important}.sv-page-hero .waves,#home .waves{height:44px!important}.sv-foot{padding:46px 0 24px!important}}
+    @media(max-width:520px){.sv-topbar{font-size:9.5px!important;letter-spacing:.06em!important;height:28px!important;padding:0 10px!important}.navbar-bg-switch{top:28px!important}.navbar-bg-switch.main-navigation-bg{top:0!important}.sv-news-form,.sv-news-form input,.sv-news-form button{width:100%!important;min-width:0!important}.sv-form-box{padding:22px 18px!important}}
+    /* Brand Gold Accents */
+    .hero-subheading span{margin-right:8px}
+    .hero-heading span,.hero-subheading span,.color-switch,.item-price,.main-navigation .navbar-nav li a:hover,.main-navigation .navbar-nav li a.active,.main-navigation-bg .main-navigation .navbar-nav li a:hover,.main-navigation-bg .main-navigation .navbar-nav li a.active{color:#c9ae00!important}
+    .bg-dark .hero-heading span,.bg-dark .hero-subheading span,.bg-dark .item-price,.sv-page-hero .hero-heading span,.sv-page-hero .hero-subheading span{color:#e9e34a!important}
+    .to-top-arrow{background:#e9e34a!important;color:#161412!important}
+    .to-top-arrow span{color:#161412!important}
+    /* Page Hero */
+    .sv-page-hero{position:relative;min-height:400px;padding:155px 0 110px;background-size:cover;background-position:center;display:flex;align-items:center;text-align:center}
+    .sv-page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.78),rgba(14,12,10,.62))}
+    .sv-page-hero .container{position:relative;z-index:2}
+    .sv-page-hero .waves{position:absolute;bottom:0;left:0;width:100%;height:70px;z-index:2}
+    .sv-btn{display:inline-block;background:#e9e34a;color:#161412;padding:12px 26px;border-radius:4px;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .25s ease,transform .25s ease}
+    .sv-btn:hover{background:#d4c82a;color:#161412;transform:translateY(-2px)}
+    /* Contact Cards & Form */
+    .sv-c-box{background:#fff;border:1px solid #ece8e0;border-radius:6px;padding:28px 24px;height:100%;box-shadow:0 8px 24px rgba(0,0,0,.05)}
+    .sv-c-box h4{color:#161412;font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:0 0 12px}
+    .sv-c-box p,.sv-c-box a{color:#5e564d;font-size:14px;line-height:1.7;margin:0;text-decoration:none}
+    .sv-form-box{background:#1d1a17;border:1px solid #2e2a25;border-radius:6px;padding:36px;max-width:760px;margin:0 auto}
+    .sv-form-box input,.sv-form-box select,.sv-form-box textarea{width:100%;padding:12px 15px;border:1px solid #38332c;border-radius:4px;background:#12100e;color:#fff;font-size:13px;margin-bottom:14px}
+    /* Newsletter & Footer */
+    .sv-news{background:#f7f5f0;border-top:1px solid #e6e1d6;padding:42px 0}
+    .sv-news-wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+    .sv-news-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .sv-news-form input{height:44px;padding:0 16px;border:1px solid #d5cfc3;border-radius:4px;min-width:250px;background:#fff;color:#161412;font-size:13px}
+    .sv-foot{background:#12100e;color:#d6ccbd;padding:64px 0 28px}
+    .sv-foot h4{color:#fff;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin:0 0 18px}
+    .sv-foot ul{list-style:none;padding:0;margin:0}
+    .sv-foot ul li{margin-bottom:10px;font-size:13px;line-height:1.6}
+    .sv-foot a{color:#b5aa99;text-decoration:none;transition:color .2s}
+    .sv-foot a:hover{color:#e9e34a}
+    .sv-socials{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+    .sv-socials a{width:34px;height:34px;border-radius:50%;background:#24211e;color:#d6ccbd;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+    .sv-socials a:hover{background:#e9e34a;color:#161412}
+    .sv-foot-btm{border-top:1px solid #2a2622;margin-top:40px;padding-top:22px;font-size:12px;color:#9a8f80}
+    .sv-foot-btm span{color:#e9e34a}
+  </style>
+</head>
+<body id="top">
+  <div class="preloader-bg"></div>
+  <div id="preloader"><div id="preloader-status"><div class="sv-loader-box"><div class="sv-loader-write"><div class="sv-lw-main" id="sv-lw-main"></div><div class="sv-lw-sub" id="sv-lw-sub"></div></div></div></div></div>
+
+  <div class="sv-topbar">Welcome to Suravie a Best Quality Restaurant</div>
+
+  <nav class="navbar navbar-fixed-top navbar-bg-switch">
+    <div class="container">
+      <div class="navbar-header fadeIn-element">
+        <div class="logo">
+          <a class="navbar-brand logo" href="index21.html">
+            <img alt="Sura Vie Logo" class="logo-light" src="img/suravie/logo.png">
+            <img alt="Sura Vie Logo" class="logo-dark" src="img/suravie/logo.png">
+          </a>
+        </div>
+      </div>
+      <div class="main-navigation fadeIn-element">
+        <div class="navbar-header">
+          <button aria-expanded="false" class="navbar-toggle collapsed" data-target="#navbar-collapse" data-toggle="collapse" type="button">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+          </button>
+        </div>
+        <div class="collapse navbar-collapse" id="navbar-collapse">
+          <ul class="nav navbar-nav navbar-right">
+            <li><a href="index21.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="menu.html">Our Menu</a></li>
+            <li><a href="reviews.html">Reviews</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a class="hdr-franchise" href="franchise.html">Franchise Enquiry ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="sv-page-hero" style="background-image:url('img/suravie/6.jpeg')">
+    <div class="container">
+      <h2 class="hero-subheading"><span>Visit</span> Sura Vie</h2>
+      <div class="divider-m"></div>
+      <h1 class="hero-heading">Contact &amp; <span>Reservations</span></h1>
+      <div class="divider-m"></div>
+      <p style="color:#e6dfd3;max-width:600px;margin:0 auto;font-size:15px;line-height:1.7">Book a table, plan private functions, or connect with our team at Pacific Mall, NSP, Pitampura.</p>
+    </div>
+    <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+      <defs><path id="gentle-wave-ct" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"/></defs>
+      <g class="parallax">
+        <use xlink:href="#gentle-wave-ct" x="48" y="0" fill="rgba(255,255,255,0.7)"/>
+        <use xlink:href="#gentle-wave-ct" x="48" y="3" fill="rgba(233,227,74,0.45)"/>
+        <use xlink:href="#gentle-wave-ct" x="48" y="5" fill="rgba(255,255,255,0.35)"/>
+        <use xlink:href="#gentle-wave-ct" x="48" y="7" fill="#fff"/>
+      </g>
+    </svg>
+  </section>
+
+  <section class="section-all bg-light">
+    <div class="divider-xl"></div>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-3 col-sm-6" style="margin-bottom:20px">
+          <div class="sv-c-box">
+            <h4>Location</h4>
+            <p>NSP, Second Floor, Pacific Mall, Pitampura, New Delhi, Delhi, 110034</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" style="margin-bottom:20px">
+          <div class="sv-c-box">
+            <h4>Email Us</h4>
+            <p><a href="mailto:digital@skrestaurants.com">digital@skrestaurants.com</a></p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" style="margin-bottom:20px">
+          <div class="sv-c-box">
+            <h4>Call Us</h4>
+            <p><a href="tel:+911234567899">+91(12345) 67 899</a></p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6" style="margin-bottom:20px">
+          <div class="sv-c-box">
+            <h4>Opening Hours</h4>
+            <p>Monday – Sunday<br>11 am - 02 am</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="divider-xl"></div>
+  </section>
+
+  <section id="private-functions" class="section-all bg-dark">
+    <div class="divider-xl"></div>
+    <div class="container">
+      <h2 class="hero-subheading"><span>Reserve</span> Your Table</h2>
+      <div class="divider-m"></div>
+      <h2 class="hero-heading">Book A Table &amp; <span>Events</span></h2>
+      <div class="divider-l"></div>
+      <form class="sv-form-box" id="sv-con-form">
+        <div class="row">
+          <div class="col-sm-6"><input type="text" placeholder="Your Name" required></div>
+          <div class="col-sm-6"><input type="tel" placeholder="Phone Number" required></div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6"><input type="email" placeholder="Email Address" required></div>
+          <div class="col-sm-6">
+            <select id="join" required>
+              <option value="table">Table Reservation</option>
+              <option value="private">Private Functions &amp; Parties</option>
+              <option value="careers">Join Us / Careers</option>
+              <option value="general">General Enquiry</option>
+            </select>
+          </div>
+        </div>
+        <textarea rows="4" placeholder="Preferred date, time, party size, or special request..." required></textarea>
+        <div style="text-align:center">
+          <button type="submit" class="sv-btn" style="border:0;cursor:pointer">Send Request ↗</button>
+          <div id="sv-con-msg" style="display:none;color:#e9e34a;font-weight:700;font-size:13px;margin-top:12px">Request received! Our host desk will confirm shortly.</div>
+        </div>
+      </form>
+    </div>
+    <div class="divider-xl"></div>
+  </section>
+
+  <section class="sv-news">
+    <div class="container">
+      <div class="sv-news-wrap">
+        <div>
+          <h3 style="margin:0 0 6px;font-size:20px;font-weight:800;color:#161412;text-transform:uppercase;letter-spacing:.06em">Newsletter Subscribe</h3>
+          <p style="margin:0;color:#5e564d;font-size:13px">Stay updated on seasonal menus, chef specials, and exclusive offers at Sura Vie.</p>
+        </div>
+        <form class="sv-news-form" id="sv-news-form">
+          <input type="email" id="sv-news-email" placeholder="Enter your email address" required>
+          <button type="submit" class="sv-btn" style="border:0;cursor:pointer">Subscribe ↗</button>
+          <span id="sv-news-msg" style="display:none;color:#c9ae00;font-weight:700;font-size:12px">Subscribed!</span>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sv-foot">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 col-sm-12" style="margin-bottom:30px">
+          <div style="margin:0 0 18px"><a href="index21.html"><img alt="Sura Vie Logo" src="img/suravie/logo.png" style="height:46px;width:auto;object-fit:contain"></a></div>
+          <p style="font-size:13px;line-height:1.7;color:#b5aa99;max-width:340px">Welcome to Suravie – Where Flavor Meets Elegance! At Suravie, we blend tradition with innovation to serve you an unforgettable culinary experience. From handpicked ingredients to handcrafted recipes, flavor, and finesse. Step into a world of warm hospitality, inviting ambiance, and food that speaks to the soul.</p>
+          <div class="sv-socials">
+            <a href="index21.html" aria-label="Facebook"><i class="ion-social-facebook"></i></a>
+            <a href="index21.html" aria-label="Twitter"><i class="ion-social-twitter"></i></a>
+            <a href="index21.html" aria-label="Instagram"><i class="ion-social-instagram"></i></a>
+            <a href="index21.html" aria-label="LinkedIn"><i class="ion-social-linkedin"></i></a>
+            <a href="index21.html" aria-label="Threads">@</a>
+            <a href="index21.html" aria-label="YouTube"><i class="ion-social-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-md-2 col-sm-4" style="margin-bottom:24px">
+          <h4>About</h4>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html#join">Join Us</a></li>
+            <li><a href="menu.html">Our Menu</a></li>
+            <li><a href="franchise.html">Franchise</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-4" style="margin-bottom:24px">
+          <h4>Facilities</h4>
+          <ul>
+            <li><a href="contact.html#private-functions">Private Functions</a></li>
+            <li><a href="gallery.html">Menu Gallery</a></li>
+            <li><a href="menu.html#offers">Special Offers</a></li>
+            <li><a href="menu.html#special">Special Menu</a></li>
+            <li><a href="menu.html#weekend">Weekend Menu</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-4" style="margin-bottom:24px">
+          <h4>Contact</h4>
+          <ul>
+            <li><i class="ion-ios-location-outline" style="color:#e9e34a;margin-right:8px"></i>NSP, Second Floor, Pacific Mall, Pitampura, New Delhi, Delhi, 110034</li>
+            <li><i class="ion-ios-email-outline" style="color:#e9e34a;margin-right:8px"></i><a href="mailto:digital@skrestaurants.com">digital@skrestaurants.com</a></li>
+            <li><i class="ion-ios-telephone-outline" style="color:#e9e34a;margin-right:8px"></i><a href="tel:+911234567899">+91(12345) 67 899</a></li>
+            <li><i class="ion-ios-clock-outline" style="color:#e9e34a;margin-right:8px"></i>11 am - 02 am</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sv-foot-btm">&copy; 2025 <span>Suravie</span>, All Rights Reserved</div>
+    </div>
+  </footer>
+
+  <a href="#top"><div class="to-top-arrow"><span class="ion-ios-arrow-up"></span></div></a>
+  <script src="js/plugins.js"></script>
+  <script src="js/foodex-01.js"></script>
+  <script>(function(){var m=document.getElementById('sv-lw-main'),s=document.getElementById('sv-lw-sub');if(!m||!s)return;var w1='SURA VIE',w2='Live it up!';w1.split('').forEach(function(ch,i){var sp=document.createElement('span');sp.innerHTML=(ch===' '?'&nbsp;':ch);sp.style.animationDelay=(i*130)+'ms';m.appendChild(sp);});var startSub=w1.length*130+150,idx=0;setTimeout(function(){var t=setInterval(function(){if(idx<w2.length){s.textContent+=w2.charAt(idx);idx++;}else{clearInterval(t);setTimeout(function(){s.style.borderRightColor='transparent';s.style.animation='none';},600);}},140);},startSub);})();</script>
+  <script>
+    var nf=document.getElementById('sv-news-form');
+    if(nf){nf.addEventListener('submit',function(e){e.preventDefault();document.getElementById('sv-news-msg').style.display='inline';document.getElementById('sv-news-email').value='';});}
+    var cf=document.getElementById('sv-con-form');
+    if(cf){cf.addEventListener('submit',function(e){e.preventDefault();document.getElementById('sv-con-msg').style.display='block';cf.reset();});}
+    function syncContactHash(){
+      var sel=document.getElementById('join');
+      if(!sel)return;
+      if(window.location.hash==='#join'){sel.value='careers';}
+      else if(window.location.hash==='#private-functions'){sel.value='private';}
+    }
+    syncContactHash();
+    window.addEventListener('hashchange',syncContactHash);
+  </script>
+</body>
+</html>
