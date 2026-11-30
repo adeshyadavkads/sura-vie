@@ -33,7 +33,8 @@
     .sv-topbar{background:#12100e;color:#e9e34a;text-align:center;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;height:32px;display:flex;align-items:center;justify-content:center;padding:0 16px;position:relative;z-index:1031}
     .navbar-bg-switch{top:32px;min-height:64px!important;margin-bottom:0!important;padding:0!important;display:flex;align-items:center}
     .navbar-bg-switch.main-navigation-bg{top:0;min-height:60px!important;box-shadow:0 4px 20px rgba(0,0,0,.08)}
-    .navbar-bg-switch .container{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:64px}
+    .navbar-bg-switch .container{display:flex;align-items:center;justify-content:space-between;min-height:64px;max-width:1170px;width:100%;margin-left:auto;margin-right:auto}
+    .swiper-slide-inner-txt{max-width:1170px;margin-left:auto;margin-right:auto;padding-left:15px;padding-right:15px;width:100%}
     .navbar-bg-switch.main-navigation-bg .container{min-height:60px}
     .navbar-bg-switch .container::before,.navbar-bg-switch .container::after{display:none!important}
     .navbar-header{display:flex;align-items:center;float:none}
@@ -46,12 +47,18 @@
     .main-navigation .navbar-nav{display:flex;align-items:center;margin:0!important;gap:4px}
     .main-navigation .navbar-nav li{display:flex;align-items:center}
     .main-navigation .navbar-nav li a{padding:12px 13px!important;line-height:1.2!important}
+    .main-navigation .navbar-nav li a:not(.hdr-franchise){position:relative}
+    .main-navigation .navbar-nav li a:not(.hdr-franchise)::after{content:'';position:absolute;left:13px;right:13px;bottom:6px;height:2px;background:#e9e34a;transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+    .main-navigation .navbar-nav li a:not(.hdr-franchise):hover::after,.main-navigation .navbar-nav li a:not(.hdr-franchise).active::after{transform:scaleX(1)}
+    .main-navigation-bg .main-navigation .navbar-nav li a:not(.hdr-franchise)::after{background:#c9ae00}
     .hdr-franchise{background:#e9e34a!important;color:#161412!important;padding:10px 18px!important;border-radius:4px;margin-left:10px!important;font-weight:700!important;line-height:1!important;white-space:nowrap}
     .hdr-franchise:hover{background:#d4c82a!important;color:#161412!important}
-    @media(max-width:767px){.navbar-bg-switch{min-height:58px!important}.navbar-bg-switch .container{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;padding:6px 15px!important;position:relative!important}.navbar-header{width:auto!important;margin:0!important}.main-navigation{margin-left:auto!important;display:flex!important;align-items:center!important}.navbar-toggle{margin:0!important;border-color:rgba(255,255,255,.35)!important}.navbar-toggle .icon-bar{background:#fff!important}.main-navigation-bg .navbar-toggle{border-color:rgba(22,20,18,.25)!important}.main-navigation-bg .navbar-toggle .icon-bar{background:#161412!important}.navbar-collapse{position:absolute!important;top:100%!important;left:0!important;right:0!important;z-index:1050!important;width:100%!important;margin-top:0!important;background:rgba(18,16,14,.97)!important;border-top:1px solid #2e2a25!important;margin-top:8px!important;padding:6px 0 12px!important;box-shadow:0 12px 30px rgba(0,0,0,.35)}.main-navigation-bg .navbar-collapse{background:#fff!important;border-top:1px solid #eee!important}.main-navigation .navbar-nav{display:block!important;width:100%!important;margin:0!important}.main-navigation .navbar-nav li{display:block!important;width:100%!important}.main-navigation .navbar-nav li a{padding:11px 16px!important;color:#fff!important}.main-navigation-bg .main-navigation .navbar-nav li a{color:#161412!important}.hdr-franchise{margin:8px 16px 4px!important;display:inline-block!important}.sv-page-hero{min-height:300px!important;padding:125px 0 80px!important}.sv-page-hero .waves,#home .waves{height:44px!important}.sv-foot{padding:46px 0 24px!important}}
-    @media(max-width:520px){.sv-topbar{font-size:9.5px!important;letter-spacing:.06em!important;height:28px!important;padding:0 10px!important}.navbar-bg-switch{top:28px!important}.navbar-bg-switch.main-navigation-bg{top:0!important}.sv-news-form,.sv-news-form input,.sv-news-form button{width:100%!important;min-width:0!important}.sv-form-box{padding:22px 18px!important}}
+    @media(max-width:767px){.navbar-bg-switch{min-height:58px!important}.navbar-bg-switch .container{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:58px!important;padding:6px 15px!important;position:relative!important}.navbar-header{width:auto!important;margin:0!important}.main-navigation{margin-left:auto!important;display:flex!important;align-items:center!important}.navbar-toggle{margin:0!important;border-color:rgba(255,255,255,.35)!important}.navbar-toggle .icon-bar{background:#fff!important}.main-navigation-bg .navbar-toggle{border-color:rgba(22,20,18,.25)!important}.main-navigation-bg .navbar-toggle .icon-bar{background:#161412!important}.navbar-collapse{position:absolute!important;top:100%!important;left:0!important;right:0!important;z-index:1050!important;width:100%!important;margin-top:0!important;background:rgba(18,16,14,.97)!important;border-top:1px solid #2e2a25!important;margin-top:8px!important;padding:6px 0 12px!important;box-shadow:0 12px 30px rgba(0,0,0,.35)}.main-navigation-bg .navbar-collapse{background:#fff!important;border-top:1px solid #eee!important}.main-navigation .navbar-nav{display:block!important;width:100%!important;margin:0!important}.main-navigation .navbar-nav li{display:block!important;width:100%!important}.main-navigation .navbar-nav li a{padding:11px 16px!important;color:#fff!important}.main-navigation-bg .main-navigation .navbar-nav li a{color:#161412!important}.hdr-franchise{margin:8px 16px 4px!important;display:inline-block!important}.sv-page-hero{min-height:300px!important;padding:125px 0 80px!important}.sv-page-hero .waves,#home .waves{height:44px!important}.sv-foot{padding:46px 0 24px!important}h1.hero-heading,h2.hero-heading,.hero-heading{font-size:32px!important;line-height:1.15!important}h1.hero-heading-home,h2.hero-heading-home{font-size:40px!important;line-height:1.1!important}h2.hero-subheading,.hero-subheading{font-size:11px!important;line-height:1.5!important;letter-spacing:.08em!important}}
+    @media(max-width:520px){.sv-topbar{font-size:9.5px!important;letter-spacing:.06em!important;height:28px!important;padding:0 10px!important}.navbar-bg-switch{top:28px!important}.navbar-bg-switch.main-navigation-bg{top:0!important}.sv-news-form,.sv-news-form input,.sv-news-form button{width:100%!important;min-width:0!important}.sv-form-box{padding:22px 18px!important}h1.hero-heading,h2.hero-heading,.hero-heading{font-size:26px!important;line-height:1.2!important}h1.hero-heading-home,h2.hero-heading-home{font-size:34px!important;line-height:1.15!important}}
     /* Brand Gold Accents */
     .hero-subheading span{margin-right:8px}
+    .hero-heading span,h1.hero-heading span,h2.hero-heading span{-webkit-text-stroke:0!important;text-stroke:0!important}
+    .bg-light .hero-heading,.bg-light .hero-subheading{color:#161412!important}
     .hero-heading span,.hero-subheading span,.color-switch,.item-price,.main-navigation .navbar-nav li a:hover,.main-navigation .navbar-nav li a.active,.main-navigation-bg .main-navigation .navbar-nav li a:hover,.main-navigation-bg .main-navigation .navbar-nav li a.active{color:#c9ae00!important}
     .bg-dark .hero-heading span,.bg-dark .hero-subheading span,.bg-dark .item-price,#home .hero-heading span,#home .hero-subheading span,#showcase .hero-heading span{color:#e9e34a!important}
     .to-top-arrow{background:#e9e34a!important;color:#161412!important}
@@ -72,6 +79,9 @@
     .sv-about-img{width:100%;aspect-ratio:4/5;border-radius:6px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.35)}
     .sv-about-img img{width:100%;height:100%;object-fit:cover;display:block}
     .sv-btn{display:inline-block;background:#e9e34a;color:#161412;padding:12px 26px;border-radius:4px;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .25s ease,transform .25s ease}
+    .sv-anim-txt{opacity:0;transform:translateY(22px);transition:opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
+    .sv-anim-txt.is-in{opacity:1;transform:translateY(0)}
+    @media(prefers-reduced-motion:reduce){.sv-anim-txt{opacity:1!important;transform:none!important;transition:none!important}}
     .sv-btn:hover{background:#d4c82a;color:#161412;transform:translateY(-2px)}
     /* Special Offer 6-card grid */
     .sv-offer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -114,9 +124,15 @@
     .sv-foot ul li{margin-bottom:10px;font-size:13px;line-height:1.6}
     .sv-foot a{color:#b5aa99;text-decoration:none;transition:color .2s}
     .sv-foot a:hover{color:#e9e34a}
-    .sv-socials{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
-    .sv-socials a{width:34px;height:34px;border-radius:50%;background:#24211e;color:#d6ccbd;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
-    .sv-socials a:hover{background:#e9e34a;color:#161412}
+    .sv-socials{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .sv-socials a{width:42px;height:42px;border-radius:50%;color:#fff!important;display:inline-flex;align-items:center;justify-content:center;font-size:19px;transition:transform .25s ease,box-shadow .25s ease}
+    .sv-socials a[aria-label='Facebook']{background:#1877F2}
+    .sv-socials a[aria-label='Twitter']{background:#1DA1F2}
+    .sv-socials a[aria-label='Instagram']{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)}
+    .sv-socials a[aria-label='LinkedIn']{background:#0A66C2}
+    .sv-socials a[aria-label='Threads']{background:#000;border:1px solid #3f3a34;font-weight:800;font-size:18px}
+    .sv-socials a[aria-label='YouTube']{background:#FF0000}
+    .sv-socials a:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 6px 16px rgba(0,0,0,.4)}
     .sv-foot-btm{border-top:1px solid #2a2622;margin-top:40px;padding-top:22px;font-size:12px;color:#9a8f80}
     .sv-foot-btm span{color:#e9e34a}
   </style>
@@ -266,7 +282,7 @@
             Welcome to Suravie – Where Flavor Meets Elegance! At Suravie, we blend tradition with innovation to serve you an unforgettable culinary experience. From handpicked ingredients to handcrafted recipes, every dish tells a story of passion, flavor, and finesse. Step into a world of warm hospitality, inviting ambiance, and food that speaks to the soul.
           </p>
           <div style="display:flex;align-items:center;gap:14px;margin-bottom:26px">
-            <img src="img/suravie/sanjeev-kapoor.jpg" alt="Chef Sanjeev Kapoor" style="width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #e9e34a;flex-shrink:0">
+            <img src="img/suravie/ChefSanjeev.jpg" alt="Chef Sanjeev Kapoor" style="width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #e9e34a;flex-shrink:0">
             <div>
               <div style="color:#fff;font-weight:700;font-size:15px;letter-spacing:.03em">Chef Sanjeev Kapoor</div>
               <div style="color:#e9e34a;font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:600">Culinary Inspiration</div>
@@ -473,5 +489,6 @@
       }
     }
   </script>
+  <script>(function(){var els=document.querySelectorAll('section .hero-subheading,section .hero-heading,#about p,.sv-about-copy p,.sv-pillar,.sv-stat-box,.sv-offer-card,.sv-rev-card,.sv-blog-card,.sv-f-card,.sv-c-box');if(!els.length)return;els.forEach(function(el,i){el.classList.add('sv-anim-txt');el.style.transitionDelay=((i%4)*80)+'ms';});if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');}else{en.target.classList.remove('is-in');}});},{threshold:0.08,rootMargin:'0px 0px -20px 0px'});els.forEach(function(el){io.observe(el);});}else{els.forEach(function(el){el.classList.add('is-in');});}})();</script>
 </body>
 </html>
