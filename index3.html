@@ -189,22 +189,28 @@ a{color:inherit;text-decoration:none}
 @media(max-width:960px){.cards4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.cards4{grid-template-columns:1fr}}
 
-/* 06. Newsletter & Footer + Giant Wordmark */
-footer{background:var(--ivory);padding:5.5rem 4vw 2rem;color:var(--ink);border-top:1px solid rgba(29,27,24,.08)}
-.fgrid{display:grid;grid-template-columns:1.2fr .9fr 1.2fr;gap:3rem;align-items:start}
-.fmini{display:grid;grid-template-columns:1fr;gap:18px;align-items:start}
-.fmini>img{width:110px;aspect-ratio:4/5;object-fit:cover}
-.fmini p{font-size:12.5px;color:var(--muted);line-height:1.65;margin-bottom:14px}
-.fnav h4,.fform h4{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-.fnav ul{list-style:none;display:grid;gap:8px;font-size:13px}
-.fnav a:hover{text-decoration:underline}
-.fform form{display:grid;gap:14px}
-.fform input{background:transparent;border:0;border-bottom:1px solid rgba(29,27,24,.25);padding:8px 0;font:inherit;font-size:13px;color:var(--ink);outline:none}
-.fform input:focus{border-bottom-color:var(--ink)}
+/* Newsletter & Footer + Giant Wordmark */
+footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-top:1px solid rgba(29,27,24,.08)}
+.fnews{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;padding-bottom:3rem;margin-bottom:3.5rem;border-bottom:1px solid rgba(29,27,24,.1)}
+.fnews h3{font-family:var(--f-disp);font-size:clamp(1.2rem,2.2vw,1.6rem);text-transform:uppercase;margin-top:6px}
+.fnews form{display:flex;gap:12px;align-items:center;flex-wrap:wrap;flex:1;max-width:460px}
+.fnews input{flex:1;min-width:200px;background:transparent;border:0;border-bottom:1px solid rgba(29,27,24,.28);padding:9px 0;font:inherit;font-size:13px;color:var(--ink);outline:none}
+.fnews input:focus{border-bottom-color:var(--ink)}
+.fgrid{display:grid;grid-template-columns:1.5fr .75fr .85fr 1.15fr;gap:2.8rem;align-items:start}
+.fbrand p{font-size:12.5px;color:var(--muted);line-height:1.7;margin:14px 0 18px;max-width:340px}
+.fsocials{display:flex;gap:8px;flex-wrap:wrap}
+.fsocials a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(29,27,24,.18);display:grid;place-items:center;font-size:12px;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.fsocials a:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.fnav h4{font-family:var(--f-disp);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:16px}
+.fnav ul{list-style:none;display:grid;gap:9px;font-size:12.5px;color:var(--muted)}
+.fnav a:hover{color:var(--ink);text-decoration:underline}
+.fcontact li{display:flex;align-items:flex-start;gap:10px;line-height:1.55}
+.fcontact svg{width:15px;height:15px;flex-shrink:0;margin-top:3px;color:var(--terra)}
 .fword{font-family:var(--f-word);font-weight:900;font-size:clamp(4.4rem,17vw,17rem);line-height:.86;letter-spacing:-.04em;text-transform:uppercase;text-align:center;margin-top:4.5rem;user-select:none;background:linear-gradient(90deg,#B21236 0%,#D8A45C 30%,#84A088 60%,#B35642 85%,#B21236 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fgrad 10s linear infinite}
 @keyframes fgrad{to{background-position:200% center}}
 .fbot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:1.6rem;padding-top:1rem;border-top:1px solid rgba(29,27,24,.1);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-@media(max-width:860px){.fgrid{grid-template-columns:1fr;gap:2.5rem}.fmini{grid-template-columns:1fr}}
+@media(max-width:920px){.fgrid{grid-template-columns:1fr 1fr;gap:2.2rem}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
 
 /* Subtle reveal */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s ease}
@@ -442,44 +448,69 @@ footer{background:var(--ivory);padding:5.5rem 4vw 2rem;color:var(--ink);border-t
   </section>
 </main>
 
-<!-- 06. Newsletter Subscribe & Footer (from index21.html #contact & footer) -->
+<!-- Newsletter Subscribe & 4-Column Footer -->
 <footer id="contact">
+  <div class="fnews">
+    <div>
+      <p class="eyebrow">Newsletter Subscribe</p>
+      <h3>Stay Updated With Sura Vie</h3>
+    </div>
+    <form id="sv-news-form" onsubmit="event.preventDefault();this.innerHTML='<p style=font-size:13px>Subscribed! Thank you for staying updated with Sura Vie.</p>'">
+      <input required type="email" placeholder="Enter your email address">
+      <button type="submit" class="pill">Subscribe</button>
+    </form>
+  </div>
+
   <div class="fgrid">
-    <div class="fmini">
-      <!-- <img src="img/suravie/sanjeev-kapoor.jpg" alt="Chef Sanjeev Kapoor"> -->
-      <div>
-        <img src="img/suravie/logo.png" alt="Sura Vie Logo" style="height:36px;width:auto;margin-bottom:12px;filter:brightness(0.15)">
-        <p>NSP, Second Floor, Pacific Mall, Pitampura, New Delhi, Delhi, 110034<br>digital@skrestaurants.com · +91(12345) 67 899<br>Open Daily: 11 am – 02 am</p>
-        <a href="contact.html" class="pill">Contact Us</a>
+    <div class="fbrand">
+      <img src="img/suravie/logo.png" alt="Sura Vie Logo" style="height:40px;width:auto;filter:brightness(0.15)">
+      <p>Welcome to Suravie – Where Flavor Meets Elegance! At Suravie, we blend tradition with innovation to serve you an unforgettable culinary experience. From handpicked ingredients to handcrafted recipes, flavor, and finesse. Step into a world of warm hospitality, inviting ambiance, and food that speaks to the soul.</p>
+      <div class="fsocials">
+        <a href="#home" aria-label="Facebook">f</a>
+        <a href="#home" aria-label="Twitter">𝕏</a>
+        <a href="#home" aria-label="Instagram">◎</a>
+        <a href="#home" aria-label="LinkedIn">in</a>
+        <a href="#home" aria-label="Threads">@</a>
+        <a href="#home" aria-label="YouTube">▶</a>
       </div>
     </div>
+
     <div class="fnav">
-      <h4>About &amp; Facilities</h4>
+      <h4>About</h4>
       <ul>
         <li><a href="about.html">About Us</a></li>
         <li><a href="contact.html#join">Join Us</a></li>
         <li><a href="menu.html">Our Menu</a></li>
         <li><a href="franchise.html">Franchise</a></li>
+      </ul>
+    </div>
+
+    <div class="fnav">
+      <h4>Facilities</h4>
+      <ul>
         <li><a href="contact.html#private-functions">Private Functions</a></li>
         <li><a href="gallery.html">Menu Gallery</a></li>
         <li><a href="menu.html#offers">Special Offers</a></li>
+        <li><a href="menu.html#special">Special Menu</a></li>
         <li><a href="menu.html#weekend">Weekend Menu</a></li>
       </ul>
     </div>
-    <div class="fform">
-      <h4>Newsletter Subscribe</h4>
-      <form id="sv-news-form" onsubmit="event.preventDefault();this.innerHTML='<p style=font-size:13px>Subscribed! Thank you for staying updated with Sura Vie.</p>'">
-        <p style="font-size:13px;color:var(--muted)">Stay Updated With Sura Vie — seasonal menus, chef specials &amp; events.</p>
-        <input required type="email" placeholder="Enter your email address">
-        <div style="margin-top:6px"><button type="submit" class="pill">Subscribe</button></div>
-      </form>
+
+    <div class="fnav fcontact">
+      <h4>Contact</h4>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg><span>NSP, Second Floor, Pacific Mall, Pitampura, New Delhi, Delhi, 110034</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:digital@skrestaurants.com">digital@skrestaurants.com</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L9.1 11a16 16 0 0 0 3.9 3.9l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg><a href="tel:+911234567899">+91(12345) 67 899</a></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>11 am - 02 am</span></li>
+      </ul>
     </div>
   </div>
 
   <div class="fword" aria-hidden="true">SURA VIE</div>
 
   <div class="fbot">
-    <span>© 2026 Sura Vie · All Rights Reserved</span>
+    <span>© 2025 Suravie, All Rights Reserved</span>
     <span>Pacific Mall, NSP · Pitampura, New Delhi · 11 AM – 02 AM</span>
   </div>
 </footer>
