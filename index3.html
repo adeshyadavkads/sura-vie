@@ -75,15 +75,26 @@ a{color:inherit;text-decoration:none}
 .cat-sec{background:var(--sand);padding:6rem 4vw 5rem}
 .cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
 .cat-head h2{font-size:clamp(1.8rem,3.6vw,3rem);margin-top:8px}
-.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cat-card{position:relative;aspect-ratio:5/5;overflow:hidden;color:#FAF8F4;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#1d1b18}
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:12px}
+.cat-card{position:relative;overflow:hidden;color:#FAF8F4;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#1d1b18}
+.cat-card:nth-child(1){grid-column:span 2;grid-row:span 2}
+.cat-card:nth-child(3){grid-row:span 2}
+.cat-card:nth-child(6){grid-column:span 2}
+.cat-card:nth-child(7){grid-row:span 2}
+.cat-card:nth-child(8){grid-column:span 3}
 .cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .cat-card:hover img{transform:scale(1.07)}
-.cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.15) 0%,rgba(18,16,14,.15) 45%,rgba(18,16,14,.78) 100%)}
 .cat-card>*:not(img){position:relative;z-index:2}
 .cat-name{font-family:var(--f-disp);font-size:18px;text-transform:uppercase;letter-spacing:.04em}
-@media(max-width:900px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.cat-grid{grid-template-columns:1fr}}
+@media(max-width:900px){
+  .cat-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+  .cat-card:nth-child(1),.cat-card:nth-child(6){grid-column:span 2;grid-row:span 1}
+  .cat-card:nth-child(3),.cat-card:nth-child(7),.cat-card:nth-child(8){grid-column:span 1;grid-row:span 1}
+}
+@media(max-width:520px){
+  .cat-grid{grid-template-columns:1fr;grid-auto-rows:220px}
+  .cat-card:nth-child(n){grid-column:span 1;grid-row:span 1}
+}
 
 /* 02. Why Choose Us (index3 architectural split) */
 .why-sec{background:var(--ivory);padding:6rem 4vw;display:grid;grid-template-columns:1.05fr 1fr;gap:4rem;align-items:center}
