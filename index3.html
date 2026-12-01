@@ -76,7 +76,7 @@ a{color:inherit;text-decoration:none}
 .cat-head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;flex-wrap:wrap;margin-bottom:2.8rem}
 .cat-head h2{font-size:clamp(1.8rem,3.6vw,3rem);margin-top:8px}
 .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.cat-card{position:relative;aspect-ratio:4/3.2;overflow:hidden;color:#FAF8F4;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#1d1b18}
+.cat-card{position:relative;aspect-ratio:5/5;overflow:hidden;color:#FAF8F4;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#1d1b18}
 .cat-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .cat-card:hover img{transform:scale(1.07)}
 .cat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.15) 0%,rgba(18,16,14,.15) 45%,rgba(18,16,14,.78) 100%)}
@@ -91,7 +91,7 @@ a{color:inherit;text-decoration:none}
 .why-img img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
 .why-sec:hover .why-img img{transform:scale(1.03)}
 .why-body h2{font-size:clamp(1.7rem,3.1vw,2.6rem);margin-top:10px}
-.why-body p{margin-top:18px;font-size:14px;color:var(--muted);line-height:1.75;max-width:500px}
+.why-body p{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.75;max-width:500px}
 .why-chef{display:flex;align-items:center;gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid rgba(29,27,24,.1)}
 .why-chef img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top;border:1px solid rgba(29,27,24,.2)}
 .why-chef strong{display:block;font-family:var(--f-disp);font-size:14px;text-transform:uppercase;letter-spacing:.05em}
@@ -118,12 +118,12 @@ a{color:inherit;text-decoration:none}
 .split-bottom p{margin-bottom:18px;opacity:.92}
 @media(max-width:860px){.split-sec{grid-template-columns:1fr}}
 
-/* Full-width Ambience Photo + Play Overlay */
-.amb-band{position:relative;height:62vh;min-height:360px;overflow:hidden;display:grid;place-items:center;background:#1d1b18}
-.amb-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
-.amb-band:hover img{transform:scale(1.03)}
+/* Full-width Ambience Photo + Play Overlay (Parallax Background) */
+.amb-band{position:relative;height:62vh;min-height:360px;overflow:hidden;display:grid;place-items:center;background:#1d1b18 url('img/index3/ambience.jpg') center center/cover no-repeat fixed}
+.amb-band.rv{transform:none}
 .amb-band::after{content:"";position:absolute;inset:0;background:rgba(20,16,13,.45);z-index:1}
 .amb-band .play-btn{position:relative;z-index:2;margin:0;width:72px;height:72px}
+@media(hover:none),(max-width:860px){.amb-band{background-attachment:scroll}}
 
 /* 03. Special Offer — Offset Statement + Menu List */
 .statement{background:var(--sand);padding:6.5rem 4vw 5.5rem;display:grid;grid-template-columns:1fr 1.8fr;gap:2rem;align-items:start}
@@ -147,7 +147,7 @@ a{color:inherit;text-decoration:none}
 .play-btn:hover{transform:scale(1.08);background:var(--ivory);color:var(--ink)}
 
 /* 4-Column Photo Strip */
-.strip4{background:var(--sand);padding:4rem 4vw 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.strip4{background:var(--sand);padding:4rem 4vw;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .strip4 a{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1d1b18;display:block}
 .strip4 img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
 .strip4 a:hover img{transform:scale(1.06)}
@@ -274,11 +274,11 @@ footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-t
     <img src="img/index3/hero.jpg" alt="Sura Vie by Sanjeev Kapoor">
     <div class="hero-in">
       <p class="eyebrow" style="margin-bottom:12px">25 Years Of Craft · Tandoor &amp; Dim Sum</p>
-      <h1 class="disp">Sura Vie.<br><span style="font-family:var(--f-script);text-transform:none;font-weight:700;letter-spacing:0;color:#E6DF9A">Live it up!</span></h1>
+      <h1 class="disp">Sura Vie<br><span style="font-family:var(--f-script);text-transform:none;font-weight:700;letter-spacing:0;color:#E6DF9A">Live it up!</span></h1>
       <p class="hero-para">Where flavor meets elegance — slow-simmered North Indian classics, smoky tandoor plates, and hand-folded dim sum at Pacific Mall, NSP.</p>
     </div>
   </section>
-
+ 
   <!-- 01. Choose Your Best Category (from index21.html #category) -->
   <section id="category" class="cat-sec rv">
     <div class="cat-head">
@@ -320,9 +320,15 @@ footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-t
     </div>
   </section>
 
+  <!-- 4-Column Culinary Photo Strip -->
+  <section class="strip4 rv" aria-label="Culinary Highlights">
+    <a href="gallery.html"><img src="img/suravie/5.jpeg" alt="Handcrafted Dim Sum & Bowls"></a>
+    <a href="gallery.html"><img src="img/index3/cat-pizza.jpg" alt="Wood-Fired Artisan Pizza"></a>
+    <a href="gallery.html"><img src="img/suravie/6.jpeg" alt="Steaming Asian Sizzler"></a>
+    <a href="gallery.html"><img src="img/suravie/3.jpeg" alt="Slow-Simmered Indian Curries"></a>
+  </section>
   <!-- Full-Width Ambience Photo + Play Button -->
-  <section class="amb-band rv">
-    <img src="img/index3/ambience.jpg" alt="Sura Vie lounge terrace">
+  <section class="amb-band rv" aria-label="Sura Vie lounge terrace">
     <a href="https://www.youtube.com/watch?v=X_7P4YmkfY8" target="_blank" rel="noopener" class="play-btn" aria-label="Play Sura Vie Video"></a>
   </section>
 
@@ -361,13 +367,7 @@ footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-t
     </div>
   </section>
 
-  <!-- 4-Column Culinary Photo Strip -->
-  <section class="strip4 rv" aria-label="Culinary Highlights">
-    <a href="gallery.html"><img src="img/suravie/5.jpeg" alt="Handcrafted Dim Sum & Bowls"></a>
-    <a href="gallery.html"><img src="img/suravie/7.jpeg" alt="Signature Coolers & Shakes"></a>
-    <a href="gallery.html"><img src="img/suravie/6.jpeg" alt="Steaming Asian Sizzler"></a>
-    <a href="gallery.html"><img src="img/suravie/3.jpeg" alt="Slow-Simmered Indian Curries"></a>
-  </section>
+ 
 
   <!-- 04. Our Customers' Feedback (Sticky scroll-track for 4 clients) -->
   <section id="reviews" class="rev-track">
