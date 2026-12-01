@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sura Vie by Sanjeev Kapoor — Concept 01: Midnight Atelier</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B0A09;
+      --surface: #141210;
+      --surface-elevated: #1C1916;
+      --ink: #F4EFE6;
+      --ink-muted: #A39887;
+      --gold: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --border: rgba(244, 239, 230, 0.11);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { overflow-x: hidden; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    .container { width: min(1320px, 90vw); margin: 0 auto; }
+    .eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--gold); display: inline-flex; align-items: center; gap: 12px;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--gold); }
+
+    /* Concept Banner */
+    .concept-bar {
+      background: #181512; border-bottom: 1px solid var(--border);
+      padding: 8px 5vw; display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted);
+    }
+    .concept-bar a { color: var(--gold); font-weight: 600; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 10, 9, 0.84); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 78px; gap: 24px;
+    }
+    .brand-mark { display: flex; align-items: center; gap: 14px; }
+    .brand-mark img { height: 38px; width: auto; object-fit: contain; }
+    .brand-sub { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); border-left: 1px solid var(--border); padding-left: 14px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); transition: color .25s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 24px; font-size: 11px; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; transition: all .3s cubic-bezier(.16,1,.3,1); cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-gold { background: var(--gold); color: #0B0A09; }
+    .btn-gold:hover { background: #e3c152; transform: translateY(-2px); }
+    .btn-outline { border-color: rgba(244, 239, 230, 0.28); color: var(--ink); background: transparent; }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Hero */
+    .hero {
+      position: relative; min-height: calc(100vh - 114px);
+      display: grid; grid-template-columns: 1.05fr 0.95fr; align-items: stretch;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-copy {
+      padding: 72px 5vw 64px 5vw; display: flex; flex-direction: column; justify-content: space-between;
+      background: radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08), transparent 55%);
+    }
+    .hero-title {
+      font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 5.6vw, 82px);
+      line-height: 0.98; letter-spacing: -0.02em; margin: 24px 0 24px;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+    .hero-lead {
+      font-size: 16px; color: var(--ink-muted); max-width: 520px; line-height: 1.75; margin-bottom: 36px;
+    }
+    .dual-path {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px;
+    }
+    .path-card {
+      padding: 22px; background: var(--surface); border: 1px solid var(--border);
+      transition: border-color .3s, transform .3s; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .path-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .path-card.is-investor { background: linear-gradient(145deg, #1A1610, #12100D); border-color: rgba(212,175,55,0.35); }
+    .path-tag { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .path-card h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.15; }
+    .path-card p { font-size: 13px; color: var(--ink-muted); }
+    .path-link { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+    .path-card.is-investor .path-link { color: var(--gold); }
+
+    .hero-visual { position: relative; min-height: 520px; overflow: hidden; border-left: 1px solid var(--border); }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.86) contrast(1.06); }
+    .hero-visual::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(11,10,9,0.85) 0%, transparent 45%);
+    }
+    .hero-caption {
+      position: absolute; bottom: 32px; left: 32px; right: 32px; z-index: 2;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+      padding: 20px 24px; background: rgba(11, 10, 9, 0.72); backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+    }
+    .hero-caption strong { display: block; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .hero-caption span { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.06em; }
+
+    /* Credibility Strip */
+    .trust-strip {
+      border-bottom: 1px solid var(--border); background: var(--surface);
+      padding: 26px 0;
+    }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;
+    }
+    .trust-item { border-left: 1px solid var(--border); padding-left: 20px; }
+    .trust-item:first-child { border-left: none; padding-left: 0; }
+    .trust-num { font-family: var(--serif); font-size: 34px; color: var(--gold); line-height: 1; }
+    .trust-label { font-size: 12px; color: var(--ink-muted); margin-top: 6px; letter-spacing: 0.04em; }
+
+    /* Sanjeev Kapoor Lineage Section (Asymmetric Editorial) */
+    .section { padding: 110px 0; border-bottom: 1px solid var(--border); }
+    .lineage-grid {
+      display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 72px; align-items: center;
+    }
+    .portrait-frame { position: relative; }
+    .portrait-frame img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top;
+      border: 1px solid var(--border);
+    }
+    .portrait-badge {
+      position: absolute; bottom: -22px; right: -22px; background: var(--gold); color: #0B0A09;
+      padding: 20px 24px; max-width: 240px;
+    }
+    .portrait-badge strong { display: block; font-family: var(--serif); font-size: 22px; line-height: 1.1; }
+    .portrait-badge span { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .section-title {
+      font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4vw, 56px);
+      line-height: 1.05; margin: 18px 0 24px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .editorial-p { font-size: 16px; color: var(--ink-muted); line-height: 1.8; margin-bottom: 20px; max-width: 580px; }
+    .quote-block {
+      margin: 32px 0; padding: 24px 0 24px 24px; border-left: 2px solid var(--gold);
+      font-family: var(--serif); font-size: 24px; font-style: italic; color: var(--ink); line-height: 1.4;
+    }
+
+    /* Experience & Ambience Mosaic */
+    .mosaic-header {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; margin-bottom: 56px; flex-wrap: wrap;
+    }
+    .mosaic-grid {
+      display: grid; grid-template-columns: 1.3fr 0.9fr 0.9fr; gap: 20px;
+    }
+    .mosaic-card { position: relative; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+    .mosaic-card.tall { grid-row: span 2; min-height: 540px; }
+    .mosaic-card:not(.tall) { min-height: 260px; }
+    .mosaic-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.16,1,.3,1); }
+    .mosaic-card:hover img { transform: scale(1.04); }
+    .mosaic-overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,10,9,0.88) 0%, transparent 55%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+    }
+    .mosaic-overlay span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    .mosaic-overlay h3 { font-family: var(--serif); font-size: 26px; font-weight: 500; margin-top: 4px; }
+
+    /* Culinary Categories Horizontal List */
+    .menu-showcase { background: var(--surface); }
+    .cuisine-rows { border-top: 1px solid var(--border); margin-top: 44px; }
+    .cuisine-row {
+      display: grid; grid-template-columns: 80px 1.2fr 1.6fr auto; align-items: center; gap: 24px;
+      padding: 28px 0; border-bottom: 1px solid var(--border); transition: background .25s, padding .25s;
+    }
+    .cuisine-row:hover { background: rgba(212, 175, 55, 0.04); padding-left: 16px; padding-right: 16px; }
+    .cuisine-idx { font-family: var(--serif); font-size: 28px; color: var(--gold); }
+    .cuisine-name { font-family: var(--serif); font-size: 32px; font-weight: 500; }
+    .cuisine-desc { font-size: 14px; color: var(--ink-muted); }
+
+    /* FLAGSHIP FRANCHISE ARCHITECTURE (CENTERPIECE) */
+    .franchise-section {
+      background: linear-gradient(180deg, #0E0C0A 0%, #16130F 100%);
+      position: relative;
+    }
+    .franchise-top {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: end; margin-bottom: 64px;
+    }
+    .format-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+    .format-tab {
+      padding: 12px 20px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink-muted); font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; cursor: pointer; transition: all .25s;
+    }
+    .format-tab.active, .format-tab:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+
+    .format-panel {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 36px;
+      background: var(--surface); border: 1px solid rgba(212,175,55,0.28); padding: 42px;
+      margin-bottom: 48px;
+    }
+    .format-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .metric-box small { display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); }
+    .metric-box strong { font-family: var(--serif); font-size: 28px; color: var(--gold); font-weight: 500; }
+
+    .support-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 56px; }
+    .support-card {
+      padding: 28px 24px; background: var(--surface-elevated); border: 1px solid var(--border);
+    }
+    .support-card span { font-family: var(--serif); font-size: 26px; color: var(--gold); display: block; margin-bottom: 12px; }
+    .support-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; letter-spacing: 0.02em; }
+    .support-card p { font-size: 13px; color: var(--ink-muted); line-height: 1.65; }
+
+    .investor-cta-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap;
+      padding: 36px 42px; background: var(--gold); color: #0B0A09;
+    }
+    .investor-cta-bar h3 { font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1.1; }
+    .investor-cta-bar p { font-size: 14px; opacity: 0.85; max-width: 520px; margin-top: 6px; }
+    .btn-dark { background: #0B0A09; color: var(--ink); }
+    .btn-dark:hover { background: #1e1b18; transform: translateY(-2px); }
+
+    /* Locations & Press */
+    .locations-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .location-card {
+      padding: 36px; background: var(--surface); border: 1px solid var(--border);
+    }
+    .location-card h4 { font-family: var(--serif); font-size: 28px; margin: 10px 0 12px; }
+    .location-meta { font-size: 13px; color: var(--ink-muted); line-height: 1.8; }
+
+    /* Footer */
+    footer { padding: 72px 0 36px; background: #070605; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 40px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+    .footer-col h5 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: grid; gap: 10px; font-size: 13px; color: var(--ink-muted); }
+    .footer-col a:hover { color: var(--ink); }
+    .footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-muted); flex-wrap: wrap; gap: 12px; }
+
+    @media (max-width: 1024px) {
+      .hero, .lineage-grid, .franchise-top, .format-panel, .locations-grid, .footer-grid { grid-template-columns: 1fr; }
+      .mosaic-grid, .support-grid, .trust-grid { grid-template-columns: 1fr 1fr; }
+      .cuisine-row { grid-template-columns: 50px 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .dual-path, .mosaic-grid, .support-grid, .trust-grid, .format-metrics { grid-template-columns: 1fr; }
+      .portrait-badge { position: static; margin-top: 16px; max-width: 100%; }
+      .format-panel { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="concept-bar">
+    <span>Creative Direction 01 — <strong>Midnight Atelier (Architectural Editorial)</strong></span>
+    <div>
+      <a href="concepts.html">All Concepts</a> &nbsp;·&nbsp; <a href="concept-2.html">View Concept 02 &rarr;</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand-mark">
+        <img src="img/suravie/logo.png" alt="Sura Vie Logo">
+        <span class="brand-sub">By Chef Sanjeev Kapoor</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#experience">The Experience</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#locations">Locations</a></li>
+        <li><a href="#franchise">Franchise</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="menu.html" class="btn btn-outline">Explore Menu</a>
+        <a href="#franchise" class="btn btn-gold">Partner With Us</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO WITH DUAL AUDIENCE PATHING -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div>
+          <span class="eyebrow">International Hospitality · Est. 25 Years</span>
+          <h1 class="hero-title">Where Culinary <em>Heritage</em> Meets Scale.</h1>
+          <p class="hero-lead">
+            Associated with Padma Shri Chef Sanjeev Kapoor, Sura Vie is a contemporary multi-cuisine dining &amp; lounge destination crafted for discerning guests and visionary franchise partners.
+          </p>
+        </div>
+
+        <div class="dual-path">
+          <a href="#experience" class="path-card">
+            <div>
+              <span class="path-tag">01 / For Guests</span>
+              <h3>Dine &amp; Experience</h3>
+              <p>Tandoor craft, hand-folded dim sum, wood-fired plates &amp; late-evening ambience.</p>
+            </div>
+            <span class="path-link">Explore Flagship &amp; Menu &rarr;</span>
+          </a>
+          <a href="#franchise" class="path-card is-investor">
+            <div>
+              <span class="path-tag">02 / For Investors</span>
+              <h3>Franchise Ownership</h3>
+              <p>Turnkey kitchen systems, Chef Sanjeev Kapoor brand equity &amp; 3 scalable formats.</p>
+            </div>
+            <span class="path-link">Explore Investment Model &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="img/suravie/stylebanner.png" alt="Sura Vie Dining Ambience and Cuisine">
+        <div class="hero-caption">
+          <div>
+            <strong>Flagship: Pacific Mall, NSP</strong>
+            <span>Pitampura, New Delhi · Open Daily 11 AM – 02 AM</span>
+          </div>
+          <a href="#locations" class="btn btn-outline" style="padding:10px 16px;">View Outlet</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREDIBILITY METRICS -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-num">25+ Yrs</div>
+          <div class="trust-label">Culinary &amp; hospitality craft heritage</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">Sanjeev Kapoor</div>
+          <div class="trust-label">Associated culinary leadership &amp; trust</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">3 Formats</div>
+          <div class="trust-label">Flagship, High-Street Lounge &amp; Express</div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-num">360° SOPs</div>
+          <div class="trust-label">Kitchen design, training &amp; supply chain</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SANJEEV KAPOOR LINEAGE & STORY -->
+    <section id="story" class="section">
+      <div class="container lineage-grid">
+        <div class="portrait-frame">
+          <img src="img/suravie/ChefSanjeev.jpg" alt="Chef Sanjeev Kapoor — Sura Vie">
+          <div class="portrait-badge">
+            <span>Culinary Association</span>
+            <strong>Chef Sanjeev Kapoor</strong>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Our Story &amp; Philosophy</span>
+          <h2 class="section-title">A Legacy Built on <em>Craft</em>, Warmth &amp; Consistency.</h2>
+          <p class="editorial-p">
+            Sura Vie—literally “Live It Up”—was conceived to bridge timeless Indian hospitality with contemporary global dining. Every recipe balances handpicked ingredients, disciplined kitchen technique, and theatre at the table.
+          </p>
+          <blockquote class="quote-block">
+            “Great hospitality is not just a memorable evening—it is a repeatable standard of excellence that guests trust across every city.”
+          </blockquote>
+          <p class="editorial-p">
+            From slow-simmered North Indian tandoor classics to artisanal dim sum and wood-fired specialties, Sura Vie operates with standardized culinary playbooks designed for multi-city expansion.
+          </p>
+          <a href="about.html" class="btn btn-outline">Read Our Full Story &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE EXPERIENCE & AMBIENCE MOSAIC -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="mosaic-header">
+          <div>
+            <span class="eyebrow">The Experience</span>
+            <h2 class="section-title" style="margin-bottom:0;">Ambience, Lifestyle &amp; <em>Theatre</em></h2>
+          </div>
+          <p class="editorial-p" style="margin-bottom:0;">Designed for family celebrations, executive lunches, and late-night lounge energy until 2 AM.</p>
+        </div>
+
+        <div class="mosaic-grid">
+          <div class="mosaic-card tall">
+            <img src="img/inside/1.jpg" alt="Sura Vie Dining Room Interior">
+            <div class="mosaic-overlay">
+              <span>Interior Architecture</span>
+              <h3>Warm Gold &amp; Timber Dining</h3>
+            </div>
+          </div>
+          <div class="mosaic-card">
+            <img src="img/suravie/1.jpeg" alt="Sura Vie Signature Dish">
+            <div class="mosaic-overlay">
+              <span>Culinary Theatre</span>
+              <h3>Plated Signatures</h3>
+            </div>
+          </div>
+          <div class="mosaic-card">
+            <img src="img/suravie/3.jpeg" alt="Sura Vie Multi-Cuisine Spread">
+            <div class="mosaic-overlay">
+              <span>All-Day Dining</span>
+              <h3>From Lunch to 2 AM</h3>
+            </div>
+          </div>
+          <div class="mosaic-card">
+            <img src="img/inside/2.jpg" alt="Sura Vie Lounge Seating">
+            <div class="mosaic-overlay">
+              <span>Private Functions</span>
+              <h3>Curated Gatherings</h3>
+            </div>
+          </div>
+          <div class="mosaic-card">
+            <img src="img/suravie/5.jpeg" alt="Sura Vie Beverage & Platter">
+            <div class="mosaic-overlay">
+              <span>Mixology &amp; Shakes</span>
+              <h3>Artisanal Pours</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU CATEGORIES -->
+    <section id="menu" class="section menu-showcase">
+      <div class="container">
+        <span class="eyebrow">Our Menu</span>
+        <h2 class="section-title">Four Pillars of <em>Flavor</em></h2>
+        <div class="cuisine-rows">
+          <a href="menu.html" class="cuisine-row">
+            <span class="cuisine-idx">01</span>
+            <span class="cuisine-name">Royal Tandoor &amp; Curries</span>
+            <span class="cuisine-desc">Slow-simmered gravies, charcoal-kissed kebabs &amp; heirloom spice blends.</span>
+            <span class="path-link">View Dishes &rarr;</span>
+          </a>
+          <a href="menu.html" class="cuisine-row">
+            <span class="cuisine-idx">02</span>
+            <span class="cuisine-name">Hand-Folded Dim Sum &amp; Asian</span>
+            <span class="cuisine-desc">Delicate steamed baskets, wok-tossed classics &amp; bold umami glazes.</span>
+            <span class="path-link">View Dishes &rarr;</span>
+          </a>
+          <a href="menu.html" class="cuisine-row">
+            <span class="cuisine-idx">03</span>
+            <span class="cuisine-name">Wood-Fired &amp; Continental</span>
+            <span class="cuisine-desc">Artisanal flatbreads, crisp small plates &amp; contemporary comfort mains.</span>
+            <span class="path-link">View Dishes &rarr;</span>
+          </a>
+          <a href="menu.html" class="cuisine-row">
+            <span class="cuisine-idx">04</span>
+            <span class="cuisine-name">Signature Beverages &amp; Desserts</span>
+            <span class="cuisine-desc">Citrus coolers, craft shakes &amp; indulgent finales crafted in-house.</span>
+            <span class="path-link">View Dishes &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRANCHISE CENTERPIECE -->
+    <section id="franchise" class="section franchise-section">
+      <div class="container">
+        <div class="franchise-top">
+          <div>
+            <span class="eyebrow">Franchise Opportunity</span>
+            <h2 class="section-title" style="margin-bottom:0;">Built for <em>Investors</em> Seeking Proven Brand Equity.</h2>
+          </div>
+          <p class="editorial-p" style="margin-bottom:0;">
+            Partner with a hospitality brand backed by Chef Sanjeev Kapoor’s national recognition, standardized kitchen operations, and a high-appeal multi-cuisine menu engineered for strong unit economics.
+          </p>
+        </div>
+
+        <div class="format-tabs" role="tablist">
+          <button class="format-tab active" data-format="flagship">01 · Flagship Fine Dining</button>
+          <button class="format-tab" data-format="lounge">02 · Mall / High-Street Lounge</button>
+          <button class="format-tab" data-format="express">03 · Sura Vie Express</button>
+        </div>
+
+        <div class="format-panel" id="format-panel">
+          <div>
+            <span class="eyebrow" id="fmt-tag">Format 01 · Hero Destination</span>
+            <h3 class="section-title" id="fmt-title" style="font-size:38px; margin:12px 0 14px;">Flagship Fine Dining</h3>
+            <p class="editorial-p" id="fmt-desc" style="margin-bottom:0;">
+              Full-scale destination restaurant with private dining alcoves, live tandoor &amp; dim sum theatre, and late-evening lounge service—modeled after our Pacific Mall, NSP flagship.
+            </p>
+            <div class="format-metrics">
+              <div class="metric-box">
+                <small>Footprint</small>
+                <strong id="fmt-area">2,500+ sq ft</strong>
+              </div>
+              <div class="metric-box">
+                <small>Menu Scope</small>
+                <strong id="fmt-menu">Full Multi-Cuisine</strong>
+              </div>
+              <div class="metric-box">
+                <small>Target Location</small>
+                <strong id="fmt-loc">Prime Malls &amp; High St.</strong>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:space-between; border-left:1px solid var(--border); padding-left:32px;">
+            <div>
+              <span class="path-tag">Why Partners Choose Sura Vie</span>
+              <ul style="list-style:none; margin-top:16px; display:grid; gap:12px; font-size:14px; color:var(--ink-muted);">
+                <li>✓ Immediate trust via Chef Sanjeev Kapoor association</li>
+                <li>✓ Broad family + corporate + youth appeal</li>
+                <li>✓ Centralised recipes &amp; vendor onboarding</li>
+                <li>✓ Launch marketing &amp; territory protection</li>
+              </ul>
+            </div>
+            <a href="franchise.html" class="btn btn-gold" style="margin-top:24px;">Request Franchise Dossier &rarr;</a>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <div class="support-card">
+            <span>01</span>
+            <h4>Site &amp; Kitchen Design</h4>
+            <p>End-to-end architectural layouts, MEP kitchen planning, and interior brand guidelines.</p>
+          </div>
+          <div class="support-card">
+            <span>02</span>
+            <h4>Chef &amp; Staff Training</h4>
+            <p>Intensive culinary onboarding, standardized SOPs, and service hospitality certification.</p>
+          </div>
+          <div class="support-card">
+            <span>03</span>
+            <h4>Supply Chain &amp; QA</h4>
+            <p>Centralized proprietary spice blends, vendor playbooks, and periodic quality audits.</p>
+          </div>
+          <div class="support-card">
+            <span>04</span>
+            <h4>Launch &amp; Growth</h4>
+            <p>Pre-opening PR, digital acquisition campaigns, and seasonal menu refreshes.</p>
+          </div>
+        </div>
+
+        <div class="investor-cta-bar">
+          <div>
+            <h3>Ready to Bring Sura Vie to Your City?</h3>
+            <p>Connect directly with our franchise expansion team for format specifications, territory availability, and investment deck.</p>
+          </div>
+          <a href="franchise.html" class="btn btn-dark">Submit Franchise Enquiry &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATIONS & PRESS -->
+    <section id="locations" class="section">
+      <div class="container locations-grid">
+        <div class="location-card">
+          <span class="eyebrow">Flagship Presence</span>
+          <h4>Pacific Mall, NSP Pitampura</h4>
+          <p class="location-meta">
+            NSP, Second Floor, Pacific Mall, Pitampura, New Delhi, Delhi 110034<br>
+            Hours: 11:00 AM – 02:00 AM · All Days<br>
+            Phone: +91 (12345) 67 899 · digital@skrestaurants.com
+          </p>
+          <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-gold">Reserve / Enquire</a>
+            <a href="blog.html" class="btn btn-outline">News &amp; Media</a>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Expansion Vision</span>
+          <h2 class="section-title">Growing Across <em>India’s</em> Premier Dining Corridors.</h2>
+          <p class="editorial-p">
+            Building on our flagship success in New Delhi, Sura Vie is actively onboarding franchise partners across Tier-1 &amp; Tier-2 metropolitan hubs, lifestyle malls, and destination high streets.
+          </p>
+          <a href="franchise.html" class="path-link" style="color:var(--gold);">Check Territory Availability &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="img/suravie/logo.png" alt="Sura Vie" style="height:42px; margin-bottom:18px;">
+          <p style="font-size:13px; color:var(--ink-muted); max-width:300px; line-height:1.7;">
+            Sura Vie by Sanjeev Kapoor — Contemporary multi-cuisine hospitality &amp; scalable franchise dining.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Dining</h5>
+          <ul>
+            <li><a href="about.html">Our Story</a></li>
+            <li><a href="gallery.html">The Experience</a></li>
+            <li><a href="menu.html">Our Menu</a></li>
+            <li><a href="reviews.html">Guest Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Business</h5>
+          <ul>
+            <li><a href="franchise.html">Franchise Opportunity</a></li>
+            <li><a href="blog.html">News &amp; Media</a></li>
+            <li><a href="contact.html">Private Functions</a></li>
+            <li><a href="contact.html">Corporate Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Flagship</h5>
+          <ul>
+            <li>Pacific Mall, NSP, Pitampura, New Delhi</li>
+            <li>11:00 AM – 02:00 AM</li>
+            <li>digital@skrestaurants.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Sura Vie. All Rights Reserved.</span>
+        <span>Concept 01: Midnight Atelier · For Internal Creative Review</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const formats = {
+      flagship: {
+        tag: "Format 01 · Hero Destination",
+        title: "Flagship Fine Dining",
+        desc: "Full-scale destination restaurant with private dining alcoves, live tandoor & dim sum theatre, and late-evening lounge service—modeled after our Pacific Mall, NSP flagship.",
+        area: "2,500+ sq ft",
+        menu: "Full Multi-Cuisine",
+        loc: "Prime Malls & High St."
+      },
+      lounge: {
+        tag: "Format 02 · Urban Social",
+        title: "Mall & High-Street Lounge",
+        desc: "High-turnover contemporary dining & beverage lounge tailored for lifestyle malls, business districts, and cosmopolitan neighborhoods.",
+        area: "1,500 – 2,200 sq ft",
+        menu: "Curated Signatures",
+        loc: "Lifestyle Hubs"
+      },
+      express: {
+        tag: "Format 03 · High Velocity",
+        title: "Sura Vie Express",
+        desc: "Compact, high-margin kitchen footprint engineered for premium food courts, transit hubs, and rapid multi-unit expansion.",
+        area: "450 – 800 sq ft",
+        menu: "Best-Sellers & Combos",
+        loc: "Food Courts & Transit"
+      }
+    };
+
+    document.querySelectorAll(".format-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".format-tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const d = formats[btn.dataset.format];
+        document.getElementById("fmt-tag").textContent = d.tag;
+        document.getElementById("fmt-title").textContent = d.title;
+        document.getElementById("fmt-desc").textContent = d.desc;
+        document.getElementById("fmt-area").textContent = d.area;
+        document.getElementById("fmt-menu").textContent = d.menu;
+        document.getElementById("fmt-loc").textContent = d.loc;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sura Vie by Sanjeev Kapoor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap">
+<style>
+:root{--red:#B21236;--cream:#FBF1E3;--ink:#2a0d14;--gold:#E8A33D;--card:#fff7ea;--muted:#6b4a50;--f-disp:'Syne',sans-serif;--f-serif:'Instrument Serif',Georgia,serif;--f-sans:'Plus Jakarta Sans',system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cream:#1d0a10;--ink:#fbeedd;--card:#2b1119;--muted:#d1b3b3}}
+:root[data-theme="dark"]{--cream:#1d0a10;--ink:#fbeedd;--card:#2b1119;--muted:#d1b3b3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--cream);color:var(--ink);font-family:var(--f-sans);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:var(--f-disp);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.pron i,#loader p,.def .word{font-family:var(--f-serif);font-style:italic;font-weight:400}
+h1{font-size:clamp(2.6rem,8vw,6.5rem)}h2{font-size:clamp(2rem,5vw,4rem)}
+section{padding:clamp(3rem,8vw,6rem) 6vw}
+.red{background:var(--red);color:#fff7ea}.eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;font-weight:600;opacity:.8}
+.btn{display:inline-block;padding:.9rem 1.6rem;border-radius:99px;font-weight:600;text-decoration:none;border:2px solid currentColor;color:inherit;transition:transform .2s;cursor:pointer;background:none;font:inherit;font-weight:600}
+.btn:hover{transform:rotate(-2deg) scale(1.04)}.btn.fill{background:var(--gold);color:#2a0d14;border-color:var(--gold)}
+#loader{position:fixed;inset:0;background:var(--red);color:#fff7ea;display:grid;place-items:center;z-index:99;text-align:center;padding:2rem;transition:opacity .6s,visibility .6s}
+#loader.off{opacity:0;visibility:hidden}#loader p{font-family:var(--f-disp);font-size:clamp(1.4rem,4vw,2.4rem);font-style:italic}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;padding:.8rem 6vw;background:var(--red);color:#fff7ea}
+header .logo{font-family:var(--f-disp);font-weight:800;font-size:1.4rem}
+header nav{display:flex;gap:1.2rem;align-items:center;font-size:.9rem}header nav a{color:inherit;text-decoration:none}
+@media(max-width:700px){header nav a.hide{display:none}}
+.hero{background:linear-gradient(180deg,rgba(178,18,54,.84),rgba(143,13,42,.92)),url('img/suravie/stylebanner.png') center/cover no-repeat;color:#fff7ea;text-align:center;padding-bottom:0;position:relative;overflow:hidden}
+.hero p.lead{max-width:34rem;margin:1.4rem auto 2rem;font-size:1.1rem}
+.cta2{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:3rem -6vw 0}
+.cta2 a{padding:2.2rem 1rem;text-decoration:none;color:inherit;font-family:var(--f-disp);font-size:clamp(1.3rem,3.5vw,2.4rem);font-weight:800;transition:background .3s}
+.cta2 a small{display:block;font-family:var(--f-sans);font-weight:400;font-size:.85rem;margin-top:.4rem;opacity:.85}
+.cta2 a:first-child{background:#8f0d2a}.cta2 a:last-child{background:var(--gold);color:#2a0d14}.cta2 a:hover{filter:brightness(1.1)}
+.marquee{overflow:hidden;white-space:nowrap;background:var(--gold);color:#2a0d14;padding:.8rem 0;font-family:var(--f-disp);font-weight:800;font-size:1.3rem}
+.marquee div{display:inline-block;animation:m 25s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+.def{display:grid;gap:2rem;grid-template-columns:1.2fr 1fr;align-items:center}
+.def .word{font-size:clamp(3rem,10vw,8rem)}.def .pron{color:var(--muted);margin:.5rem 0 1rem}
+mark{background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 100% no-repeat;color:inherit;padding:0 .25em;border-radius:.2em;transition:background-size .9s .5s,color .3s .6s}.in mark{background-size:100% 100%;color:#2a0d14}
+.ph{border-radius:1.5rem;aspect-ratio:4/5;position:relative;overflow:hidden;display:grid;place-items:end start;text-align:left;padding:0;font-family:var(--f-disp);color:#fff7ea;background:linear-gradient(135deg,#B21236,#6d0a22);transform:rotate(2deg);box-shadow:0 20px 45px rgba(42,13,20,.22)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.ph .cap{position:relative;z-index:2;width:100%;padding:2.5rem 1.4rem 1.2rem;background:linear-gradient(to top,rgba(29,10,16,.9),transparent);font-style:normal}
+.ph .cap strong{display:block;font-size:1.25rem;line-height:1.2}
+.ph .cap span{font-family:var(--f-sans);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.map-box{border-radius:1.5rem;aspect-ratio:4/3;overflow:hidden;border:2px solid rgba(178,18,54,.2);box-shadow:0 16px 36px rgba(42,13,20,.12)}
+.map-box iframe{width:100%;height:100%;border:0;display:block}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:2rem;counter-reset:s}
+.steps div{background:var(--card);padding:1rem 1rem 1.3rem;border-radius:1.2rem;border:2px solid var(--red)}
+.steps img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:.75rem;margin-bottom:.75rem;display:block}
+.steps b{display:block;font-family:var(--f-disp);font-size:2.4rem;color:var(--red)}
+.fstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.fstrip img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1rem;display:block;border:2px solid rgba(255,247,234,.18)}
+@media(max-width:700px){.fstrip{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:2rem}
+.dish{position:relative;aspect-ratio:1;border-radius:1.2rem;padding:1.2rem;display:flex;flex-direction:column;justify-content:flex-end;color:#fff7ea;overflow:hidden;transition:transform .3s;background:#2a0d14}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.dish:hover img{transform:scale(1.08)}
+.dish::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(24,6,11,.92) 0%,rgba(24,6,11,.45) 55%,rgba(24,6,11,.15) 100%)}
+.dish>*:not(img){position:relative;z-index:2}
+.dish:hover{transform:rotate(-2deg) scale(1.03)}.dish i{position:absolute;top:1rem;left:1.2rem;font-style:normal;font-family:var(--f-disp);font-size:1.5rem;opacity:.85;z-index:2}
+.dish .price{position:absolute;top:1.1rem;right:1.2rem;background:var(--gold);color:#2a0d14;font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:99px;z-index:2}
+.dish h3{font-size:1.35rem;line-height:1.15}.dish span{font-size:.82rem;opacity:.92;margin-top:.35rem;line-height:1.35}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.5rem;text-align:center;margin-top:2rem}
+.stats b{display:block;font-family:var(--f-disp);font-size:clamp(2.4rem,6vw,4rem);color:var(--gold)}
+.note{font-size:.8rem;opacity:.75;margin-top:1.5rem}
+.journey{display:grid;gap:1rem;margin-top:2rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.journey div{border-top:4px solid var(--gold);padding-top:.8rem}.journey b{font-family:var(--f-disp);font-size:1.2rem;display:block}
+.support{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.support span{border:2px solid currentColor;border-radius:99px;padding:.4rem 1rem;font-size:.9rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+form{display:grid;gap:.8rem}input,select{padding:.9rem 1rem;border-radius:.8rem;border:2px solid #fff7ea;background:#fff7ea;color:#2a0d14;font:inherit}
+.hours{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}
+.hours div{background:var(--card);border-radius:1.2rem;padding:1.4rem}.hours b{font-family:var(--f-disp);font-size:1.8rem;display:block}
+.tags{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.tags span{background:var(--red);color:#fff7ea;border-radius:99px;padding:.3rem .9rem;font-size:.85rem}
+.sticky{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+footer{padding:2rem 6vw;text-align:center;font-size:.85rem;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(30px);transition:all .8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){.def,.cols{grid-template-columns:1fr}.ph{transform:none}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.reveal{opacity:1;transform:none}}
+#loader{transition:transform .9s cubic-bezier(.7,0,.2,1),visibility .9s}#loader.off{transform:translateY(-100%);opacity:1}
+.lbar{width:min(260px,60vw);height:6px;border-radius:9px;background:rgba(255,247,234,.25);margin:1.5rem auto 0;overflow:hidden}.lbar i{display:block;height:100%;width:0;background:var(--gold);animation:lb 1.7s ease-out forwards}@keyframes lb{to{width:100%}}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;z-index:50}
+header{transition:transform .4s}header.hide{transform:translateY(-110%)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}.w>i{display:inline-block;font-style:normal;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(2.2s + var(--i)*.1s)}@keyframes up{to{transform:none}}
+.count{margin:0 auto 1.5rem;display:inline-block;padding:.5rem 1.2rem;border-radius:99px;background:rgba(255,247,234,.15);font-weight:600;font-variant-numeric:tabular-nums}
+.scrollhint{margin-top:1rem;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(8px)}}
+.float{position:absolute;font-size:clamp(2rem,5vw,4rem);pointer-events:none;will-change:transform;animation:fl 6s ease-in-out infinite}@keyframes fl{50%{rotate:12deg}}
+.btn:hover{animation:wig .5s}@keyframes wig{25%{rotate:-4deg}50%{rotate:3deg}75%{rotate:-2deg}}
+.marquee:hover div{animation-play-state:paused}
+.row{font-family:var(--f-disp);font-weight:800;font-size:clamp(2.5rem,8vw,6rem);white-space:nowrap;color:transparent;-webkit-text-stroke:2px var(--red);margin:1.5rem -6vw 0;will-change:transform;transition:color .3s}.row:hover{color:var(--red)}
+.steps div,.hours div,.journey div,.support span,.tags span{transition:transform .3s,background .3s,color .3s}
+.steps div:hover{transform:translateY(-10px) rotate(-2deg);background:var(--gold)}.steps div:hover b{animation:wig .6s}
+.hours div:hover{transform:translateY(-6px) rotate(1deg)}
+.journey div:hover{transform:translateY(-6px);border-color:#fff7ea}
+.support span:hover,.tags span:hover{background:var(--gold);color:#2a0d14;transform:rotate(-3deg) scale(1.06);border-color:var(--gold)}
+.dish{transition:transform .15s,box-shadow .3s;transform-style:preserve-3d;will-change:transform}.dish:hover{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.dish::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}.dish:hover::after{transform:translateX(120%)}
+.dish span:not(.price){transform:translateY(12px);opacity:0;transition:all .3s}.dish:hover span:not(.price){transform:none;opacity:1}
+.ph{transition:rotate .4s}.ph:hover{rotate:-3deg}
+.badge{display:inline-block;background:var(--gold);color:#2a0d14;font-size:.7rem;font-weight:600;padding:.15rem .7rem;border-radius:99px;margin-left:.5rem;animation:pulse 1.8s infinite}
+.sticky{transform:translateY(140px);transition:transform .5s}.sticky.show{transform:none;animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,163,61,.6)}70%{box-shadow:0 0 0 16px rgba(232,163,61,0)}100%{box-shadow:0 0 0 0 rgba(232,163,61,0)}}
+.spices{display:flex;gap:.6rem;justify-content:center;margin-top:.8rem}.spices button{font-size:2rem;background:none;border:0;cursor:pointer;transition:transform .2s}.spices button:hover{transform:scale(1.4) rotate(-12deg)}
+.ambience{background:rgba(255,247,234,.15);color:#fff7ea;border:1px solid rgba(255,247,234,.3);border-radius:99px;padding:.38rem .85rem;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
+.ambience:hover{background:rgba(255,247,234,.25);transform:scale(1.04)}
+.craving{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.4rem;align-items:center}
+.craving button{border:2px solid var(--red);background:transparent;color:var(--ink);border-radius:99px;padding:.45rem 1rem;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .2s}
+.craving button:hover,.craving button.on{background:var(--red);color:#fff7ea;transform:translateY(-2px)}
+.craving button.magic{border-color:var(--gold);background:var(--gold);color:#2a0d14}
+.pairing-tip{margin-top:.9rem;padding:.75rem 1.1rem;border-radius:.9rem;background:var(--card);border-left:4px solid var(--gold);font-size:.92rem;display:none}
+.pairing-tip.show{display:block}
+.dish{cursor:pointer}
+.dish.dim{opacity:.28;transform:scale(.96);filter:grayscale(.5)}
+.dish.spot{box-shadow:0 0 0 4px var(--gold),0 18px 40px rgba(0,0,0,.35)!important}
+#dishModal{position:fixed;inset:0;z-index:80;background:rgba(24,6,11,.78);backdrop-filter:blur(6px);display:none;place-items:center;padding:1.2rem}
+#dishModal.open{display:grid}
+.mcard{background:var(--card);color:var(--ink);max-width:440px;width:100%;border-radius:1.4rem;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);position:relative;animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
+.mcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.mcard .mbody{padding:1.4rem}
+.mcard .mclose{position:absolute;top:.8rem;right:.8rem;width:36px;height:36px;border-radius:50%;border:0;background:rgba(24,6,11,.75);color:#fff7ea;font-size:1.2rem;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.w>i{transform:none;animation:none}.float,.scrollhint,.sticky.show,.badge{animation:none}.sticky{transform:none}}
+</style>
+</head>
+<body>
+<div id="loader"><div><p id="lmsg">Heating the tandoor…</p><div class="lbar"><i></i></div></div></div>
+<div id="bar"></div>
+
+<header><a class="logo" href="#" style="display:flex;align-items:center;gap:.6rem;color:inherit;text-decoration:none"><img src="img/suravie/logo.png" alt="Sura Vie" style="height:34px;width:auto;object-fit:contain"></a>
+<nav><a class="hide" href="#story">Story</a><a class="hide" href="#menu">Menu</a><a class="hide" href="#locations">Locations</a><button class="ambience" id="ambBtn" type="button" title="Switch Day / Late-Night Ambience">🌙 2 AM Mode</button><a class="btn fill" style="padding:.5rem 1.1rem" href="#franchise">Franchise</a></nav></header>
+
+<main>
+<section class="hero"><span class="float" data-speed="-.12" style="left:6%;top:14%">🌶️</span><span class="float" data-speed="-.2" style="right:8%;top:22%">🧄</span><span class="float" data-speed="-.08" style="left:12%;top:62%">🌿</span><span class="float" data-speed="-.16" style="right:14%;top:58%">⭐</span>
+<p class="eyebrow">Sura Vie · by Chef Sanjeev Kapoor</p>
+<h1 class="split" style="margin-top:1rem">Taste the legacy.<br>Own the legacy.</h1>
+<p class="lead">A new chapter in Indian dining from India’s most trusted chef. Come hungry, or come as a partner.</p>
+<p class="count" id="cd">…</p><div class="scrollhint">Scroll ↓</div>
+<div class="cta2"><a href="#menu">Dine with us<small>Menu, outlets and the experience →</small></a><a href="#franchise">Partner with us<small>Franchise opportunities →</small></a></div>
+</section>
+
+<div class="marquee"><div>SURA VIE ✱ BY SANJEEV KAPOOR ✱ SLOW SPICE ✱ BIG FLAVOUR ✱ ONE MORE BITE ✱ SURA VIE ✱ BY SANJEEV KAPOOR ✱ SLOW SPICE ✱ BIG FLAVOUR ✱ ONE MORE BITE ✱ SURA VIE ✱ BY SANJEEV KAPOOR ✱ SLOW SPICE ✱ BIG FLAVOUR ✱ ONE MORE BITE ✱ SURA VIE ✱ BY SANJEEV KAPOOR ✱ SLOW SPICE ✱ BIG FLAVOUR ✱ ONE MORE BITE ✱</div></div>
+
+<section id="story" class="def reveal">
+<div><p class="eyebrow">Our story</p><div class="serif word">Sura Vie</div>
+<p class="pron">[SOO-rah VEE] · noun · <i>where flavour meets elegance</i></p>
+<p>A place you enter for “a quick bite”, and leave after sharing three plates, one more dessert and a story you’ll repeat. Backed by <mark>25 years of culinary heritage</mark> and inspired by Chef Sanjeev Kapoor, Sura Vie blends slow-simmered Indian classics with hand-folded dim sum and wood-fired favourites.</p>
+<p style="margin-top:1rem"><b>Also known as:</b> the long lunch, the family table, your new regular at Pacific Mall, NSP.</p>
+<a class="btn" style="margin-top:1.5rem;color:var(--red)" href="about.html">Read the full story</a></div>
+<div class="ph"><img src="img/suravie/ChefSanjeev.jpg" alt="Chef Sanjeev Kapoor — Culinary Inspiration"><div class="cap"><strong>Chef Sanjeev Kapoor</strong><span>Culinary Inspiration · 25+ Years</span></div></div>
+</section>
+
+<section class="red reveal" id="experience">
+<p class="eyebrow">The experience</p><h2 style="margin-top:.6rem">Every plate, in five moves.</h2>
+<div class="steps" style="color:#2a0d14">
+<div><img src="img/suravie/3.jpeg" alt="Slow-simmered spices"><b>01</b>The spice<br>Toasted, ground, layered.</div>
+<div><img src="img/suravie/2.jpeg" alt="Smoky tandoor"><b>02</b>The fire<br>Tandoor and tawa.</div>
+<div><img src="img/suravie/4.jpeg" alt="Fresh crunch salad"><b>03</b>The crunch<br>Fresh, bright, textured.</div>
+<div><img src="img/suravie/5.jpeg" alt="Handcrafted dim sum and dips"><b>04</b>The chutney<br>A little sweet, a little bold.</div>
+<div><img src="img/suravie/1.jpeg" alt="Shared table feast"><b>05</b>The table<br>Shared. Always shared.</div>
+</div></section>
+
+<section id="menu" class="reveal">
+<p class="eyebrow">Our menu</p><h2 style="margin-top:.6rem">Signature dishes. Pick a favourite.</h2>
+<p style="color:var(--muted);margin-top:.8rem;max-width:40rem">From slow-simmered North Indian curries and smoky tandoor platters to hand-folded dim sum, artisan pizzas, and refreshing coolers. Click any dish to inspect.</p>
+<div class="craving" id="cravingBar">
+<button type="button" class="on" data-mood="all">All Plates</button>
+<button type="button" data-mood="smoky">🔥 Smoky &amp; Rich</button>
+<button type="button" data-mood="wok">🥟 Steamed &amp; Wok</button>
+<button type="button" data-mood="fresh">🥗 Fresh &amp; Wood-Fired</button>
+<button type="button" data-mood="sweet">🥤 Sweet &amp; Sharing</button>
+<button type="button" class="magic" id="surpriseBtn">✨ Surprise Me, Chef!</button>
+</div>
+<div class="pairing-tip" id="pairingTip"></div>
+<div class="row" data-dir="1">TIKKA ✱ BIRYANI ✱ KEBAB ✱ DAL ✱ NAAN ✱ CHAAT ✱ TIKKA ✱ BIRYANI ✱ KEBAB ✱</div><div class="row" data-dir="-1">DIM SUM ✱ TANDOOR ✱ SIZZLER ✱ PIZZA ✱ KULFI ✱ DIM SUM ✱ TANDOOR ✱ SIZZLER ✱</div>
+<div class="grid">
+<div class="dish" data-mood="smoky" data-spice="🌶️ Mild &amp; Creamy" data-pairing="Best paired with Garlic &amp; Truffle Naan straight from the tandoor."><img src="img/suravie/3.jpeg" alt="Lalla Mussa Dal"><i>01</i><span class="price">₹495</span><h3>Lalla Mussa Dal</h3><span>Slow-simmered black lentils finished with cream, ginger &amp; butter.</span></div>
+<div class="dish" data-mood="smoky" data-spice="🌶️🌶️ Medium Char" data-pairing="Pair with house mint chutney and a chilled Sunset Citrus cooler."><img src="img/suravie/2.jpeg" alt="Rawalpindi Paneer Tikka"><i>02</i><span class="price">₹525</span><h3>Rawalpindi Paneer Tikka</h3><span>Char-grilled cottage cheese in aromatic spices with mint chutney.</span></div>
+<div class="dish" data-mood="fresh" data-spice="🌿 Herb &amp; Cheesy" data-pairing="Ideal for sharing alongside our Santa Fe Crunch Bowl."><img src="img/suravie/1.jpeg" alt="Artisan Farmhouse Pizza"><i>03</i><span class="price">₹545</span><h3>Artisan Farmhouse Pizza</h3><span>Thin-crust stone-baked flatbread with roasted peppers &amp; mozzarella.</span></div>
+<div class="dish" data-mood="fresh" data-spice="🍋 Zesty &amp; Crisp" data-pairing="A bright starter before heavy tandoori mains or sizzlers."><img src="img/suravie/4.jpeg" alt="Santa Fe Crunch Salad"><i>04</i><span class="price">₹425</span><h3>Santa Fe Crunch Salad</h3><span>Crisp shredded greens, roasted peanuts &amp; house citrus dressing.</span></div>
+<div class="dish" data-mood="wok" data-spice="🌶️🌶️ Fiery Dip" data-pairing="Dip into our roasted garlic &amp; red chilli sauce while steaming hot."><img src="img/suravie/5.jpeg" alt="Handcrafted Dim Sum"><i>05</i><span class="price">₹445</span><h3>Handcrafted Dim Sum</h3><span>Delicate steamed parcels served with fiery red chilli &amp; garlic dips.</span></div>
+<div class="dish" data-mood="wok" data-spice="🌶️🌶️ Wok-Seared" data-pairing="Order for late-night cravings — available right up until 2 AM."><img src="img/suravie/6.jpeg" alt="Steaming Asian Sizzler"><i>06</i><span class="price">₹645</span><h3>Steaming Asian Sizzler</h3><span>Wok-tossed noodles, crispy bites &amp; sautéed greens on a hot platter.</span></div>
+<div class="dish" data-mood="sweet" data-spice="🍫 Indulgent" data-pairing="The ultimate finale after a spicy tandoor or Indo-Asian feast."><img src="img/suravie/7.jpeg" alt="Signature Shakes & Cakes"><i>07</i><span class="price">₹345</span><h3>Signature Shakes &amp; Cakes</h3><span>Indulgent desserts paired with handcrafted citrus coolers &amp; shakes.</span></div>
+<div class="dish" data-mood="sweet" data-spice="👑 Chef's Feast" data-pairing="Built for 3–4 guests: 2 starters, 2 curries, breads, biryani &amp; coolers."><img src="img/suravie/stylebanner.png" alt="Royal Family Feast"><i>08</i><span class="price">₹1,895</span><h3>Royal Family Feast</h3><span>2 starters, 2 curries, assorted breads, biryani &amp; 2 coolers.</span></div>
+</div>
+<p style="margin-top:2rem"><b>Come taste.</b> <a href="menu.html" style="color:var(--red);font-weight:600">Explore the full menu →</a></p>
+</section>
+
+<section id="franchise" class="red reveal" style="background:#2a0d14">
+<p class="eyebrow" style="color:var(--gold)">Franchise opportunity</p>
+<h2 style="margin-top:.6rem;color:#fff7ea">Own a piece of the<br>Sanjeev Kapoor legacy.</h2>
+<p style="max-width:36rem;margin-top:1rem;color:#fff7ea">Bring Sura Vie’s 25-year culinary heritage, proven multi-cuisine menu, and high-margin dining model to your city with full partner support from site to launch.</p>
+<div class="stats" id="stats">
+<div><b data-n="25">25+</b><span>Years of culinary craft</span></div><div><b data-n="80">80+</b><span>Signature dishes</span></div><div><b data-n="1500">1,500+</b><span>Sq. ft. lounge format</span></div><div><b>3 Formats</b><span>Flagship · Mall · Express</span></div></div>
+<p class="note" style="color:#fff7ea">Scalable formats: Flagship Fine Dining (2,500+ sq ft), Mall Lounge (1,500+ sq ft), and Sura Vie Express. <a href="franchise.html" style="color:var(--gold)">View full franchise details →</a></p>
+<div class="fstrip">
+<img src="img/suravie/6.jpeg" alt="Sizzling dining experience">
+<img src="img/suravie/7.jpeg" alt="Signature shakes and desserts">
+<img src="img/suravie/stylebanner.png" alt="Sura Vie flagship hospitality">
+</div>
+<h3 style="margin-top:3rem;color:#fff7ea;font-size:1.8rem">Your partner journey</h3>
+<div class="journey" style="color:#fff7ea">
+<div><b>1 · Enquire</b>Tell us about you.</div><div><b>2 · Meet</b>Align on vision.</div><div><b>3 · Site</b>Location approval.</div><div><b>4 · Train</b>Kitchen and service.</div><div><b>5 · Launch</b>Open with support.</div></div>
+<div class="support" style="color:#fff7ea"><span>Recipes &amp; menu</span><span>Training</span><span>Supply chain</span><span>Marketing</span><span>Technology</span><span>Site design</span></div>
+<div class="cols" style="margin-top:3rem">
+<div style="color:#fff7ea"><h3 style="font-size:2rem">Ready to talk?</h3><p style="margin-top:.8rem">Share your details and our franchise team will reach out.</p></div>
+<form id="f" onsubmit="event.preventDefault();this.innerHTML='<h3 style=color:#fff7ea>Thank you. We’ll be in touch.</h3>'">
+<input required placeholder="Full name"><input required type="email" placeholder="Email"><input placeholder="Phone">
+<select><option>Interested city</option><option>Mumbai</option><option>Delhi NCR</option><option>Bengaluru</option><option>Other</option></select>
+<button class="btn fill" type="submit">Explore franchise →</button></form></div>
+</section>
+
+<section class="reveal"><p class="eyebrow">Open today</p><h2 style="margin-top:.6rem">Hours</h2>
+<div class="hours"><div data-d="1,2,3,4,5">Mon – Fri<b>11:00 → 02:00</b>Daily dining &amp; late-night kitchen</div><div data-d="0,6">Sat – Sun<b>11:00 → 02:00</b>Weekend feasts until 2 AM</div></div></section>
+
+<section id="locations" class="reveal" style="background:var(--card)">
+<p class="eyebrow">Our locations</p><h2 style="margin-top:.6rem">Find a table.</h2>
+<div class="cols" style="margin-top:2rem"><div><h3 style="font-size:1.8rem">Sura Vie — Pacific Mall, NSP</h3><p style="margin-top:.6rem">NSP, Second Floor, Pacific Mall, Pitampura, New Delhi, Delhi 110034</p><p style="margin-top:.4rem">+91 (12345) 67 899 · digital@skrestaurants.com</p>
+<div class="tags"><span>Dine-in</span><span>Takeaway</span><span>Private functions</span><span>Open till 2 AM</span></div>
+<div style="margin-top:1.5rem;display:flex;gap:.8rem;flex-wrap:wrap"><a class="btn" style="color:var(--red)" href="https://maps.google.com/?q=Pacific+Mall+NSP+Pitampura+New+Delhi+110034" target="_blank" rel="noopener">Directions</a><a class="btn" style="color:var(--red)" href="contact.html#private-functions">Reserve</a></div></div>
+<div class="map-box"><iframe title="Sura Vie Pacific Mall NSP Location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Pacific+Mall+NSP+Pitampura+New+Delhi+110034&output=embed"></iframe></div></div>
+</section>
+
+<section class="red" style="text-align:center;background:linear-gradient(180deg,rgba(178,18,54,.86),rgba(143,13,42,.92)),url('img/suravie/6.jpeg') center/cover no-repeat"><h2>Sura Vie. One more bite.</h2><p style="margin-top:1rem"><a href="menu.html" style="color:inherit;text-decoration:none">Menu</a> · <a href="blog.html" style="color:inherit;text-decoration:none">News &amp; Media</a> · <a href="franchise.html" style="color:inherit;text-decoration:none">Franchise</a> · <a href="contact.html" style="color:inherit;text-decoration:none">Contact</a></p></section>
+</main>
+<footer>Psst… touch the spices<div class="spices"><button aria-label="chilli">🌶️</button><button aria-label="garlic">🧄</button><button aria-label="herbs">🌿</button><button aria-label="star anise">⭐</button></div><p style="margin-top:1.5rem">© 2026 Sura Vie by Sanjeev Kapoor. All rights reserved.</p></footer>
+<a class="btn fill sticky" href="#franchise">Explore Franchise</a>
+<div id="dishModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="mcard">
+<button class="mclose" id="mClose" aria-label="Close">✕</button>
+<img id="mImg" src="" alt="">
+<div class="mbody">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:.5rem">
+<span id="mSpice" style="font-size:.8rem;font-weight:600;color:var(--red)"></span>
+<span id="mPrice" style="background:var(--gold);color:#2a0d14;font-weight:700;padding:.2rem .7rem;border-radius:99px;font-size:.85rem"></span>
+</div>
+<h3 id="mTitle" style="font-size:1.8rem;margin-top:.5rem"></h3>
+<p id="mDesc" style="margin-top:.5rem;color:var(--muted)"></p>
+<p id="mPair" style="margin-top:.9rem;padding:.7rem .9rem;border-radius:.7rem;background:rgba(232,163,61,.16);font-size:.88rem"></p>
+<div style="margin-top:1.2rem;display:flex;gap:.7rem;flex-wrap:wrap">
+<a class="btn fill" href="contact.html#private-functions">Reserve for this →</a>
+<a class="btn" style="color:var(--red)" href="menu.html">Full Menu</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+const msgs=["Heating the tandoor…","Grinding the masala…","Tempering the spices…","Plating, almost there…"];
+let i=0;const lm=document.getElementById('lmsg');
+const t=setInterval(()=>{i=(i+1)%msgs.length;lm.textContent=msgs[i]},450);
+setTimeout(()=>{clearInterval(t);lm.textContent='Ready! Let’s go!'},1700);
+setTimeout(()=>document.getElementById('loader').classList.add('off'),2200);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');
+e.target.querySelectorAll('[data-n]').forEach(el=>{if(el.dataset.done)return;el.dataset.done=1;const n=+el.dataset.n,s=performance.now();
+const f=now=>{const p=Math.min((now-s)/1200,1);el.textContent=Math.round(n*p).toLocaleString()+'+';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// split headline into words
+document.querySelectorAll('.split').forEach(h=>{let k=0;[...h.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(p=>{if(!p.trim()){f.append(p);return}const w=document.createElement('span');w.className='w';w.innerHTML='<i style="--i:'+(k++)+'">'+p+'</i>';f.append(w)});n.replaceWith(f)}})});
+// staggered children
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);if(RM)return;[...e.target.children].forEach((c,i)=>c.animate([{opacity:0,transform:'translateY(40px) scale(.94)'},{opacity:1,transform:'none'}],{duration:700,delay:i*90,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}))}),{threshold:.2});
+document.querySelectorAll('.steps,.grid,.journey,.stats,.support,.hours,.tags').forEach(el=>so.observe(el));
+// 3D tilt on dishes
+document.querySelectorAll('.dish').forEach(d=>{d.addEventListener('mousemove',e=>{const r=d.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;d.style.transform='perspective(700px) rotateY('+x*14+'deg) rotateX('+-y*14+'deg) scale(1.04)'});d.addEventListener('mouseleave',()=>d.style.transform='')});
+// scroll effects
+const bar=document.getElementById('bar'),hd=document.querySelector('header'),st=document.querySelector('.sticky'),rows=[...document.querySelectorAll('.row')],fl=[...document.querySelectorAll('.float')],phs=[...document.querySelectorAll('.ph')];
+let last=0,tick=false;
+function onS(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?y/h:0)+')';
+hd.classList.toggle('hide',y>last&&y>200);last=y;st.classList.toggle('show',y>500);
+if(RM)return;fl.forEach(f=>f.style.transform='translateY('+y*f.dataset.speed+'px)');
+rows.forEach(r=>{const o=r.getBoundingClientRect().top-innerHeight/2;r.style.transform='translateX('+(o*.25*r.dataset.dir)+'px)'});
+phs.forEach(p=>{const o=(p.getBoundingClientRect().top-innerHeight/2)*.06;p.style.translate='0 '+o+'px'});tick=false}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onS)}},{passive:true});onS();
+// today badge
+document.querySelectorAll('.hours [data-d]').forEach(d=>{if(d.dataset.d.split(',').includes(String(new Date().getDay()))){const b=document.createElement('span');b.className='badge';b.textContent='Today!';d.prepend(b)}});
+// open/close countdown (11:00 to 02:00 daily)
+const cd=document.getElementById('cd');function pad(n){return String(n).padStart(2,'0')}
+function tk(){const n=new Date(),h=n.getHours(),o=new Date(n),c=new Date(n);let t,l;if(h>=11){c.setDate(c.getDate()+1);c.setHours(2,0,0,0);t=c;l='Open now · closes in '}else if(h<2){c.setHours(2,0,0,0);t=c;l='Open now · closes in '}else{o.setHours(11,0,0,0);t=o;l='Kitchen opens in '}const s=Math.floor((t-n)/1e3);cd.textContent=l+pad(Math.floor(s/3600))+'h '+pad(Math.floor(s%3600/60))+'m '+pad(s%60)+'s'}
+tk();setInterval(tk,1000);
+// spice confetti
+document.querySelectorAll('.spices button').forEach(b=>b.addEventListener('click',()=>{if(RM)return;const r=b.getBoundingClientRect();for(let i=0;i<14;i++){const s=document.createElement('span');s.textContent=b.textContent;s.style.cssText='position:fixed;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;font-size:'+(14+Math.random()*22)+'px;pointer-events:none;z-index:99';document.body.append(s);const a=Math.random()*Math.PI*2,d=80+Math.random()*160;s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-60)+'px) rotate('+(Math.random()*540-270)+'deg)',opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.8,.2,1)'}).onfinish=()=>s.remove()}}));
+// Day / 2 AM ambience toggle
+const amb=document.getElementById('ambBtn'),root=document.documentElement;
+amb.addEventListener('click',()=>{const dark=root.getAttribute('data-theme')==='dark'||(!root.hasAttribute('data-theme')&&matchMedia('(prefers-color-scheme:dark)').matches);const next=dark?'light':'dark';root.setAttribute('data-theme',next);amb.textContent=next==='dark'?'☀️ Day Mode':'🌙 2 AM Mode'});
+// Chef's Craving Picker
+const dishes=[...document.querySelectorAll('.dish')],tip=document.getElementById('pairingTip'),cBtns=[...document.querySelectorAll('#cravingBar [data-mood]')];
+const moodNotes={smoky:'Chef suggests: Pair slow-simmered Lalla Mussa Dal or smoky Paneer Tikka with Garlic & Truffle Naan.',wok:'Chef suggests: Hand-folded Dim Sum & Steaming Sizzlers are our late-night crowd favourites.',fresh:'Chef suggests: Crisp Santa Fe Crunch & stone-baked Farmhouse Pizza keep things bright and shareable.',sweet:'Chef suggests: Cap the night with Signature Shakes & Cakes, or gather the table for the Royal Family Feast.'};
+cBtns.forEach(btn=>btn.addEventListener('click',()=>{const m=btn.dataset.mood;cBtns.forEach(x=>x.classList.toggle('on',x===btn));dishes.forEach(d=>{const hit=m==='all'||d.dataset.mood===m;d.classList.toggle('dim',!hit);d.classList.toggle('spot',m!=='all'&&hit)});if(m==='all'){tip.classList.remove('show')}else{tip.textContent=moodNotes[m]||'';tip.classList.add('show')}}));
+document.getElementById('surpriseBtn').addEventListener('click',()=>{cBtns.forEach(x=>x.classList.remove('on'));const pick=dishes[Math.floor(Math.random()*dishes.length)];dishes.forEach(d=>{d.classList.toggle('dim',d!==pick);d.classList.toggle('spot',d===pick)});tip.innerHTML='<b>Chef’s Pick:</b> '+pick.querySelector('h3').textContent+' — '+pick.dataset.pairing;tip.classList.add('show');pick.scrollIntoView({behavior:'smooth',block:'center'})});
+// Dish Quick-View Modal
+const modal=document.getElementById('dishModal');
+dishes.forEach(d=>d.addEventListener('click',()=>{document.getElementById('mImg').src=d.querySelector('img').src;document.getElementById('mImg').alt=d.querySelector('h3').textContent;document.getElementById('mSpice').textContent=d.dataset.spice;document.getElementById('mPrice').textContent=d.querySelector('.price').textContent;document.getElementById('mTitle').textContent=d.querySelector('h3').textContent;document.getElementById('mDesc').textContent=d.querySelector('span:not(.price)').textContent;document.getElementById('mPair').innerHTML='<b>Chef’s Pairing:</b> '+d.dataset.pairing;modal.classList.add('open')}));
+document.getElementById('mClose').addEventListener('click',()=>modal.classList.remove('open'));
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+</script>
+</body>
+</html>

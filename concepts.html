@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sura Vie — Creative Direction &amp; Homepage Concepts Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0E0D0B; --surface: #171512; --ink: #F4EFE6; --muted: #A69B8A;
+      --gold: #D4AF37; --border: rgba(244,239,230,0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.65; }
+    .container { width: min(1220px, 90vw); margin: 0 auto; padding: 64px 0 88px; }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+    h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(38px, 4.8vw, 60px); font-weight: 500; line-height: 1.05; margin: 12px 0 18px; }
+    .lead { color: var(--muted); max-width: 720px; font-size: 16px; margin-bottom: 48px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 56px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); padding: 34px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .card h2 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 500; margin: 8px 0 10px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 18px; }
+    .meta-list { list-style: none; display: grid; gap: 8px; font-size: 13px; color: #D8D0C4; border-top: 1px solid var(--border); padding-top: 18px; }
+    .swatches { display: flex; gap: 8px; margin-top: 16px; }
+    .swatch { width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 13px 22px;
+      background: var(--gold); color: #0E0D0B; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: opacity .2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .ia-box { background: var(--surface); border: 1px solid var(--border); padding: 36px; }
+    .ia-box h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    td { color: var(--muted); }
+    td:first-child { color: var(--ink); font-weight: 600; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="kicker">Sura Vie by Sanjeev Kapoor · Creative Direction Review</span>
+    <h1>Two Distinct Homepage Directions</h1>
+    <p class="lead">
+      Moving away from conventional restaurant templates toward an international hospitality identity that elevates Chef Sanjeev Kapoor’s brand equity and places the Franchise Opportunity at the center of the homepage journey.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <span class="kicker">Direction 01</span>
+          <h2>Midnight Atelier</h2>
+          <p>Dark obsidian &amp; champagne gold architectural editorial. Inspired by international luxury dining groups—designed to project authority, evening lounge energy, and institutional franchise credibility.</p>
+          <ul class="meta-list">
+            <li><strong>Typography:</strong> Cormorant Garamond + Plus Jakarta Sans</li>
+            <li><strong>Hero Strategy:</strong> Dual-audience split cards above the fold (Guests vs. Investors)</li>
+            <li><strong>Franchise Highlight:</strong> Interactive 3-format selector + 4-pillar operational support matrix</li>
+          </ul>
+          <div class="swatches">
+            <span class="swatch" style="background:#0B0A09" title="Obsidian"></span>
+            <span class="swatch" style="background:#141210" title="Espresso"></span>
+            <span class="swatch" style="background:#D4AF37" title="Champagne Gold"></span>
+            <span class="swatch" style="background:#F4EFE6" title="Alabaster"></span>
+          </div>
+        </div>
+        <a href="concept-1.html" class="btn">Launch Concept 01 &rarr;</a>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="kicker">Direction 02</span>
+          <h2>Saffron &amp; Ivory Salon</h2>
+          <p>Warm limestone ivory, spiced saffron, and deep forest slate. Breaks away from dark template clichés with a daylight-luxury editorial layout and a high-contrast investor command band.</p>
+          <ul class="meta-list">
+            <li><strong>Typography:</strong> Fraunces + DM Sans</li>
+            <li><strong>Hero Strategy:</strong> 50/50 split with Chef Sanjeev Kapoor credential pill &amp; floating flagship card</li>
+            <li><strong>Franchise Highlight:</strong> Audience switcher + 4-step launch roadmap + inline dossier form</li>
+          </ul>
+          <div class="swatches">
+            <span class="swatch" style="background:#FAF7F2" title="Ivory"></span>
+            <span class="swatch" style="background:#EFE9DF" title="Sand"></span>
+            <span class="swatch" style="background:#B86B21" title="Saffron"></span>
+            <span class="swatch" style="background:#162621" title="Forest Slate"></span>
+          </div>
+        </div>
+        <a href="concept-2.html" class="btn">Launch Concept 02 &rarr;</a>
+      </div>
+    </div>
+
+    <div class="ia-box">
+      <h3>Proposed 8-Page Site Architecture (Post-Signoff)</h3>
+      <table>
+        <thead>
+          <tr><th>Page</th><th>Strategic Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Home</td><td>Brand introduction, Chef Sanjeev Kapoor credibility, dual-audience pathing &amp; prominent Franchise CTA</td></tr>
+          <tr><td>Our Story</td><td>Sura Vie’s 25-year culinary philosophy, heritage &amp; association with Chef Sanjeev Kapoor</td></tr>
+          <tr><td>The Experience</td><td>Dining ambience, lifestyle, private hosting &amp; late-evening hospitality</td></tr>
+          <tr><td>Our Menu</td><td>Cuisine pillars (Tandoor, Dim Sum, Wood-Fired, Beverages) &amp; signature photography</td></tr>
+          <tr><td>Our Locations</td><td>Pacific Mall NSP flagship showcase &amp; pan-India expansion corridors</td></tr>
+          <tr><td>Franchise Opportunity</td><td>Dedicated investor landing page: formats, support SOPs, ROI rationale &amp; brochure request</td></tr>
+          <tr><td>News &amp; Media</td><td>Press coverage, launches, events &amp; brand milestones</td></tr>
+          <tr><td>Contact</td><td>Guest reservations, private functions &amp; corporate/franchise enquiries</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
