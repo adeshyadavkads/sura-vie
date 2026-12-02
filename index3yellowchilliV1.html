@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember &amp; Olive | Mediterranean Fine Dining</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--sand:#F4EFE6;--ivory:#FAF8F4;--ink:#1D1B18;--muted:#6A645B;--terra:#B35642;--sage:#84A088;--bg:var(--sand);--fg:var(--ink);--mut:var(--muted);--ac:var(--terra);--dk:var(--ink);--card:var(--ivory);--ln:rgba(29,27,24,.14);--f-disp:'Montserrat',system-ui,sans-serif;--f-sans:'Montserrat',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--sand);color:var(--ink);font:400 15px/1.6 var(--f-sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-disp);font-weight:800;line-height:1.06;letter-spacing:normal}
+h2,h3{text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-block;padding:12px 26px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;letter-spacing:.1em;font-weight:600;text-transform:uppercase;transition:.25s;cursor:pointer;background:none;color:inherit;font-family:inherit}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory);transform:translateY(-2px)}
+.btn.fill{background:var(--terra);border-color:var(--terra);color:var(--ivory)}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:12px}
+section{padding:6rem 4vw}
+.wrap{max-width:1600px;margin:auto}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top,0px)) 4vw 18px;color:var(--ivory);transition:.4s}
+header.sc{background:rgba(29,27,24,.94);backdrop-filter:blur(10px);padding-top:calc(12px + env(safe-area-inset-top,0px));padding-bottom:12px}
+.logo{font-family:var(--f-disp);font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.04em}
+nav{display:flex;gap:26px;align-items:center;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+nav a{position:relative}nav a:after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:0;background:var(--ivory);transition:.3s}nav a:hover:after{width:100%}
+.menu{display:none;background:none;border:0;color:var(--ivory);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+#ov{position:fixed;inset:0;z-index:60;background:var(--ink);color:var(--ivory);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;font:800 28px var(--f-disp);text-transform:uppercase;clip-path:circle(0 at 100% 0);transition:clip-path .8s cubic-bezier(.7,0,.2,1)}
+#ov.o{clip-path:circle(150% at 100% 0)}#ov button{position:absolute;top:24px;right:4vw;background:none;border:0;color:var(--ivory);font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
+/* hero */
+.hero{position:relative;height:100vh;min-height:620px;display:grid;place-items:center;text-align:center;color:var(--ivory);overflow:hidden;padding:0 4vw}
+.bg{position:absolute;inset:-8% 0;background:linear-gradient(160deg,#f2a65a,#e8743b 35%,#2a6f97 75%,#1D1B18);background-size:cover;background-position:center;animation:drift 18s ease-in-out infinite alternate}
+.hero .bg{background-image:url('img/ember-olive/hero.jpg')}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(29,27,24,.35) 0%,rgba(29,27,24,.72) 100%)}
+@keyframes drift{to{transform:scale(1.1) translateY(-2.5%)}}
+.hero .in{position:relative;z-index:2;max-width:900px}
+.hero h1{font-size:clamp(36px,6vw,78px);text-transform:uppercase;animation:up 1.2s .25s both}
+.hero p{margin:20px auto 30px;max-width:540px;font-size:16px;opacity:.92;animation:up 1.2s .5s both}
+.hero .btn{animation:up 1.2s .75s both}
+.hero small{position:absolute;bottom:86px;left:0;right:0;z-index:2;font-size:10.5px;font-weight:600;letter-spacing:.26em}
+.scroll{position:absolute;bottom:24px;left:50%;z-index:2;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;transform:translateX(-50%);text-align:center}
+.scroll:after{content:"";display:block;width:1px;height:32px;background:var(--ivory);margin:8px auto 0;animation:ln 1.8s infinite}
+@keyframes ln{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes up{from{opacity:0;transform:translateY(40px)}}
+/* intro */
+.intro{background:var(--sand);text-align:center}.intro h2{font-size:clamp(30px,4.8vw,62px)}.intro h2 em{color:var(--terra);font-style:italic}
+.seen{overflow:hidden;margin-top:48px;border-block:1px solid var(--ln);padding:18px 0;font:600 13px var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.seen div{display:inline-block;animation:mq 28s linear infinite}.seen span{margin:0 36px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lead{max-width:720px;margin:40px auto 28px;font-size:16px;color:var(--muted);line-height:1.75}
+/* services + stacked cards */
+#svc{background:var(--ivory);padding:6rem 4vw}
+.svc-h{text-align:center;max-width:740px;margin:0 auto 3.5rem}.svc-h h2{font-size:clamp(28px,4.2vw,48px);margin-bottom:14px}.svc-h p{color:var(--muted);font-size:15px}
+#cards{position:relative;padding-bottom:24px}
+.card{position:relative;height:74vh;min-height:440px;margin-bottom:28px;border-radius:10px;overflow:hidden;color:var(--ivory);display:flex;align-items:flex-end;box-shadow:0 16px 40px rgba(29,27,24,.18)}
+#cards .card{position:sticky;top:calc(84px + var(--i,0) * 8px);z-index:calc(var(--i,0) + 1);margin-bottom:32px}
+.card .bg{inset:0;animation:none;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .bg{transform:scale(1.05)}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 32%,rgba(29,27,24,.82))}
+.card .tx{position:relative;z-index:2;padding:3.5rem 4vw;max-width:640px}
+.card h3{font-size:clamp(28px,4vw,50px);margin-bottom:10px;transition:transform .5s}.card:hover h3{transform:translateX(10px)}
+.card p{margin-bottom:18px;opacity:.92;font-size:15px}
+.card .more{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--ivory);padding-bottom:4px}
+/* cta */
+.cta{background:var(--ink);color:var(--ivory);text-align:center}.cta h2{font-size:clamp(28px,4.5vw,54px);margin:10px 0 24px}
+/* faith */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 38px}
+.tabs button{padding:9px 20px;border:1px solid var(--ln);background:none;color:var(--ink);border-radius:99px;font-size:10.5px;font-weight:600;letter-spacing:.1em;cursor:pointer;transition:.25s;font-family:inherit}
+.tabs button.on,.tabs button:hover{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.faith{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.faith h2{font-size:clamp(28px,4.2vw,52px);margin-bottom:16px}
+.pic{aspect-ratio:4/5;border-radius:8px;background:url('img/ember-olive/tab-kitchen.jpg') center/cover no-repeat;transition:background-image .5s ease}
+.vals{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:4.5rem}
+.val{background:var(--ivory);padding:30px 24px;border-radius:8px;border-top:3px solid var(--terra);transition:transform .35s,box-shadow .35s}
+.val:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(29,27,24,.09)}
+.val h3{font-size:20px;margin:6px 0 10px}.val p{color:var(--muted);font-size:14px}
+/* party */
+#party{background:var(--ivory)}
+.party{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:3rem}
+.party .card{height:58vh;margin:0}
+/* form */
+#contact{background:var(--sand)}
+.res-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:4rem;align-items:start}
+.res-info h2{font-size:clamp(28px,4vw,46px);margin-bottom:16px}
+.res-info>p{color:var(--muted);font-size:15px;line-height:1.75;max-width:460px}
+.res-meta{margin-top:2rem;border-top:1px solid var(--ln)}
+.res-meta-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:13.5px}
+.res-meta-row span{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.res-meta-row strong{font-weight:600;color:var(--ink)}
+.res-card{background:var(--ivory);padding:2.5rem;border-radius:12px;border:1px solid var(--ln);box-shadow:0 18px 46px rgba(29,27,24,.06)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin:0}
+label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:flex;flex-direction:column;gap:7px;text-align:left}
+input,textarea,select{font:500 14px/1.4 var(--f-sans);padding:12px 14px;background:var(--sand);border:1px solid rgba(29,27,24,.14);border-radius:8px;color:var(--ink);outline:0;transition:border-color .25s,background .25s,box-shadow .25s;width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
+input:focus,textarea:focus,select:focus{border-color:var(--terra);background:#fff;box-shadow:0 0 0 3px rgba(179,86,66,.12)}
+textarea{resize:vertical;min-height:92px}
+option{color:var(--ink)}
+.full{grid-column:1/-1}.chk{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}.chk input{width:16px;height:16px;accent-color:var(--terra);padding:0;margin:0}
+.res-submit{width:100%;padding:15px 28px;font-size:11px;letter-spacing:.14em;margin-top:4px}
+#ok{text-align:center;margin-top:16px;color:var(--terra);font-size:13.5px;font-weight:600;min-height:20px}
+footer{background:var(--ink);color:var(--ivory);padding:5.5rem 4vw 2.5rem}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1600px;margin:auto}
+footer h4{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}footer ul{padding:0}footer li{list-style:none;margin:8px 0;opacity:.82;font-size:14px}footer li:hover{opacity:1;color:var(--terra)}
+footer .logo{font-size:26px}.copy{text-align:center;margin-top:48px;font-size:12px;opacity:.6}
+#ck{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;max-width:480px;background:var(--ivory);color:var(--ink);border:1px solid var(--ln);padding:20px;border-radius:8px;box-shadow:0 12px 36px rgba(29,27,24,.18);font-size:13.5px;transition:.5s}
+#ck.h{opacity:0;transform:translateY(40px);pointer-events:none}#ck .btn{padding:9px 18px;margin:12px 8px 0 0;font-size:10px}
+@media(max-width:860px){nav{display:none}.menu{display:block}.faith,.party,.fg,.res-grid,form{grid-template-columns:1fr}.res-card{padding:1.6rem}.vals{grid-template-columns:1fr 1fr}section,#svc{padding:4.5rem 5vw}}
+@media(max-width:520px){.vals{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header id="hd"><a class="logo" href="#top">Ember &amp; Olive</a>
+<nav><a href="#svc">Menu</a><a href="#party">Lunch &amp; Dinner</a><a href="#chef">Our Story</a><a href="#events">Private Dining</a><a href="#svc">Gallery</a><a href="#contact">Contact</a><a class="btn" href="#contact" style="padding:10px 22px">Reserve</a></nav>
+<button class="menu" id="mb">Menu</button></header>
+<div id="ov"><button id="oc">Close</button><a href="#svc">Menu</a><a href="#party">Lunch &amp; Dinner</a><a href="#chef">Our Story</a><a href="#events">Private Dining</a><a href="#contact">Reserve a table</a></div>
+
+<div class="hero" id="top"><div class="bg"></div>
+<div class="in"><h1>Where every meal becomes a memory…</h1><p>Fire-kissed Mediterranean plates, seasonal produce and warm hospitality in an unforgettable setting.</p><a class="btn fill" href="#contact">Reserve a table</a></div>
+<small>OPEN DAILY · LUNCH &amp; DINNER</small><div class="scroll">Scroll to taste</div></div>
+
+<section class="intro"><div class="wrap"><p class="eyebrow rv">Come hungry</p><h2 class="rv">Stay for the <em>feeling</em></h2>
+<div class="seen rv"><div><span>FEATURED IN</span><span>Michelin Guide</span><span>Condé Nast Traveller</span><span>Time Out</span><span>The Times</span><span>Eater</span><span>FEATURED IN</span><span>Michelin Guide</span><span>Condé Nast Traveller</span><span>Time Out</span><span>The Times</span><span>Eater</span></div></div>
+<p class="lead rv">Great dining isn’t just food — it’s the glow of the grill, the clink of glasses and the people across the table. Leave the details to us and simply enjoy the evening.</p>
+<a class="btn rv" href="#svc">Explore the menu</a></div></section>
+
+<section id="svc"><div class="wrap"><div class="svc-h rv"><p class="eyebrow">Dreaming of dinner</p><h2>Discover our menus</h2><p>From a quick lunch to a seven-course tasting evening, every plate is built around the best seasonal ingredients we can find.</p></div>
+<div id="cards"></div></div></section>
+
+<section class="cta"><div class="wrap rv"><p class="eyebrow">Planning a special night?</p><h2>Speak to our team</h2><p style="max-width:620px;margin:0 auto 30px;opacity:.85">Tell us the occasion, dietary needs and the mood you want. We’ll shape the table, the menu and the music around you.</p><a class="btn fill" href="#contact">Plan my evening</a></div></section>
+
+<section><div class="wrap"><p class="eyebrow rv" style="text-align:center">Why guests love us</p>
+<div class="tabs rv" id="tabs"><button class="on">KITCHEN</button><button>PRODUCE</button><button>WINE</button><button>AMBIANCE</button><button>EVENTS</button><button>TEAM</button></div>
+<div class="faith rv" id="chef"><div><h2>Our kitchen</h2><p style="color:var(--mut)">Led by Chef Marco Alves, our kitchen cooks over open flame with produce from small farms and fishermen we know by name. Every dish is made to be shared, enjoyed slowly and remembered.</p></div><div class="pic" id="pic"></div></div>
+<div class="vals"><div class="val rv"><p class="eyebrow">Yours faithfully</p><h3>Trustworthy</h3><p>At Ember &amp; Olive, honesty is on every plate: real ingredients, clear sourcing and fair prices.</p></div><div class="val rv"><p class="eyebrow">The feeling</p><h3>Fresh</h3><p>Menus change with the seasons. If it isn’t at its best, it isn’t on the table.</p></div><div class="val rv"><p class="eyebrow">Personal</p><h3>Personal touch</h3><p>We remember your favourite table, your allergies and how you take your coffee.</p></div><div class="val rv"><p class="eyebrow">Professional</p><h3>Crafted</h3><p>Precise cooking, attentive service and a room designed to make time slow down.</p></div></div>
+<p class="lead rv" style="text-align:center">Whether it’s a quiet lunch, a loud birthday or a long candlelit dinner, there’s a seat for you.</p></div></section>
+
+<section id="party" style="background:var(--card)"><div class="wrap"><div class="svc-h rv" style="margin-bottom:0"><p class="eyebrow">Lunch and dinner</p><h2>Two ways to dine</h2></div>
+<div class="party">
+<div class="card rv"><div class="bg" style="background-image:url('img/ember-olive/brunch.jpg')"></div><div class="tx"><p class="eyebrow" style="color:#fff">12pm – 4pm</p><h3>Lunch</h3><p>Sun-drenched terrace, light plates, chilled rosé and a relaxed pace.</p><span class="more">See lunch menu</span></div></div>
+<div class="card rv"><div class="bg" style="background-image:url('img/ember-olive/tab-ambiance.jpg')"></div><div class="tx"><p class="eyebrow" style="color:#fff">6pm – late</p><h3>Dinner</h3><p>Candlelight, open flame and the full tasting experience as the evening unfolds.</p><span class="more">See dinner menu</span></div></div></div>
+<div style="text-align:center;margin-top:50px" class="rv"><p class="lead" style="margin-top:0">Not sure what to order? Our team will guide you through the menu and wine list.</p><a class="btn" href="#contact">Book a table</a></div></div></section>
+
+<section class="cta" id="events"><div class="wrap rv"><p class="eyebrow" style="color:var(--sand);opacity:.78">Celebrations</p><h2>Private dining &amp; events</h2><p style="max-width:680px;margin:0 auto 30px;opacity:.85">Birthdays, proposals, corporate dinners and weddings. Custom menus, dedicated hosts and rooms for up to 40 guests.</p><a class="btn fill" href="#contact">Enquire now</a></div></section>
+
+<section id="contact"><div class="wrap res-grid rv">
+<div class="res-info"><p class="eyebrow">Reservations</p><h2>Plan My Evening With Our Concierge</h2><p>Whether it is an intimate candlelit dinner, a terrace lunch, or a private celebration, share your preferences and our concierge team will tailor your table.</p>
+<div class="res-meta">
+<div class="res-meta-row"><span>Opening Hours</span><strong>Daily · 12 PM – Late</strong></div>
+<div class="res-meta-row"><span>Private Dining</span><strong>Up to 40 Guests</strong></div>
+<div class="res-meta-row"><span>Concierge Desk</span><strong>+00 000 000 000</strong></div>
+<div class="res-meta-row"><span>Email</span><strong>hello@emberandolive.com</strong></div>
+</div></div>
+<div class="res-card">
+<form id="f"><label>Your name<input placeholder="e.g. Aarav Mehta" required></label><label>Email address<input type="email" placeholder="you@example.com" required></label><label>Phone number<input type="tel" placeholder="+91 98765 43210" required></label><label>Date<input type="date" required></label><label>Number of guests<input type="number" min="1" placeholder="2" required></label><label>Time<select><option>Lunch · 1:00 PM</option><option>Lunch · 2:00 PM</option><option>Dinner · 7:00 PM</option><option>Dinner · 9:00 PM</option></select></label><label class="full">Occasion or dietary notes<textarea rows="3" placeholder="Allergies, seating preference, or special celebration details..." required></textarea></label><label class="chk full"><input type="checkbox" required> I agree to the Privacy Policy</label><label class="chk full"><input type="checkbox"> Subscribe to the newsletter</label><div class="full"><button class="btn fill res-submit" type="submit">Reserve A Table</button></div></form><p id="ok"></p>
+</div></div></section>
+
+<footer><div class="fg"><div><div class="logo">Ember &amp; Olive</div><p style="margin-top:12px;opacity:.8">Mediterranean fine dining, open daily</p><p style="margin-top:18px">+00 000 000 000<br>hello@emberandolive.com</p></div>
+<div><h4>Quick Links</h4><ul><li>Home</li><li>Our Story</li><li>Menu</li><li>Reservations</li><li>Gallery</li><li>Gift Cards</li><li>Contact</li></ul></div>
+<div><h4>Visit</h4><ul><li>Lunch</li><li>Dinner</li><li>Brunch</li><li>Private Dining</li><li>Events</li><li>Opening hours</li><li>Find us</li></ul></div></div>
+<p class="copy">Terms &amp; Conditions · Privacy Policy</p></footer>
+
+<div id="ck"><p>We use cookies to improve your experience.</p><button class="btn fill" data-c>Accept All</button><button class="btn" data-c>Reject All</button></div>
+
+<script>
+var S=[
+  ["Starters","Charred octopus, burrata with heirloom tomato, warm flatbreads and house dips to share.","img/ember-olive/starters.jpg"],
+  ["Wood-fired mains","Slow-roasted lamb shoulder, whole sea bream and dry-aged steaks cooked over olive wood.","img/ember-olive/mains.jpg"],
+  ["From the sea","Daily catch, saffron shellfish stew and langoustines grilled with lemon and herbs.","img/ember-olive/sea.jpg"],
+  ["Pasta &amp; grains","Hand-rolled pasta, creamy risotto and slow-cooked grains with seasonal vegetables.","img/ember-olive/pasta.jpg"],
+  ["Desserts","Honey and thyme panna cotta, warm olive-oil cake and our famous chocolate fondant.","img/ember-olive/desserts.jpg"],
+  ["Cocktails &amp; wine","A cellar of 200 labels, natural wines and cocktails shaken with garden herbs.","img/ember-olive/cocktails.jpg"],
+  ["Chef’s tasting menu","Seven courses, one unforgettable evening, with optional wine pairing.","img/ember-olive/tasting.jpg"],
+  ["Weekend brunch","Shakshuka, fresh pastries, sparkling mimosas and live acoustic music.","img/ember-olive/brunch.jpg"],
+  ["Private dining","Intimate rooms for birthdays, proposals and celebrations up to 40 guests.","img/ember-olive/tab-ambiance.jpg"]
+];
+var c=document.getElementById("cards");
+S.forEach(function(s,idx){c.insertAdjacentHTML("beforeend",'<div class="card rv" style="--i:'+idx+'"><div class="bg" style="background-image:url(\''+s[2]+'\')"></div><div class="tx"><h3>'+s[0]+'</h3><p>'+s[1]+'</p><span class="more">View menu</span></div></div>')});
+var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(e){io.observe(e)});
+var hd=document.getElementById("hd");addEventListener("scroll",function(){hd.classList.toggle("sc",scrollY>60);
+document.querySelectorAll(".card .bg").forEach(function(b){var r=b.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)b.style.translate="0 "+(r.top*-.08)+"px"})},{passive:true});
+var ov=document.getElementById("ov");document.getElementById("mb").onclick=function(){ov.classList.add("o")};
+document.getElementById("oc").onclick=function(){ov.classList.remove("o")};ov.querySelectorAll("a").forEach(function(a){a.onclick=function(){ov.classList.remove("o")}});
+var P=[
+  "img/ember-olive/tab-kitchen.jpg",
+  "img/ember-olive/tab-produce.jpg",
+  "img/ember-olive/tab-wine.jpg",
+  "img/ember-olive/tab-ambiance.jpg",
+  "img/ember-olive/hero.jpg",
+  "img/ember-olive/tasting.jpg"
+];
+document.querySelectorAll("#tabs button").forEach(function(b,i){b.onclick=function(){document.querySelectorAll("#tabs button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("pic").style.backgroundImage="url('"+P[i]+"')"}});
+document.getElementById("f").onsubmit=function(e){e.preventDefault();document.getElementById("ok").textContent="Thank you — we’ll confirm your table shortly.";e.target.reset()};
+document.querySelectorAll("[data-c]").forEach(function(b){b.onclick=function(){document.getElementById("ck").classList.add("h")}});
+</script>
+</body>
+</html>
