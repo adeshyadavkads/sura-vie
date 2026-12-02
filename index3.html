@@ -413,7 +413,7 @@
       background: var(--ivory);
       border-top: 1px solid rgba(29, 27, 24, .1);
       border-bottom: 1px solid rgba(29, 27, 24, .12);
-      padding: 14px 0;
+      padding: 25px 0;
       overflow: hidden;
       position: relative
     }
@@ -787,6 +787,11 @@
       font-family: var(--f-disp);
       font-size: 16px;
       text-transform: uppercase
+    }
+
+    .menu-row-top span:last-child {
+      color: #d9cd08;
+      font-weight: 700
     }
 
     .menu-row p {
@@ -1212,7 +1217,7 @@
       height: 15px;
       flex-shrink: 0;
       margin-top: 3px;
-      color: var(--terra)
+      color: #d9cd08
     }
 
     .fword {
@@ -1386,6 +1391,20 @@
       #loader {
         display: none
       }
+    }
+
+    /* 1600px Max-Width Container */
+    .nav,
+    .hero,
+    .cat-sec,
+    .why-sec,
+    .strip4,
+    .statement,
+    .rev-track,
+    .cards-sec,
+    footer {
+      padding-left: max(4vw, calc(50% - 800px));
+      padding-right: max(4vw, calc(50% - 800px));
     }
   </style>
 </head>
