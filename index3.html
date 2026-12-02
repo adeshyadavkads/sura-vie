@@ -769,7 +769,7 @@
       background: var(--ivory);
       padding: 3.5rem 4vw;
       display: grid;
-      grid-template-columns: .7fr 1fr 1.3fr;
+      grid-template-columns: .9fr 1fr 1.2fr;
       gap: 3rem;
       align-items: center
     }
@@ -785,18 +785,18 @@
       height: 100%;
       object-fit: cover;
       object-position: center;
-      filter: grayscale(100%) contrast(1.05);
+      /* filter: grayscale(100%) contrast(1.05); */
       transition: opacity .35s ease, transform .5s ease
     }
 
     .hosp-img img.fade {
       opacity: .15;
-      transform: scale(1.03)
+      /* transform: scale(1.03) */
     }
 
-    .hosp-copy h2 {
+    .hosp h2 {
       font-size: clamp(1.7rem, 3.2vw, 2.7rem);
-      margin-bottom: 2rem
+      margin: 0
     }
 
     .rev-stage {
@@ -1531,7 +1531,7 @@
     <section id="reviews" class="rev-track">
       <div class="hosp rv">
         <div>
-          <p class="eyebrow">Our Customers' Feedback</p>
+          <h2 class="disp">Our Customers'<br>Feedback</h2>
         </div>
         <div class="hosp-img">
           <img id="revImg"
@@ -1539,7 +1539,6 @@
             alt="Guest Favourite — Tandoor Platters">
         </div>
         <div class="hosp-copy">
-          <h2 class="disp">Our Customers'<br>Feedback</h2>
           <div class="rev-stage" id="revStage">
             <div class="rev-item">
               <p id="revQuote">“Every plate at Sura Vie feels crafted with genuine care. The smoky tandoor platters,
