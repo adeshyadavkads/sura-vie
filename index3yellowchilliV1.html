@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root{--sand:#F4EFE6;--ivory:#FAF8F4;--ink:#1D1B18;--muted:#6A645B;--terra:#B35642;--sage:#84A088;--bg:var(--sand);--fg:var(--ink);--mut:var(--muted);--ac:var(--terra);--dk:var(--ink);--card:var(--ivory);--ln:rgba(29,27,24,.14);--f-disp:'Montserrat',system-ui,sans-serif;--f-sans:'Montserrat',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--sand:#F4EFE6;--ivory:#FAF8F4;--ink:#1D1B18;--muted:#6A645B;--yellow:#E5A91A;--yellow-dk:#B57D08;--terra:var(--yellow);--sage:#84A088;--bg:var(--sand);--fg:var(--ink);--mut:var(--muted);--ac:var(--yellow);--dk:var(--ink);--card:var(--ivory);--ln:rgba(29,27,24,.14);--f-disp:'Montserrat',system-ui,sans-serif;--f-sans:'Montserrat',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{background:var(--sand);color:var(--ink);font:400 15px/1.6 var(--f-sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--f-disp);font-weight:800;line-height:1.06;letter-spacing:normal}
@@ -16,9 +16,11 @@ h2,h3{text-transform:uppercase}
 a{color:inherit;text-decoration:none}
 .btn{display:inline-block;padding:12px 26px;border:1px solid currentColor;border-radius:99px;font-size:10.5px;letter-spacing:.1em;font-weight:600;text-transform:uppercase;transition:.25s;cursor:pointer;background:none;color:inherit;font-family:inherit}
 .btn:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory);transform:translateY(-2px)}
-.btn.fill{background:var(--terra);border-color:var(--terra);color:var(--ivory)}
+.btn.fill{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:700}
 .btn.fill:hover{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
-.eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--terra);margin-bottom:12px}
+.cta .btn.fill:hover,.hero .btn.fill:hover{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
+.eyebrow{font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--yellow-dk);margin-bottom:12px}
+.cta .eyebrow{color:var(--yellow)}
 section{padding:6rem 4vw}
 .wrap{max-width:1600px;margin:auto}
 .rv{opacity:0;transform:translateY(32px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -48,7 +50,7 @@ nav a{position:relative}nav a:after{content:"";position:absolute;left:0;bottom:-
 @keyframes ln{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes up{from{opacity:0;transform:translateY(40px)}}
 /* intro */
-.intro{background:var(--sand);text-align:center}.intro h2{font-size:clamp(30px,4.8vw,62px)}.intro h2 em{color:var(--terra);font-style:italic}
+.intro{background:var(--sand);text-align:center}.intro h2{font-size:clamp(30px,4.8vw,62px)}.intro h2 em{color:var(--yellow-dk);font-style:italic}
 .seen{overflow:hidden;margin-top:48px;border-block:1px solid var(--ln);padding:18px 0;font:600 13px var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .seen div{display:inline-block;animation:mq 28s linear infinite}.seen span{margin:0 36px}
 @keyframes mq{to{transform:translateX(-50%)}}
@@ -90,19 +92,19 @@ nav a{position:relative}nav a:after{content:"";position:absolute;left:0;bottom:-
 .res-info>p{color:var(--muted);font-size:15px;line-height:1.75;max-width:460px}
 .res-meta{margin-top:2rem;border-top:1px solid var(--ln)}
 .res-meta-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--ln);font-size:13.5px}
-.res-meta-row span{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra)}
+.res-meta-row span{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow-dk)}
 .res-meta-row strong{font-weight:600;color:var(--ink)}
 .res-card{background:var(--ivory);padding:2.5rem;border-radius:12px;border:1px solid var(--ln);box-shadow:0 18px 46px rgba(29,27,24,.06)}
 form{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;margin:0}
 label{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);display:flex;flex-direction:column;gap:7px;text-align:left}
 input,textarea,select{font:500 14px/1.4 var(--f-sans);padding:12px 14px;background:var(--sand);border:1px solid rgba(29,27,24,.14);border-radius:8px;color:var(--ink);outline:0;transition:border-color .25s,background .25s,box-shadow .25s;width:100%}
 input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7}
-input:focus,textarea:focus,select:focus{border-color:var(--terra);background:#fff;box-shadow:0 0 0 3px rgba(179,86,66,.12)}
+input:focus,textarea:focus,select:focus{border-color:var(--yellow);background:#fff;box-shadow:0 0 0 3px rgba(229,169,26,.18)}
 textarea{resize:vertical;min-height:92px}
 option{color:var(--ink)}
 .full{grid-column:1/-1}.chk{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer}.chk input{width:16px;height:16px;accent-color:var(--terra);padding:0;margin:0}
 .res-submit{width:100%;padding:15px 28px;font-size:11px;letter-spacing:.14em;margin-top:4px}
-#ok{text-align:center;margin-top:16px;color:var(--terra);font-size:13.5px;font-weight:600;min-height:20px}
+#ok{text-align:center;margin-top:16px;color:var(--yellow-dk);font-size:13.5px;font-weight:600;min-height:20px}
 footer{background:var(--ink);color:var(--ivory);padding:5.5rem 4vw 2.5rem}
 .fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;max-width:1600px;margin:auto}
 footer h4{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:16px}footer ul{padding:0}footer li{list-style:none;margin:8px 0;opacity:.82;font-size:14px}footer li:hover{opacity:1;color:var(--terra)}
@@ -146,7 +148,7 @@ footer .logo{font-size:26px}.copy{text-align:center;margin-top:48px;font-size:12
 <div class="card rv"><div class="bg" style="background-image:url('img/ember-olive/tab-ambiance.jpg')"></div><div class="tx"><p class="eyebrow" style="color:#fff">6pm – late</p><h3>Dinner</h3><p>Candlelight, open flame and the full tasting experience as the evening unfolds.</p><span class="more">See dinner menu</span></div></div></div>
 <div style="text-align:center;margin-top:50px" class="rv"><p class="lead" style="margin-top:0">Not sure what to order? Our team will guide you through the menu and wine list.</p><a class="btn" href="#contact">Book a table</a></div></div></section>
 
-<section class="cta" id="events"><div class="wrap rv"><p class="eyebrow" style="color:var(--sand);opacity:.78">Celebrations</p><h2>Private dining &amp; events</h2><p style="max-width:680px;margin:0 auto 30px;opacity:.85">Birthdays, proposals, corporate dinners and weddings. Custom menus, dedicated hosts and rooms for up to 40 guests.</p><a class="btn fill" href="#contact">Enquire now</a></div></section>
+<section class="cta" id="events"><div class="wrap rv"><p class="eyebrow">Celebrations</p><h2>Private dining &amp; events</h2><p style="max-width:680px;margin:0 auto 30px;opacity:.85">Birthdays, proposals, corporate dinners and weddings. Custom menus, dedicated hosts and rooms for up to 40 guests.</p><a class="btn fill" href="#contact">Enquire now</a></div></section>
 
 <section id="contact"><div class="wrap res-grid rv">
 <div class="res-info"><p class="eyebrow">Reservations</p><h2>Plan My Evening With Our Concierge</h2><p>Whether it is an intimate candlelit dinner, a terrace lunch, or a private celebration, share your preferences and our concierge team will tailor your table.</p>
