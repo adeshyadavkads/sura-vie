@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Yellow Chilli — Global No. 1 North Indian Food Brand | Master Chef Sanjeev Kapoor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --espresso: #15110F;
+      --oxblood: #3A1218;
+      --cream: #F5EFE6;
+      --alabaster: #FCF9F4;
+      --ink: #1C1714;
+      --muted: #6B6158;
+      --gold: #C89B3C;
+      --gold-soft: #E5C67A;
+      --line-dark: rgba(252, 249, 244, .14);
+      --line-light: rgba(28, 23, 20, .14);
+      --f-serif: 'Cormorant Garamond', Georgia, serif;
+      --f-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--f-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Classic Editorial Typography & Controls */
+    .eyebrow {
+      font-family: var(--f-sans);
+      font-size: 10.5px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+    }
+
+    .serif-disp {
+      font-family: var(--f-serif);
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -.01em;
+    }
+
+    .btn-classic {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--f-sans);
+      font-size: 11px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 13px 26px;
+      border: 1px solid currentColor;
+      background: transparent;
+      cursor: pointer;
+      transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+    }
+
+    .btn-classic::after {
+      content: "→";
+      font-size: 13px;
+      transition: transform .25s ease;
+    }
+
+    .btn-classic:hover {
+      background: var(--ink);
+      color: var(--alabaster);
+      border-color: var(--ink);
+      transform: translateY(-2px);
+    }
+
+    .btn-classic:hover::after {
+      transform: translateX(3px);
+    }
+
+    .btn-classic.gold {
+      background: var(--gold);
+      color: var(--espresso);
+      border-color: var(--gold);
+    }
+
+    .btn-classic.gold:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold-soft);
+      color: var(--espresso);
+    }
+
+    .btn-classic.light {
+      color: var(--alabaster);
+      border-color: rgba(252, 249, 244, .45);
+    }
+
+    .btn-classic.light:hover {
+      background: var(--alabaster);
+      color: var(--espresso);
+      border-color: var(--alabaster);
+    }
+
+    /* Loader */
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: var(--espresso);
+      color: var(--alabaster);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 2rem;
+      transition: transform .85s cubic-bezier(.7, 0, .2, 1), visibility .85s;
+    }
+
+    #loader.off {
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .yc-loader-main {
+      font-family: var(--f-serif);
+      font-weight: 600;
+      font-size: clamp(32px, 6vw, 58px);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--alabaster);
+    }
+
+    .yc-loader-sub {
+      font-family: var(--f-serif);
+      font-style: italic;
+      font-size: clamp(18px, 3vw, 26px);
+      color: var(--gold-soft);
+      margin-top: 6px;
+    }
+
+    /* Topbar & Classic Navbar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 34px;
+      z-index: 45;
+      background: var(--espresso);
+      color: var(--gold-soft);
+      display: grid;
+      place-items: center;
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(200, 155, 60, .22);
+      padding: 0 4vw;
+      text-align: center;
+    }
+
+    .nav {
+      position: fixed;
+      top: 34px;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 18px 5vw;
+      color: var(--alabaster);
+      transition: background .35s, color .35s, border-color .35s, padding .35s;
+    }
+
+    .nav.scrolled {
+      background: rgba(252, 249, 244, .96);
+      backdrop-filter: blur(10px);
+      color: var(--ink);
+      padding: 14px 5vw;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform .25s ease;
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1;
+    }
+
+    .nav-brand-title {
+      font-family: var(--f-serif);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .nav-brand-sub {
+      font-size: 8.5px;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nav-cta {
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 9px 18px;
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      transition: background .25s, color .25s;
+    }
+
+    .nav.scrolled .nav-cta {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .nav-cta:hover {
+      background: var(--gold);
+      color: var(--espresso) !important;
+      border-color: var(--gold) !important;
+    }
+
+    .nav-burger {
+      display: none;
+      background: none;
+      border: 1px solid currentColor;
+      color: inherit;
+      width: 38px;
+      height: 38px;
+      font-size: 15px;
+      cursor: pointer;
+      place-items: center;
+    }
+
+    .mob-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 39;
+      background: var(--espresso);
+      color: var(--alabaster);
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+      padding: 5rem 8vw;
+    }
+
+    .mob-menu.open {
+      display: flex;
+    }
+
+    .mob-menu a {
+      font-family: var(--f-serif);
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    /* 1. Centered Classic Hero */
+    .hero {
+      position: relative;
+      height: 92vh;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 5vw 4rem;
+      color: var(--alabaster);
+      overflow: hidden;
+      background: var(--espresso);
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .52;
+      transform: scale(1.03);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(21, 17, 15, .42) 0%, rgba(21, 17, 15, .88) 100%);
+    }
+
+    .hero-in {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-kicker::before,
+    .hero-kicker::after {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      font-weight: 600;
+      letter-spacing: .03em;
+      text-transform: uppercase;
+    }
+
+    .hero-script {
+      display: block;
+      font-family: var(--f-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+      color: var(--gold-soft);
+      text-transform: none;
+      letter-spacing: .02em;
+      margin-top: 8px;
+    }
+
+    .hero-para {
+      margin: 20px auto 30px;
+      max-width: 540px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: rgba(252, 249, 244, .84);
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Classic Ticker Strip */
+    .menu-strip {
+      background: var(--alabaster);
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+      padding: 20px 0;
+      overflow: hidden;
+    }
+
+    .menu-strip-track {
+      display: flex;
+      width: max-content;
+      animation: ycStrip 70s linear infinite;
+    }
+
+    .menu-strip:hover .menu-strip-track {
+      animation-play-state: paused;
+    }
+
+    .menu-strip-group {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      padding-right: 32px;
+    }
+
+    .menu-strip-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--f-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .menu-strip-item::before {
+      content: "◆";
+      font-size: 8px;
+      color: var(--gold);
+    }
+
+    @keyframes ycStrip {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+
+    /* 2. Franchise Opportunity — Deep Oxblood & Burnished Gold Classic Showcase */
+    .fran-sec {
+      background: linear-gradient(135deg, var(--espresso) 0%, #241214 55%, var(--oxblood) 100%);
+      color: var(--alabaster);
+      padding: 6.5rem 5vw;
+      border-bottom: 1px solid rgba(200, 155, 60, .25);
+    }
+
+    .fran-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 2.5rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .fran-head h2 {
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      margin-top: 10px;
+      color: var(--alabaster);
+    }
+
+    .fran-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .fran-split {
+      display: grid;
+      grid-template-columns: .92fr 1.2fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .fran-frame {
+      position: relative;
+      padding: 14px;
+      border: 1px solid rgba(200, 155, 60, .35);
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .fran-img {
+      position: relative;
+      aspect-ratio: 4/4.4;
+      overflow: hidden;
+    }
+
+    .fran-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .fran-sec:hover .fran-img img {
+      transform: scale(1.03);
+    }
+
+    .fran-img-tag {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: var(--espresso);
+      color: var(--gold-soft);
+      border: 1px solid rgba(200, 155, 60, .45);
+      padding: 8px 16px;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .fran-intro {
+      font-family: var(--f-serif);
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      line-height: 1.55;
+      color: rgba(252, 249, 244, .92);
+      margin-bottom: 2.2rem;
+    }
+
+    .fran-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 38px;
+    }
+
+    .fran-row {
+      border-top: 1px solid rgba(200, 155, 60, .3);
+      padding-top: 16px;
+    }
+
+    .fran-row-num {
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold-soft);
+    }
+
+    .fran-row h3 {
+      font-family: var(--f-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--alabaster);
+      margin-top: 6px;
+    }
+
+    .fran-row p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: rgba(252, 249, 244, .72);
+      margin-top: 8px;
+    }
+
+    /* 3. Signature Highlights — Uniform Classic Framed Grid */
+    .cat-sec {
+      background: var(--alabaster);
+      padding: 6.5rem 5vw;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .sec-head h2 {
+      font-size: clamp(2.1rem, 4vw, 3.3rem);
+      margin-top: 8px;
+      color: var(--ink);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .cat-card {
+      position: relative;
+      aspect-ratio: 3/3.8;
+      overflow: hidden;
+      background: var(--espresso);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .cat-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(200, 155, 60, .38);
+      z-index: 2;
+      pointer-events: none;
+      transition: inset .35s ease, border-color .35s ease;
+    }
+
+    .cat-card:hover::before {
+      inset: 14px;
+      border-color: var(--gold-soft);
+    }
+
+    .cat-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(21, 17, 15, .05) 35%, rgba(21, 17, 15, .82) 100%);
+      z-index: 1;
+    }
+
+    .cat-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .65s ease;
+    }
+
+    .cat-card:hover img {
+      transform: scale(1.06);
+    }
+
+    .cat-name {
+      position: relative;
+      z-index: 3;
+      font-family: var(--f-serif);
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--alabaster);
+      letter-spacing: .02em;
+    }
+
+    /* 4. Master Chef Heritage Split */
+    .why-sec {
+      background: var(--cream);
+      padding: 6.5rem 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 4.5rem;
+      align-items: center;
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .why-frame {
+      padding: 14px;
+      border: 1px solid var(--line-light);
+      background: var(--alabaster);
+    }
+
+    .why-img {
+      aspect-ratio: 4/3.6;
+      overflow: hidden;
+      background: var(--espresso);
+    }
+
+    .why-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform .7s ease;
+    }
+
+    .why-sec:hover .why-img img {
+      transform: scale(1.03);
+    }
+
+    .why-body h2 {
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      margin-top: 10px;
+    }
+
+    .why-body p {
+      margin-top: 18px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 520px;
+    }
+
+    .why-chef {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .why-chef strong {
+      display: block;
+      font-family: var(--f-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .why-chef span {
+      font-size: 10.5px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* 5. Classic Fine-Dining Menu */
+    .menu-sec {
+      background: var(--alabaster);
+      padding: 6.5rem 5vw;
+    }
+
+    .menu-board {
+      border: 1px solid var(--line-light);
+      padding: 3.5rem;
+      background: var(--cream);
+    }
+
+    .menu-list {
+      margin: 2.5rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px 48px;
+    }
+
+    .menu-row {
+      border-bottom: 1px solid var(--line-light);
+      padding-bottom: 16px;
+    }
+
+    .menu-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .menu-row-top span:first-child {
+      font-family: var(--f-serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .menu-row-top span:last-child {
+      font-family: var(--f-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--oxblood);
+    }
+
+    .menu-row p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.6;
+    }
+
+    /* 6. Ambience Parallax Band */
+    .amb-band {
+      position: relative;
+      height: 58vh;
+      min-height: 360px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 3rem 5vw;
+      background: var(--espresso) url('paraleximgindex3.png') center center/cover no-repeat fixed;
+      color: var(--alabaster);
+    }
+
+    .amb-band::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(21, 17, 15, .62);
+    }
+
+    .amb-in {
+      position: relative;
+      z-index: 2;
+      max-width: 640px;
+    }
+
+    .amb-in h2 {
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      margin: 10px 0 22px;
+    }
+
+    /* 7. Fan Files — Classic Testimonial Stage */
+    .rev-sec {
+      background: var(--cream);
+      padding: 6.5rem 5vw;
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .rev-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.25fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .rev-img {
+      padding: 12px;
+      border: 1px solid var(--line-light);
+      background: var(--alabaster);
+    }
+
+    .rev-img img {
+      width: 100%;
+      aspect-ratio: 4/4.3;
+      object-fit: cover;
+      transition: opacity .3s ease;
+    }
+
+    .rev-img img.fade,
+    .rev-stage.fade {
+      opacity: .2;
+    }
+
+    .rev-stage {
+      transition: opacity .3s ease;
+    }
+
+    .rev-quote {
+      font-family: var(--f-serif);
+      font-style: italic;
+      font-size: clamp(1.45rem, 2.4vw, 2rem);
+      line-height: 1.45;
+      color: var(--ink);
+      margin: 18px 0 22px;
+    }
+
+    .rev-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid var(--line-light);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .rev-meta span:last-child {
+      color: var(--gold);
+      font-size: 14px;
+    }
+
+    .rev-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .rev-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .rev-dots button {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--ink);
+      background: transparent;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .rev-dots button.on {
+      background: var(--ink);
+      transform: scale(1.2);
+    }
+
+    /* 8. Stories Grid */
+    .cards-sec {
+      background: var(--alabaster);
+      padding: 6.5rem 5vw;
+    }
+
+    .cards4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .card3 {
+      background: var(--cream);
+      border: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .card3:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+
+    .card3-img {
+      aspect-ratio: 4/3.4;
+      overflow: hidden;
+    }
+
+    .card3-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .card3:hover .card3-img img {
+      transform: scale(1.05);
+    }
+
+    .card3-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card3-date {
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .card3-body h3 {
+      font-family: var(--f-serif);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .card3-body p {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 6px;
+    }
+
+    /* Classic Espresso Footer */
+    footer {
+      background: var(--espresso);
+      color: var(--alabaster);
+      padding: 5rem 5vw 2.2rem;
+    }
+
+    .fnews {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 3rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    .fnews h3 {
+      font-family: var(--f-serif);
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .fnews form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex: 1;
+      max-width: 480px;
+    }
+
+    .fnews input {
+      flex: 1;
+      min-width: 210px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(252, 249, 244, .32);
+      padding: 10px 0;
+      font: inherit;
+      font-size: 13.5px;
+      color: var(--alabaster);
+      outline: none;
+    }
+
+    .fnews input:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .fgrid {
+      display: grid;
+      grid-template-columns: 1.5fr .8fr .85fr 1.15fr;
+      gap: 3rem;
+    }
+
+    .fbrand p {
+      font-size: 13px;
+      color: rgba(252, 249, 244, .7);
+      line-height: 1.75;
+      margin: 14px 0 20px;
+      max-width: 340px;
+    }
+
+    .fsocials {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .fsocials a {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(200, 155, 60, .4);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      color: var(--gold-soft);
+      transition: background .25s, color .25s;
+    }
+
+    .fsocials a:hover {
+      background: var(--gold);
+      color: var(--espresso);
+    }
+
+    .fnav h4 {
+      font-family: var(--f-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      margin-bottom: 16px;
+    }
+
+    .fnav ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(252, 249, 244, .72);
+    }
+
+    .fnav a:hover {
+      color: var(--gold-soft);
+    }
+
+    .fword {
+      font-family: var(--f-serif);
+      font-weight: 600;
+      font-size: clamp(2rem, 8.2vw, 8rem);
+      line-height: 1.05;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-align: center;
+      margin-top: 3rem;
+      color: rgba(200, 155, 60, .22);
+      user-select: none;
+    }
+
+    .fbot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line-dark);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(252, 249, 244, .55);
+    }
+
+    /* Reveal Animation */
+    .rv {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .75s ease, transform .75s ease;
+    }
+
+    .rv.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive Rules */
+    @media (min-width: 1600px) {
+      .nav, .fran-sec, .cat-sec, .why-sec, .menu-sec, .rev-sec, .cards-sec, footer {
+        padding-left: calc(50% - 760px);
+        padding-right: calc(50% - 760px);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .cat-grid, .cards4 { grid-template-columns: repeat(2, 1fr); }
+      .fran-split, .why-sec, .rev-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .fgrid { grid-template-columns: 1fr 1fr; gap: 2.2rem; }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav { grid-template-columns: auto 1fr auto; }
+      .nav-burger { display: grid; }
+      .menu-list, .fran-pillars { grid-template-columns: 1fr; }
+      .menu-board { padding: 2rem 1.4rem; }
+      .amb-band { background-attachment: scroll; }
+    }
+
+    @media (max-width: 560px) {
+      .cat-grid, .cards4, .fgrid { grid-template-columns: 1fr; }
+      .nav-cta { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loader" aria-hidden="true">
+    <div>
+      <div class="yc-loader-main">The Yellow Chilli</div>
+      <div class="yc-loader-sub">A Masterpiece of Master Chef Sanjeev Kapoor</div>
+    </div>
+  </div>
+
+  <div class="topbar">The Yellow Chilli — Global No. 1 North Indian Food Brand · Master Chef Sanjeev Kapoor</div>
+
+  <header class="nav" id="topNav">
+    <button class="nav-burger" id="navBurger" aria-label="Toggle menu">☰</button>
+    <nav class="nav-links" aria-label="Primary Navigation">
+      <a href="#home">Home</a>
+      <a href="#franchise">Franchise</a>
+      <a href="#category">Highlights</a>
+      <a href="#about">Heritage</a>
+      <a href="#menu">Menu</a>
+      <a href="#reviews">Fan Files</a>
+    </nav>
+    <a href="#home" class="nav-brand">
+      <span class="nav-brand-title">The Yellow Chilli</span>
+      <span class="nav-brand-sub">Chef Sanjeev Kapoor</span>
+    </a>
+    <div class="nav-right">
+      <a href="#contact" class="nav-cta">Partner / Reserve</a>
+    </div>
+  </header>
+
+  <div class="mob-menu" id="mobMenu">
+    <a href="#home">Home</a>
+    <a href="#franchise">Franchise</a>
+    <a href="#category">Highlights</a>
+    <a href="#about">Heritage</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Fan Files</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+    <!-- 1. Centered Classic Hero -->
+    <section id="home" class="hero">
+      <img src="img/yc-signature.jpg" alt="The Yellow Chilli Signature Dining">
+      <div class="hero-in">
+        <div class="hero-kicker">
+          <span class="eyebrow">Global No. 1 North Indian Food Brand</span>
+        </div>
+        <h1 class="serif-disp">
+          The Yellow Chilli
+          <span class="hero-script">A Spread That Brings People Together</span>
+        </h1>
+        <p class="hero-para">A masterpiece of Master Chef Sanjeev Kapoor — celebrating royal North Indian culinary
+          heritage, secret spice blends, and timeless hospitality across the globe.</p>
+        <div class="hero-btns">
+          <a href="#franchise" class="btn-classic gold">Franchise Opportunities</a>
+          <a href="#menu" class="btn-classic light">Explore Signature Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Classic Ticker Strip -->
+    <div class="menu-strip" aria-label="The Yellow Chilli Highlights">
+      <div class="menu-strip-track">
+        <div class="menu-strip-group">
+          <a href="#menu" class="menu-strip-item">Main Course</a>
+          <a href="#menu" class="menu-strip-item">Starters</a>
+          <a href="#menu" class="menu-strip-item">Sizzlers</a>
+          <a href="#menu" class="menu-strip-item">Desserts</a>
+          <a href="#menu" class="menu-strip-item">Festive Feast</a>
+          <a href="#menu" class="menu-strip-item">Shaam Savera</a>
+          <a href="#menu" class="menu-strip-item">Lalla Mussa Dal</a>
+          <a href="#reviews" class="menu-strip-item">Fan Files</a>
+        </div>
+        <div class="menu-strip-group" aria-hidden="true">
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Main Course</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Starters</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Sizzlers</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Desserts</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Festive Feast</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Shaam Savera</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Lalla Mussa Dal</a>
+          <a href="#reviews" class="menu-strip-item" tabindex="-1">Fan Files</a>
+        </div>
+        <div class="menu-strip-group" aria-hidden="true">
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Main Course</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Starters</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Sizzlers</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Desserts</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Festive Feast</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Shaam Savera</a>
+          <a href="#menu" class="menu-strip-item" tabindex="-1">Lalla Mussa Dal</a>
+          <a href="#reviews" class="menu-strip-item" tabindex="-1">Fan Files</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Franchise Opportunity — Classic Oxblood & Gold -->
+    <section id="franchise" class="fran-sec rv" aria-label="The Yellow Chilli Franchise Opportunity">
+      <div class="fran-head">
+        <div>
+          <p class="eyebrow">Franchise Opportunity · Partner With The Yellow Chilli</p>
+          <h2 class="serif-disp">Own A Global<br>North Indian Icon.</h2>
+        </div>
+        <div class="fran-actions">
+          <a href="#contact" class="btn-classic gold">Apply For Franchise</a>
+          <a href="#about" class="btn-classic light">Master Chef Vision</a>
+        </div>
+      </div>
+
+      <div class="fran-split">
+        <div class="fran-frame">
+          <div class="fran-img">
+            <img src="img/index3/franchise.jpg" alt="The Yellow Chilli Dining Experience">
+            <span class="fran-img-tag">Global No. 1 North Indian Brand</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="fran-intro">A masterpiece of Master Chef Sanjeev Kapoor, The Yellow Chilli pairs royal North Indian
+            dining, proprietary spice blends, and strong unit economics with turnkey operational support.</p>
+
+          <div class="fran-pillars">
+            <div class="fran-row">
+              <span class="fran-row-num">01 · Why Invest</span>
+              <h3>Global Brand Power</h3>
+              <p>Backed by Master Chef Sanjeev Kapoor's unmatched culinary trust, driving immediate guest footfall and
+                healthy margins from day one.</p>
+            </div>
+            <div class="fran-row">
+              <span class="fran-row-num">02 · Brand Edge</span>
+              <h3>Signature Recipe Heritage</h3>
+              <p>Iconic creations like Lalla Mussa Dal, Shaam Savera, and Peru Pyala that guests travel for—built on
+                secret spice blends.</p>
+            </div>
+            <div class="fran-row">
+              <span class="fran-row-num">03 · Partner Support</span>
+              <h3>Turnkey Setup &amp; Training</h3>
+              <p>Complete architectural &amp; kitchen design, chef certification, standardized SOPs, centralized supply
+                chain, and launch marketing.</p>
+            </div>
+            <div class="fran-row">
+              <span class="fran-row-num">04 · Expansion Vision</span>
+              <h3>India &amp; Global Footprint</h3>
+              <p>Selectively expanding across Tier-1 &amp; Tier-2 metros and international hubs with protected
+                territories for growth partners.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Signature Highlights -->
+    <section id="category" class="cat-sec rv">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">@theyellowchilli.india · Curated Highlights</p>
+          <h2 class="serif-disp">Explore Signature Highlights</h2>
+        </div>
+        <a href="#menu" class="btn-classic">View Tasting Menu</a>
+      </div>
+      <div class="cat-grid">
+        <a href="#menu" class="cat-card"><img
+            src="https://foodish-api.com/images/butter-chicken/butter-chicken14.jpg" alt="Main Course"><span
+            class="cat-name">Main Course</span></a>
+        <a href="#menu" class="cat-card"><img
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg"
+            alt="Starters"><span class="cat-name">Starters</span></a>
+        <a href="#menu" class="cat-card"><img src="img/index3/cat-cakes.jpg" alt="Desserts"><span
+            class="cat-name">Desserts</span></a>
+        <a href="#menu" class="cat-card"><img src="img/yc-signature.jpg" alt="Crafted Plates &amp; Cocktails"><span
+            class="cat-name">Craft &amp; Bar</span></a>
+      </div>
+    </section>
+
+    <!-- 4. Master Chef Heritage -->
+    <section id="about" class="why-sec rv">
+      <div class="why-frame">
+        <div class="why-img">
+          <img src="ChefSanjeev.jpeg" alt="Master Chef Sanjeev Kapoor — The Yellow Chilli">
+        </div>
+      </div>
+      <div class="why-body">
+        <p class="eyebrow">A Masterpiece Of Master Chef Sanjeev Kapoor</p>
+        <h2 class="serif-disp">A Spread That Brings<br>People Together</h2>
+        <p>The Yellow Chilli is a celebration of North Indian culinary artistry—reimagined with contemporary elegance by
+          Master Chef Sanjeev Kapoor. From hand-roasted whole spices and slow-simmered copper-handi curries to warm,
+          candlelit hospitality, every table is crafted for unforgettable family feasts.</p>
+        <div class="why-chef">
+          <div>
+            <strong>Master Chef Sanjeev Kapoor</strong>
+            <span>Founder &amp; Culinary Visionary</span>
+          </div>
+          <a href="#franchise" class="btn-classic">Partner With Us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Classic Tasting Menu -->
+    <section id="menu" class="menu-sec rv">
+      <div class="menu-board">
+        <div class="sec-head" style="margin-bottom:0">
+          <div>
+            <p class="eyebrow">Chef's Signature Masterpieces</p>
+            <h2 class="serif-disp">Taste The Icons</h2>
+          </div>
+          <a href="#contact" class="btn-classic">Reserve A Table</a>
+        </div>
+        <div class="menu-list">
+          <div class="menu-row">
+            <div class="menu-row-top"><span>Shaam Savera</span><span>₹545</span></div>
+            <p>Spinach &amp; cottage cheese koftas stuffed with khoya, served in velvety tomato-butter gravy.</p>
+          </div>
+          <div class="menu-row">
+            <div class="menu-row-top"><span>Lalla Mussa Dal</span><span>₹525</span></div>
+            <p>Master Chef Sanjeev Kapoor's signature slow-simmered black lentils finished with ginger &amp; cream.</p>
+          </div>
+          <div class="menu-row">
+            <div class="menu-row-top"><span>Purani Dilli Ki Tikki</span><span>₹445</span></div>
+            <p>Crisp spiced potato medallions layered with tamarind glaze, mint chutney &amp; pomegranate.</p>
+          </div>
+          <div class="menu-row">
+            <div class="menu-row-top"><span>Sizzling Tandoori Platter</span><span>₹795</span></div>
+            <p>Char-grilled kebabs, smoky paneer tikka &amp; aromatic chutneys served on a sizzling platter.</p>
+          </div>
+          <div class="menu-row">
+            <div class="menu-row-top"><span>Peru Pyala</span><span>₹295</span></div>
+            <p>The Yellow Chilli's iconic spiced pink guava cooler rimmed with tangy chilli-salt.</p>
+          </div>
+          <div class="menu-row">
+            <div class="menu-row-top"><span>Gulab-e-Gulkand</span><span>₹365</span></div>
+            <p>Warm rose-petal stuffed gulab jamuns served with saffron rabri and toasted pistachios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Ambience Band -->
+    <section class="amb-band rv" aria-label="The Yellow Chilli dining room">
+      <div class="amb-in">
+        <p class="eyebrow">Festive Feast &amp; Candlelit Hospitality</p>
+        <h2 class="serif-disp">Where Every Meal Feels Like A Celebration</h2>
+        <a href="https://www.instagram.com/theyellowchilli.india/" target="_blank" rel="noopener"
+          class="btn-classic light">Explore @theyellowchilli.india</a>
+      </div>
+    </section>
+
+    <!-- 7. Fan Files — Guest Feedback -->
+    <section id="reviews" class="rev-sec rv">
+      <div class="rev-grid">
+        <div class="rev-img">
+          <img id="revImg"
+            src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg"
+            alt="Fan Files — The Yellow Chilli">
+        </div>
+        <div>
+          <p class="eyebrow">Fan Files · It's A Dream Come True</p>
+          <h2 class="serif-disp" style="font-size:clamp(2.1rem,3.8vw,3.2rem);margin-top:8px">Guest Love &amp; Memories</h2>
+          <div class="rev-stage" id="revStage">
+            <p class="rev-quote" id="revQuote">“It’s a dream come true! The Shaam Savera, Lalla Mussa Dal, and Peru Pyala
+              at The Yellow Chilli make every family dinner feel like a royal festive feast.”</p>
+            <div class="rev-meta"><span id="revAuthor">Ananya Malhotra · Fan Files</span><span>★★★★★</span></div>
+          </div>
+          <div class="rev-controls">
+            <div class="rev-dots" id="revDots" aria-label="Choose review">
+              <button type="button" class="on" aria-label="Review 1"></button>
+              <button type="button" aria-label="Review 2"></button>
+              <button type="button" aria-label="Review 3"></button>
+              <button type="button" aria-label="Review 4"></button>
+            </div>
+            <a href="https://www.instagram.com/theyellowchilli.india/" target="_blank" rel="noopener"
+              class="btn-classic">Follow On Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Festive Feasts & Brand Stories -->
+    <section id="blog" class="cards-sec rv">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">From Our Kitchens &amp; Journal</p>
+          <h2 class="serif-disp">Festive Feasts &amp; Stories</h2>
+        </div>
+        <a href="#franchise" class="btn-classic">Franchise Enquiry</a>
+      </div>
+      <div class="cards4">
+        <a href="#menu" class="card3">
+          <div class="card3-img"><img src="img/index3/events.jpg" alt="Festive Feast"></div>
+          <div class="card3-body">
+            <div>
+              <span class="card3-date">Festive Feast</span>
+              <h3>A Spread That Brings People Together</h3>
+              <p>Candlelit family tables, copper-handi curries, and celebratory desserts.</p>
+            </div>
+          </div>
+        </a>
+        <a href="#about" class="card3">
+          <div class="card3-img"><img src="img/index3/flavors.jpg" alt="Master Chef Spice Craft"></div>
+          <div class="card3-body">
+            <div>
+              <span class="card3-date">Culinary Craft</span>
+              <h3>Inside Chef Sanjeev Kapoor's Classics</h3>
+              <p>How Shaam Savera and Lalla Mussa Dal became global North Indian icons.</p>
+            </div>
+          </div>
+        </a>
+        <a href="#reviews" class="card3">
+          <div class="card3-img"><img src="img/index3/gathering.jpg" alt="Fan Files Moments"></div>
+          <div class="card3-body">
+            <div>
+              <span class="card3-date">Fan Files</span>
+              <h3>Moments Around The Yellow Chilli Table</h3>
+              <p>Capturing unforgettable celebrations from our guests across the country.</p>
+            </div>
+          </div>
+        </a>
+        <a href="#franchise" class="card3">
+          <div class="card3-img"><img src="img/index3/franchise.jpg" alt="Global Franchise Expansion"></div>
+          <div class="card3-body">
+            <div>
+              <span class="card3-date">Expansion</span>
+              <h3>Scaling A Global North Indian Brand</h3>
+              <p>Discover turnkey franchise opportunities in high-footfall cities.</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="fnews">
+      <div>
+        <p class="eyebrow">Newsletter &amp; Franchise Desk</p>
+        <h3>Stay Updated With The Yellow Chilli</h3>
+      </div>
+      <form id="yc-news-form"
+        onsubmit="event.preventDefault();this.innerHTML='<p style=\'font-size:13px;color:#E5C67A\'>Thank you! Our team will be in touch shortly.</p>'">
+        <input required type="email" placeholder="Enter your email address">
+        <button type="submit" class="btn-classic gold">Subscribe</button>
+      </form>
+    </div>
+
+    <div class="fgrid">
+      <div class="fbrand">
+        <div class="nav-brand" style="align-items:flex-start;text-align:left">
+          <span class="nav-brand-title" style="color:var(--alabaster)">The Yellow Chilli</span>
+          <span class="nav-brand-sub">Chef Sanjeev Kapoor</span>
+        </div>
+        <p>Global No. 1 North Indian Food Brand — a masterpiece of Master Chef Sanjeev Kapoor. Reimagining timeless
+          North Indian recipes with contemporary elegance and warm hospitality.</p>
+        <div class="fsocials">
+          <a href="https://www.instagram.com/theyellowchilli.india/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn">IN</a>
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+
+      <div class="fnav">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#about">Master Chef Vision</a></li>
+          <li><a href="#franchise">Franchise Model</a></li>
+          <li><a href="#menu">Signature Menu</a></li>
+          <li><a href="#reviews">Fan Files</a></li>
+        </ul>
+      </div>
+
+      <div class="fnav">
+        <h4>Highlights</h4>
+        <ul>
+          <li><a href="#category">Main Course</a></li>
+          <li><a href="#category">Starters &amp; Sizzlers</a></li>
+          <li><a href="#category">Festive Feast</a></li>
+          <li><a href="#category">Desserts &amp; Craft Bar</a></li>
+        </ul>
+      </div>
+
+      <div class="fnav">
+        <h4>Connect</h4>
+        <ul>
+          <li>Pan-India &amp; Global Flagships</li>
+          <li><a href="mailto:franchise@theyellowchilli.in">franchise@theyellowchilli.in</a></li>
+          <li><a href="https://theyellowchillidesign.in" target="_blank" rel="noopener">theyellowchillidesign.in</a></li>
+          <li>12:00 PM – 11:30 PM Daily</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fword" aria-hidden="true">THE YELLOW CHILLI</div>
+
+    <div class="fbot">
+      <span>© 2025 The Yellow Chilli · A Masterpiece of Master Chef Sanjeev Kapoor</span>
+      <span>@theyellowchilli.india · Global No. 1 North Indian Food Brand</span>
+    </div>
+  </footer>
+
+  <script>
+    setTimeout(() => {
+      const l = document.getElementById('loader');
+      if (l) l.classList.add('off');
+    }, 950);
+
+    const nav = document.getElementById('topNav');
+    const syncNav = () => nav.classList.toggle('scrolled', scrollY > 60);
+    syncNav();
+    addEventListener('scroll', syncNav, { passive: true });
+
+    const burger = document.getElementById('navBurger'), mob = document.getElementById('mobMenu');
+    if (burger && mob) {
+      burger.addEventListener('click', () => {
+        const open = mob.classList.toggle('open');
+        burger.textContent = open ? '✕' : '☰';
+      });
+      mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+        mob.classList.remove('open');
+        burger.textContent = '☰';
+      }));
+    }
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+    const revs = [
+      { img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg', alt: 'Fan Files — Tandoor & Starters', quote: '“It’s a dream come true! The Shaam Savera, Lalla Mussa Dal, and Peru Pyala at The Yellow Chilli make every family dinner feel like a royal festive feast.”', author: 'Ananya Malhotra · Fan Files' },
+      { img: 'https://foodish-api.com/images/butter-chicken/butter-chicken14.jpg', alt: 'Signature Main Course', quote: '“A spread that truly brings people together. The copper-handi curries, smoky kebabs, and warm candlelit hospitality are unmatched.”', author: 'Vikramaditya Singh · New Delhi' },
+      { img: 'img/index3/events.jpg', alt: 'Festive Feast Celebrations', quote: '“We celebrated our family anniversary during the Festive Feast—every course from Purani Dilli Ki Tikki to Gulab-e-Gulkand was unforgettable.”', author: 'Meera & Kabir · Mumbai' },
+      { img: 'img/yc-signature.jpg', alt: 'Crafted Plates & Espresso Cocktails', quote: '“Master Chef Sanjeev Kapoor’s signature touch shines through every dish and handcrafted drink. Our favourite fine-dining destination!”', author: 'Riya Chatterjee · Bengaluru' }
+    ];
+    const revImg = document.getElementById('revImg'), revStage = document.getElementById('revStage'), revQuote = document.getElementById('revQuote'), revAuthor = document.getElementById('revAuthor'), revDots = [...document.querySelectorAll('#revDots button')];
+    let curRev = 0;
+    revDots.forEach((b, i) => b.addEventListener('click', () => {
+      if (i === curRev) return;
+      curRev = i;
+      revDots.forEach((d, idx) => d.classList.toggle('on', idx === i));
+      revImg.classList.add('fade');
+      revStage.classList.add('fade');
+      setTimeout(() => {
+        revImg.src = revs[i].img;
+        revImg.alt = revs[i].alt;
+        revQuote.textContent = revs[i].quote;
+        revAuthor.textContent = revs[i].author;
+        revImg.classList.remove('fade');
+        revStage.classList.remove('fade');
+      }, 200);
+    }));
+  </script>
+</body>
+
+</html>

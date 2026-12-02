@@ -39,6 +39,10 @@
     grid-template-columns: 1fr;
     gap: 2.2rem;
   }
+
+  .fran-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* Footer Columns Collapse (<= 920px) */
@@ -148,7 +152,8 @@
 /* Mobile (<= 560px) */
 @media (max-width: 560px) {
   .cards4,
-  .fran-pillars {
+  .fran-pillars,
+  .fran-stats {
     grid-template-columns: 1fr;
   }
 
