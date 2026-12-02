@@ -1239,6 +1239,137 @@
       }
     }
 
+    /* Franchise Opportunity Section (Premium Architectural Layout) */
+    .fran-sec {
+      background: var(--sand);
+      color: var(--ink);
+      padding: 6.5rem 4vw;
+      border-bottom: 1px solid rgba(29, 27, 24, .1);
+    }
+
+    .fran-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3.2rem;
+      padding-bottom: 2.2rem;
+      border-bottom: 1px solid rgba(29, 27, 24, .12);
+    }
+
+    .fran-head h2 {
+      font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+      margin-top: 8px;
+    }
+
+    .fran-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pill.dark {
+      background: var(--ink);
+      color: var(--ivory);
+      border-color: var(--ink);
+    }
+
+    .pill.dark:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .fran-split {
+      display: grid;
+      grid-template-columns: .92fr 1.25fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .fran-media {
+      position: relative;
+    }
+
+    .fran-img {
+      position: relative;
+      aspect-ratio: 4/3.6;
+      overflow: hidden;
+      background: #1d1b18;
+    }
+
+    .fran-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+    }
+
+    .fran-sec:hover .fran-img img {
+      transform: scale(1.03);
+    }
+
+    .fran-img-tag {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      z-index: 2;
+      background: var(--ivory);
+      color: var(--ink);
+      padding: 8px 16px;
+      font-family: var(--f-disp);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+
+    .fran-right-intro {
+      font-size: 14.5px;
+      color: var(--ink);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      max-width: 640px;
+    }
+
+    .fran-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px 40px;
+    }
+
+    .fran-row {
+      border-top: 1px solid rgba(29, 27, 24, .16);
+      padding-top: 18px;
+    }
+
+    .fran-row-num {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--terra);
+      letter-spacing: .08em;
+    }
+
+    .fran-row h3 {
+      font-family: var(--f-disp);
+      font-size: 16.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.25;
+    }
+
+    .fran-row p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-top: 8px;
+    }
+
   </style>
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -1420,6 +1551,56 @@
         </div>
       </div>
     </div>
+
+    <!-- Franchise Opportunity (Premium Architectural Layout) -->
+    <section id="franchise" class="fran-sec rv" aria-label="Sura Vie Franchise Opportunity">
+      <div class="fran-head">
+        <div>
+          <p class="eyebrow">Franchise Opportunity · Partner With Sura Vie</p>
+          <h2 class="disp">Own A Sura Vie.<br>Scale A Proven Legacy.</h2>
+        </div>
+        <div class="fran-actions">
+          <a href="franchise.html#sv-fran-form" class="pill dark">Apply For Franchise</a>
+          <a href="franchise.html" class="pill">Explore Full Model</a>
+        </div>
+      </div>
+
+      <div class="fran-split">
+        <div class="fran-media">
+          <div class="fran-img">
+            <img src="img/index3/franchise.jpg" alt="Sura Vie Franchise Dining Experience">
+            <span class="fran-img-tag">Pacific Mall, NSP · Flagship</span>
+          </div>
+        </div>
+
+        <div>
+          <p class="fran-right-intro">Built on 25+ years of culinary mastery and inspired by Chef Sanjeev Kapoor, Sura Vie pairs high-margin multi-cuisine dining with turnkey operational support for ambitious hospitality investors.</p>
+
+          <div class="fran-pillars">
+            <div class="fran-row">
+              <span class="fran-row-num">01 · Why Invest</span>
+              <h3>Proven Unit Economics</h3>
+              <p>Validated at our Pacific Mall, NSP flagship with strong repeat footfall across family dining, corporate lunches, and late-night service.</p>
+            </div>
+            <div class="fran-row">
+              <span class="fran-row-num">02 · Brand Edge</span>
+              <h3>Multi-Cuisine Crowd Pull</h3>
+              <p>A balanced menu of Tandoor, Dim Sum, Sizzlers, and Shakes that attracts wider audiences than single-niche concepts.</p>
+            </div>
+            <div class="fran-row">
+              <span class="fran-row-num">03 · Partner Support</span>
+              <h3>Turnkey Setup &amp; SOPs</h3>
+              <p>End-to-end site evaluation, kitchen design, chef training, centralized supply chain, and launch marketing playbooks.</p>
+            </div>
+            <div class="fran-row">
+              <span class="fran-row-num">04 · Expansion Vision</span>
+              <h3>Pan-India Metro Growth</h3>
+              <p>Selectively expanding across Tier-1 &amp; Tier-2 malls and high streets with protected territories and multi-unit pathways.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 01. Choose Your Best Category (from index21.html #category) -->
     <section id="category" class="cat-sec rv">

@@ -6,6 +6,7 @@
 @media (min-width: 1600px) {
   .nav,
   .hero,
+  .fran-sec,
   .cat-sec,
   .why-sec,
   .strip4,
@@ -32,6 +33,11 @@
 @media (max-width: 960px) {
   .cards4 {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .fran-split {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
   }
 }
 
@@ -86,6 +92,10 @@
 
 /* Tablet Portrait (<= 860px) */
 @media (max-width: 860px) {
+  .fran-sec {
+    padding: 4.5rem 5vw;
+  }
+
   .why-sec {
     grid-template-columns: 1fr;
     gap: 2.2rem;
@@ -137,7 +147,8 @@
 
 /* Mobile (<= 560px) */
 @media (max-width: 560px) {
-  .cards4 {
+  .cards4,
+  .fran-pillars {
     grid-template-columns: 1fr;
   }
 
