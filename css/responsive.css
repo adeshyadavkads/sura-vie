@@ -1,0 +1,172 @@
+/* =========================================================
+   Sura Vie — Responsive Styles & 1600px Container
+   ========================================================= */
+
+/* Wide Desktop: 1600px Max-Width Container */
+@media (min-width: 1600px) {
+  .nav,
+  .hero,
+  .cat-sec,
+  .why-sec,
+  .strip4,
+  .statement,
+  .rev-track,
+  .cards-sec,
+  footer {
+    padding-left: calc(50% - 800px);
+    padding-right: calc(50% - 800px);
+  }
+  .nav-links {
+    font-size: 12px;
+    letter-spacing: normal;
+}
+}
+
+/* Tablet Landscape & Below (<= 960px) */
+@media (max-width: 960px) {
+  .cards4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Footer Columns Collapse (<= 920px) */
+@media (max-width: 920px) {
+  .fgrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.2rem;
+  }
+}
+
+/* Navigation, Categories & Sticky Reviews (<= 900px) */
+@media (max-width: 900px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  .nav-burger {
+    display: grid;
+  }
+
+  .cat-sec {
+    padding: 4.5rem 5vw;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 320px;
+  }
+
+  .cat-card:nth-child(n) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .rev-track {
+    height: auto;
+  }
+
+  .hosp {
+    position: static;
+    min-height: auto;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 4.5rem 5vw;
+  }
+}
+
+/* Tablet Portrait (<= 860px) */
+@media (max-width: 860px) {
+  .why-sec {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    padding: 4.5rem 5vw;
+  }
+
+  .statement {
+    grid-template-columns: 1fr;
+    padding: 4.5rem 5vw;
+  }
+
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+
+  .strip4 {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 3.5rem 5vw;
+  }
+
+  .cards-sec {
+    padding: 4.5rem 5vw;
+  }
+}
+
+@media (hover: none), (max-width: 860px) {
+  .amb-band {
+    background-attachment: scroll;
+  }
+}
+
+/* Small Tablet / Large Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .menu-strip-item {
+    font-size: 11.5px;
+    gap: 10px;
+  }
+
+  .menu-strip-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .menu-strip-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+/* Mobile (<= 560px) */
+@media (max-width: 560px) {
+  .cards4 {
+    grid-template-columns: 1fr;
+  }
+
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Mobile (<= 520px) */
+@media (max-width: 520px) {
+  .cat-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 340px;
+  }
+
+  .cat-card:nth-child(n) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fword span {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  #loader {
+    display: none;
+  }
+}
