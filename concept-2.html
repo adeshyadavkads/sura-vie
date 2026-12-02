@@ -146,6 +146,29 @@
       font-size: 12px; font-weight: 600; color: var(--espresso);
     }
 
+    /* Menu Marquee Strip */
+    .menu-marquee {
+      overflow: hidden; background: var(--espresso); color: var(--ivory);
+      padding: 16px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .menu-marquee-track {
+      display: flex; width: max-content; gap: 34px; align-items: center;
+      animation: svMarquee2 38s linear infinite;
+    }
+    .menu-marquee:hover .menu-marquee-track { animation-play-state: paused; }
+    .m2-item { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .m2-tag {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--gold-accent); background: rgba(223,183,107,0.14); padding: 3px 9px; border-radius: 999px;
+    }
+    .m2-name { font-family: var(--serif); font-size: 20px; font-style: italic; }
+    .m2-price { font-size: 12px; color: #C5BDB2; font-weight: 600; }
+    .m2-sep { color: var(--gold-accent); opacity: 0.5; font-size: 11px; }
+    @keyframes svMarquee2 {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* Ambience Strip */
     .lookbook-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; margin-top: 40px; }
     .look-item { position: relative; border-radius: 22px; overflow: hidden; min-height: 360px; }
@@ -316,6 +339,33 @@
         </div>
       </div>
     </section>
+
+    <!-- MENU ITEMS MARQUEE STRIP -->
+    <div class="menu-marquee" aria-label="Signature Menu Items">
+      <div class="menu-marquee-track">
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Chef's Pick</span><span class="m2-name">Sura Vie Signature Platter</span><span class="m2-price">₹695</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Bestseller</span><span class="m2-name">Slow-Simmered Dal Makhani</span><span class="m2-price">₹495</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Dim Sum</span><span class="m2-name">Crystal Veg &amp; Mushroom Dim Sum</span><span class="m2-price">₹445</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Tandoor</span><span class="m2-name">Smoky Paneer Tikka</span><span class="m2-price">₹475</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Main Course</span><span class="m2-name">Butter Chicken Classic</span><span class="m2-price">₹565</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Wood-Fired</span><span class="m2-name">Artisan Farmhouse Pizza</span><span class="m2-price">₹545</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Main Course</span><span class="m2-name">Rara Gosht</span><span class="m2-price">₹645</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Momos</span><span class="m2-name">Fiery Tandoori Momos</span><span class="m2-price">₹395</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Mocktail</span><span class="m2-name">Smoked Orange &amp; Rosemary</span><span class="m2-price">₹315</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Dessert</span><span class="m2-name">Warm Chocolate Lava Cake</span><span class="m2-price">₹345</span></a><span class="m2-sep">✦</span>
+        <!-- Duplicate for seamless loop -->
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Chef's Pick</span><span class="m2-name">Sura Vie Signature Platter</span><span class="m2-price">₹695</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Bestseller</span><span class="m2-name">Slow-Simmered Dal Makhani</span><span class="m2-price">₹495</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Dim Sum</span><span class="m2-name">Crystal Veg &amp; Mushroom Dim Sum</span><span class="m2-price">₹445</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Tandoor</span><span class="m2-name">Smoky Paneer Tikka</span><span class="m2-price">₹475</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Main Course</span><span class="m2-name">Butter Chicken Classic</span><span class="m2-price">₹565</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Wood-Fired</span><span class="m2-name">Artisan Farmhouse Pizza</span><span class="m2-price">₹545</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Main Course</span><span class="m2-name">Rara Gosht</span><span class="m2-price">₹645</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Momos</span><span class="m2-name">Fiery Tandoori Momos</span><span class="m2-price">₹395</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Mocktail</span><span class="m2-name">Smoked Orange &amp; Rosemary</span><span class="m2-price">₹315</span></a><span class="m2-sep">✦</span>
+        <a href="menu.html" class="m2-item"><span class="m2-tag">Dessert</span><span class="m2-name">Warm Chocolate Lava Cake</span><span class="m2-price">₹345</span></a><span class="m2-sep">✦</span>
+      </div>
+    </div>
 
     <!-- CULINARY STORY -->
     <section id="story" class="section">

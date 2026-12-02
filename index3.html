@@ -64,12 +64,23 @@ a{color:inherit;text-decoration:none}
 @media(max-width:900px){.nav-links{display:none}.nav{grid-template-columns:auto 1fr auto}.nav-burger{display:grid}}
 
 /* 1. Hero */
-.hero{position:relative;height:100vh;min-height:580px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;padding:0 4vw 4.5rem;color:#FAF8F4;overflow:hidden;background:#1A1613}
+.hero{position:relative;height:90vh;min-height:480px;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;padding:0 4vw 4.5rem;color:#FAF8F4;overflow:hidden;background:#1A1613}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68;transform:scale(1.03)}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,13,.42) 0%,rgba(20,16,13,.14) 45%,rgba(20,16,13,.82) 100%)}
 .hero-in{position:relative;z-index:2;max-width:640px}
 .hero h1{font-size:clamp(2.4rem,5.4vw,4.5rem)}
 .hero-para{margin-top:14px;max-width:440px;font-size:14px;line-height:1.65;opacity:.9}
+
+/* Menu Marquee Strip (below hero banner) */
+.menu-strip{background:var(--ivory);border-top:1px solid rgba(29,27,24,.1);border-bottom:1px solid rgba(29,27,24,.12);padding:14px 0;overflow:hidden;position:relative}
+.menu-strip-track{display:flex;width:max-content}
+.menu-strip-group{display:flex;align-items:center;gap:26px;padding-right:26px;flex-shrink:0;animation:svMenuStrip 28s linear infinite}
+.menu-strip:hover .menu-strip-group{animation-play-state:paused}
+.menu-strip-item{display:inline-flex;align-items:center;gap:12px;font-family:var(--f-disp);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1.1;color:var(--ink);white-space:nowrap;transition:color .2s}
+.menu-strip-item:hover{color:var(--terra)}
+.menu-strip-thumb{width:30px;height:30px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid rgba(29,27,24,.15);box-shadow:0 2px 6px rgba(29,27,24,.1)}
+@keyframes svMenuStrip{0%{transform:translateX(0)}100%{transform:translateX(-100%)}}
+@media(max-width:640px){.menu-strip-item{font-size:11.5px;gap:10px}.menu-strip-group{gap:18px;padding-right:18px}.menu-strip-thumb{width:24px;height:24px}}
 
 /* 01. Category Grid (index3 architectural style) */
 .cat-sec{background:var(--sand);padding:6rem 4vw}
@@ -262,6 +273,32 @@ footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-t
       <p class="hero-para">Where flavor meets elegance — slow-simmered North Indian classics, smoky tandoor plates, and hand-folded dim sum at Pacific Mall, NSP.</p>
     </div>
   </section>
+
+  <!-- Menu Marquee Strip -->
+  <div class="menu-strip" aria-label="Featured Menu Categories">
+    <div class="menu-strip-track">
+      <div class="menu-strip-group">
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg" alt="">Pizza</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg" alt="">Santa Fe Salad</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg" alt="">Momos</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/suravie/1.jpeg" alt="">Sizzlers</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="">Shakes</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg" alt="">Cakes</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg" alt="">Tandoor</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg" alt="">Dim Sum</a>
+      </div>
+      <div class="menu-strip-group" aria-hidden="true">
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg" alt="">Pizza</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg" alt="">Santa Fe Salad</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg" alt="">Momos</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/suravie/1.jpeg" alt="">Sizzlers</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="">Shakes</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg" alt="">Cakes</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg" alt="">Tandoor</a>
+        <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg" alt="">Dim Sum</a>
+      </div>
+    </div>
+  </div>
  
   <!-- 01. Choose Your Best Category (from index21.html #category) -->
   <section id="category" class="cat-sec rv">
@@ -277,10 +314,10 @@ footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-t
       <a href="menu.html" class="cat-card"><img src="img/index3/cat-salad.jpg" alt="Santa Fe Salad"><span class="cat-name">Santa Fe Salad</span></a>
       <a href="menu.html" class="cat-card"><img src="img/index3/cat-cakes.jpg" alt="Cakes"><span class="cat-name">Cakes</span></a>
       <a href="menu.html" class="cat-card"><img src="img/index3/cat-momos.jpg" alt="Momos"><span class="cat-name">Momos</span></a>
-      <a href="menu.html" class="cat-card"><img src="img/suravie/3.jpeg" alt="Dinner"><span class="cat-name">Dinner</span></a>
+      <a href="menu.html" class="cat-card"><img src="https://foodish-api.com/images/butter-chicken/butter-chicken14.jpg" alt="Dinner"><span class="cat-name">Dinner</span></a>
       <a href="menu.html" class="cat-card"><img src="img/index3/cat-dimsum.jpg" alt="Dim Sum"><span class="cat-name">Dim Sum</span></a>
-      <a href="menu.html" class="cat-card"><img src="img/index3/cat-tandoor.jpg" alt="Tandoor"><span class="cat-name">Tandoor</span></a>
-      <a href="menu.html" class="cat-card"><img src="img/index3/cat-shakes.jpg" alt="Shakes"><span class="cat-name">Shakes</span></a>
+      <a href="menu.html" class="cat-card"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg" alt="Tandoor"><span class="cat-name">Tandoor</span></a>
+      <a href="menu.html" class="cat-card"><img src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="Shakes & Desserts"><span class="cat-name">Shakes</span></a>
     </div>
   </section>
 
@@ -306,10 +343,10 @@ footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-t
 
   <!-- 4-Column Culinary Photo Strip -->
   <section class="strip4 rv" aria-label="Culinary Highlights">
-    <a href="gallery.html"><img src="img/suravie/5.jpeg" alt="Handcrafted Dim Sum & Bowls"></a>
+    <a href="gallery.html"><img src="https://foodish-api.com/images/biryani/biryani7.jpg" alt="Slow-Cooked Dum Biryani"></a>
     <a href="gallery.html"><img src="img/index3/cat-pizza.jpg" alt="Wood-Fired Artisan Pizza"></a>
-    <a href="gallery.html"><img src="img/suravie/6.jpeg" alt="Steaming Asian Sizzler"></a>
-    <a href="gallery.html"><img src="img/suravie/3.jpeg" alt="Slow-Simmered Indian Curries"></a>
+    <a href="gallery.html"><img src="https://foodish-api.com/images/pasta/pasta7.jpg" alt="Signature Gourmet Pasta"></a>
+    <a href="gallery.html"><img src="https://foodish-api.com/images/butter-chicken/butter-chicken14.jpg" alt="Slow-Simmered Indian Curries"></a>
   </section>
   <!-- Full-Width Ambience Photo + Play Button -->
   <section class="amb-band rv" aria-label="Sura Vie lounge terrace">
@@ -358,7 +395,7 @@ footer{background:var(--ivory);padding:4.5rem 4vw 2rem;color:var(--ink);border-t
     <div class="hosp rv">
       <div><p class="eyebrow">Our Customers' Feedback</p></div>
       <div class="hosp-img">
-        <img id="revImg" src="img/index3/cat-tandoor.jpg" alt="Guest Favourite — Tandoor Platters">
+        <img id="revImg" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg" alt="Guest Favourite — Tandoor Platters">
       </div>
       <div class="hosp-copy">
         <h2 class="disp">Our Customers'<br>Feedback</h2>
@@ -584,10 +621,10 @@ if (fword) {
 }
 
 const revs = [
-  { img: 'img/index3/cat-tandoor.jpg', alt: 'Smoky Tandoor Platters', quote: '“Every plate at Sura Vie feels crafted with genuine care. The smoky tandoor platters, Santa Fe salad, and late-night hospitality at Pacific Mall make it our go-to spot.”', author: 'Aarav Mehta · Pitampura' },
+  { img: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg', alt: 'Smoky Tandoor Platters', quote: '“Every plate at Sura Vie feels crafted with genuine care. The smoky tandoor platters, Santa Fe salad, and late-night hospitality at Pacific Mall make it our go-to spot.”', author: 'Aarav Mehta · Pitampura' },
   { img: 'img/index3/cat-dimsum.jpg', alt: 'Hand-Folded Dim Sum', quote: '“Warm ambiance, attentive service, and unforgettable flavors — from hand-folded dim sum to rich North Indian curries and shakes, Sura Vie never disappoints.”', author: 'Priya Sharma · New Delhi' },
   { img: 'img/index3/events.jpg', alt: 'Private Dining & Anniversary', quote: '“Hosted our anniversary dinner here and the private dining setup was seamless. The Dal Makhani and Tandoori Momos are absolute must-tries!”', author: 'Rohan Kapoor · Rohini' },
-  { img: 'img/index3/cat-shakes.jpg', alt: 'Late-Night Shakes & Dining', quote: '“Love that they are open till 2 AM! Amazing vibes, great music, and consistently fresh multi-cuisine food every single weekend.”', author: 'Neha Verma · NSP' }
+  { img: 'https://foodish-api.com/images/dessert/dessert17.jpg', alt: 'Late-Night Shakes & Desserts', quote: '“Love that they are open till 2 AM! Amazing vibes, great music, and consistently fresh multi-cuisine food every single weekend.”', author: 'Neha Verma · NSP' }
 ];
 const revSec = document.getElementById('reviews'), revImg = document.getElementById('revImg'), revStage = document.getElementById('revStage'), revQuote = document.getElementById('revQuote'), revAuthor = document.getElementById('revAuthor'), revDots = [...document.querySelectorAll('#revDots button')];
 let curRev = 0;

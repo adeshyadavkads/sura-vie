@@ -189,6 +189,32 @@
     .cuisine-name { font-family: var(--serif); font-size: 32px; font-weight: 500; }
     .cuisine-desc { font-size: 14px; color: var(--ink-muted); }
 
+    /* Menu Marquee Strip */
+    .menu-marquee {
+      overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: #0F0D0B; padding: 18px 0; margin-top: 44px; position: relative;
+    }
+    .menu-marquee-track {
+      display: flex; width: max-content; gap: 36px; align-items: center;
+      animation: svMarquee 38s linear infinite;
+    }
+    .menu-marquee:hover .menu-marquee-track { animation-play-state: paused; }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+      font-size: 14px; color: var(--ink);
+    }
+    .marquee-item .m-tag {
+      font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); font-weight: 600;
+    }
+    .marquee-item .m-name { font-family: var(--serif); font-size: 22px; font-style: italic; }
+    .marquee-item .m-price { font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+    .marquee-sep { color: var(--gold); font-size: 10px; opacity: 0.6; }
+    @keyframes svMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
     /* FLAGSHIP FRANCHISE ARCHITECTURE (CENTERPIECE) */
     .franchise-section {
       background: linear-gradient(180deg, #0E0C0A 0%, #16130F 100%);
@@ -462,6 +488,33 @@
             <span class="cuisine-desc">Citrus coolers, craft shakes &amp; indulgent finales crafted in-house.</span>
             <span class="path-link">View Dishes &rarr;</span>
           </a>
+        </div>
+      </div>
+
+      <!-- MENU ITEMS MARQUEE STRIP -->
+      <div class="menu-marquee" aria-label="Signature Menu Items">
+        <div class="menu-marquee-track">
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Chef's Pick</span><span class="m-name">Sura Vie Signature Platter</span><span class="m-price">₹695</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Bestseller</span><span class="m-name">Slow-Simmered Dal Makhani</span><span class="m-price">₹495</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Dim Sum</span><span class="m-name">Crystal Veg &amp; Mushroom Dim Sum</span><span class="m-price">₹445</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Tandoor</span><span class="m-name">Smoky Paneer Tikka</span><span class="m-price">₹475</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Main Course</span><span class="m-name">Butter Chicken Classic</span><span class="m-price">₹565</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Wood-Fired</span><span class="m-name">Artisan Farmhouse Pizza</span><span class="m-price">₹545</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Main Course</span><span class="m-name">Rara Gosht</span><span class="m-price">₹645</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Momos</span><span class="m-name">Fiery Tandoori Momos</span><span class="m-price">₹395</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Mocktail</span><span class="m-name">Smoked Orange &amp; Rosemary</span><span class="m-price">₹315</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Dessert</span><span class="m-name">Warm Chocolate Lava Cake</span><span class="m-price">₹345</span></a><span class="marquee-sep">✦</span>
+          <!-- Duplicate for seamless loop -->
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Chef's Pick</span><span class="m-name">Sura Vie Signature Platter</span><span class="m-price">₹695</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Bestseller</span><span class="m-name">Slow-Simmered Dal Makhani</span><span class="m-price">₹495</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Dim Sum</span><span class="m-name">Crystal Veg &amp; Mushroom Dim Sum</span><span class="m-price">₹445</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Tandoor</span><span class="m-name">Smoky Paneer Tikka</span><span class="m-price">₹475</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Main Course</span><span class="m-name">Butter Chicken Classic</span><span class="m-price">₹565</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Wood-Fired</span><span class="m-name">Artisan Farmhouse Pizza</span><span class="m-price">₹545</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Main Course</span><span class="m-name">Rara Gosht</span><span class="m-price">₹645</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Momos</span><span class="m-name">Fiery Tandoori Momos</span><span class="m-price">₹395</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Mocktail</span><span class="m-name">Smoked Orange &amp; Rosemary</span><span class="m-price">₹315</span></a><span class="marquee-sep">✦</span>
+          <a href="menu.html" class="marquee-item"><span class="m-tag">Dessert</span><span class="m-name">Warm Chocolate Lava Cake</span><span class="m-price">₹345</span></a><span class="marquee-sep">✦</span>
         </div>
       </div>
     </section>
