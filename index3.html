@@ -404,7 +404,9 @@
 
     .menu-strip-track {
       display: flex;
-      width: max-content
+      width: max-content;
+      will-change: transform;
+      animation: svMenuStrip 84s linear infinite
     }
 
     .menu-strip-group {
@@ -412,11 +414,11 @@
       align-items: center;
       gap: 26px;
       padding-right: 26px;
-      flex-shrink: 0;
-      animation: svMenuStrip 28s linear infinite
+      flex-shrink: 0
     }
 
-    .menu-strip:hover .menu-strip-group {
+    .menu-strip:hover .menu-strip-track,
+    .menu-strip:focus-within .menu-strip-track {
       animation-play-state: paused
     }
 
@@ -451,11 +453,11 @@
 
     @keyframes svMenuStrip {
       0% {
-        transform: translateX(0)
+        transform: translate3d(0, 0, 0)
       }
 
       100% {
-        transform: translateX(-100%)
+        transform: translate3d(-50%, 0, 0)
       }
     }
 
@@ -624,7 +626,7 @@
       overflow: hidden;
       display: grid;
       place-items: center;
-      background: #1d1b18 url('img/index3/gathering.jpg') center center/cover no-repeat fixed
+      background: #1d1b18 url('paraleximgindex3.png') center center/cover no-repeat fixed
     }
 
     .amb-band.rv {
@@ -1322,22 +1324,98 @@
               alt="">Dim Sum</a>
         </div>
         <div class="menu-strip-group" aria-hidden="true">
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg"
               alt="">Pizza</a>
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg"
               alt="">Santa Fe Salad</a>
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg"
               alt="">Momos</a>
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/suravie/1.jpeg"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/suravie/1.jpeg"
               alt="">Sizzlers</a>
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
               src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="">Shakes</a>
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg"
               alt="">Cakes</a>
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
               src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg"
               alt="">Tandoor</a>
-          <a href="menu.html" class="menu-strip-item"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg"
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg"
+              alt="">Dim Sum</a>
+        </div>
+        <div class="menu-strip-group" aria-hidden="true">
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg"
+              alt="">Pizza</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg"
+              alt="">Santa Fe Salad</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg"
+              alt="">Momos</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/suravie/1.jpeg"
+              alt="">Sizzlers</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="">Shakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg"
+              alt="">Cakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg"
+              alt="">Tandoor</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg"
+              alt="">Dim Sum</a>
+        </div>
+        <div class="menu-strip-group" aria-hidden="true">
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg"
+              alt="">Pizza</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg"
+              alt="">Santa Fe Salad</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg"
+              alt="">Momos</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/suravie/1.jpeg"
+              alt="">Sizzlers</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="">Shakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg"
+              alt="">Cakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg"
+              alt="">Tandoor</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg"
+              alt="">Dim Sum</a>
+        </div>
+        <div class="menu-strip-group" aria-hidden="true">
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg"
+              alt="">Pizza</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg"
+              alt="">Santa Fe Salad</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg"
+              alt="">Momos</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/suravie/1.jpeg"
+              alt="">Sizzlers</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="">Shakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg"
+              alt="">Cakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg"
+              alt="">Tandoor</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg"
+              alt="">Dim Sum</a>
+        </div>
+        <div class="menu-strip-group" aria-hidden="true">
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-pizza.jpg"
+              alt="">Pizza</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-salad.jpg"
+              alt="">Santa Fe Salad</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-momos.jpg"
+              alt="">Momos</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/suravie/1.jpeg"
+              alt="">Sizzlers</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://foodish-api.com/images/dessert/dessert17.jpg" alt="">Shakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-cakes.jpg"
+              alt="">Cakes</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb"
+              src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Panir_Tikka_Indian_cheese_grilled.jpg/1280px-Panir_Tikka_Indian_cheese_grilled.jpg"
+              alt="">Tandoor</a>
+          <a href="menu.html" class="menu-strip-item" tabindex="-1"><img class="menu-strip-thumb" src="img/index3/cat-dimsum.jpg"
               alt="">Dim Sum</a>
         </div>
       </div>
