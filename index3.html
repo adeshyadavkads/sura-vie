@@ -1141,6 +1141,16 @@
       color: var(--muted)
     }
 
+    .fbot a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    .fbot a:hover {
+      color: var(--ink)
+    }
+
     /* Subtle reveal */
     .rv {
       opacity: 0;
@@ -1451,6 +1461,264 @@
       font-size: 12px;
       color: var(--muted);
       line-height: 1.5;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1120px) {
+      .nav-links {
+        gap: 14px;
+        font-size: 13px;
+      }
+
+      .why-sec {
+        gap: 3rem;
+        padding: 5.5rem 4vw;
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .fran-split {
+        gap: 3rem;
+      }
+
+      .fran-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px 20px;
+      }
+
+      .hosp {
+        gap: 2rem;
+      }
+
+      .cards4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+
+      .fgrid {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 2.2rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav {
+        top: 14px;
+        grid-template-columns: auto 1fr auto;
+        padding: 12px 5vw;
+      }
+
+      .nav.scrolled {
+        top: 0;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-burger {
+        display: grid;
+      }
+
+      .hero {
+        height: 82vh;
+        min-height: 440px;
+        padding: 0 5vw 3.5rem;
+      }
+
+      .why-sec {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+        padding: 4.5rem 5vw;
+      }
+
+      .cat-sec {
+        padding: 4.5rem 5vw;
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .fran-sec {
+        padding: 4.5rem 5vw;
+      }
+
+      .fran-head {
+        margin-bottom: 2.2rem;
+        padding-bottom: 1.6rem;
+      }
+
+      .fran-split {
+        grid-template-columns: 1fr;
+        gap: 2.4rem;
+      }
+
+      .strip4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .amb-band {
+        height: 55vh;
+        min-height: 320px;
+      }
+
+      .statement {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding: 4.5rem 5vw;
+      }
+
+      .menu-list {
+        grid-template-columns: 1fr;
+      }
+
+      .rev-track {
+        height: auto;
+      }
+
+      .hosp {
+        position: static;
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 4.5rem 5vw;
+      }
+
+      .hosp-img {
+        aspect-ratio: 16/10;
+      }
+
+      .rev-stage {
+        min-height: auto;
+      }
+
+      .cards-sec {
+        padding: 4.5rem 5vw;
+      }
+
+      .cards4 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      footer {
+        padding: 4rem 5vw 2rem;
+      }
+
+      .fnews {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.4rem;
+      }
+
+      .fnews form {
+        width: 100%;
+        max-width: none;
+      }
+
+      .fgrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.2rem 2rem;
+      }
+
+      .fcontact {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav {
+        top: 10px;
+        padding: 10px 4.5vw;
+      }
+
+      .nav-right .pill {
+        padding: 6px 12px !important;
+        font-size: 11px;
+      }
+
+      .hero {
+        height: 76vh;
+        min-height: 400px;
+        padding: 0 5vw 2.8rem;
+      }
+
+      .hero-para {
+        font-size: 13.5px;
+      }
+
+      .menu-strip {
+        padding: 18px 0;
+      }
+
+      .menu-strip-item {
+        font-size: 12px;
+        gap: 10px;
+      }
+
+      .cat-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .fran-actions {
+        width: 100%;
+      }
+
+      .fran-actions .pill {
+        flex: 1 1 auto;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .fran-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .cards4 {
+        grid-template-columns: 1fr;
+      }
+
+      .fnews form {
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .fnews input {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .fgrid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .fbot {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .cat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .strip4 {
+        grid-template-columns: 1fr;
+      }
+
+      .fran-stats {
+        grid-template-columns: 1fr;
+      }
     }
 
   </style>
@@ -2000,6 +2268,7 @@
 
     <div class="fbot">
       <span>© 2025 Suravie, All Rights Reserved</span>
+      <span>Created and Developed by <a href="https://10dumbs.com" target="_blank" rel="noopener">10dumbs</a></span>
       <span>Pacific Mall, NSP · Pitampura, New Delhi · 11 AM – 02 AM</span>
     </div>
   </footer>
