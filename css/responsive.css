@@ -4,6 +4,7 @@
 
 /* Wide Desktop: 1600px Max-Width Container */
 @media (min-width: 1600px) {
+
   .nav,
   .hero,
   .fran-sec,
@@ -17,19 +18,55 @@
     padding-left: calc(50% - 800px);
     padding-right: calc(50% - 800px);
   }
+
   .nav-links {
     font-size: 16px;
     letter-spacing: normal;
-}
-.pill {
+  }
+
+  .pill {
     font-size: 16px;
-}
-.eyebrow {
+  }
+
+  .eyebrow {
+    font-size: 20px;
+  }
+
+  .pill::after {
+    width: 9px;
+    height: 9px;
+  }
+
+  .nav-drop>a::after {
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5.4vw, 8.5rem);
+  }
+
+  .hero-para {
+    font-size: 20px;
+  }
+
+  .topbar {
+    height: 45px;
     font-size: 14px;
-}
+  }
+
+  .nav-sub a {
+    padding: 5px 18px;
+    font-size: 14px;
+  }
+
+  .nav-sub a::after {
+    width: 8px;
+    height: 8px;
+  }
 }
 
-/* Tablet Landscape & Below (<= 960px) */
 @media (max-width: 960px) {
   .cards4 {
     grid-template-columns: repeat(2, 1fr);
@@ -125,7 +162,8 @@
   }
 }
 
-@media (hover: none), (max-width: 860px) {
+@media (hover: none),
+(max-width: 860px) {
   .amb-band {
     background-attachment: scroll;
   }
@@ -151,6 +189,7 @@
 
 /* Mobile (<= 560px) */
 @media (max-width: 560px) {
+
   .cards4,
   .fran-pillars,
   .fran-stats {
